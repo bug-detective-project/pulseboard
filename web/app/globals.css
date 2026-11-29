@@ -1,1 +1,94 @@
 @import 'tailwindcss';
+
+/*
+ * PulseBoard: a console for numbers. One dark theme, tabs on top, flat panels drawn with hairlines,
+ * figures with tabular numerals, small uppercase labels. The colors are the tokens of the approved
+ * mocks ("Meia-noite e ciano"); every screen uses them through Tailwind's classes (bg-raised,
+ * text-muted, border-border...), never a color written by hand.
+ */
+@theme {
+  --color-surface: #0b1016;
+  --color-raised: #111820;
+  --color-sunken: #18212c;
+  --color-ink: #e8eff6;
+  --color-muted: #8fa2b6;
+  --color-border: #1f2a37;
+  --color-border-strong: #34455a;
+  --color-brand: #0b6f96;
+  --color-brand-soft: #0f2c3a;
+  --color-brand-text: #67d7f5;
+  --color-chart: #38bdf8;
+  --color-chart-2: #1f5f7a;
+  --color-bar: #080c11;
+  --color-pop-ink: #06202b;
+  --color-ok: #5fd39a;
+  --color-warn: #f0c065;
+  --color-warn-soft: #2b2311;
+  --color-danger: #ff8f86;
+  --color-info: #8fbdf5;
+
+  --radius-panel: 4px;
+
+  /* Geist for text and figures; figures line up with tabular numerals. */
+  --font-sans:
+    var(--font-geist-sans), Inter, 'Segoe UI', system-ui, -apple-system, Roboto, 'Helvetica Neue', Arial, sans-serif;
+
+  /* The widths where the layout changes: side columns stack below 1200px, the band of indicators
+     takes two rows and tables become blocks below 1024px, the tabs take a row of their own below
+     900px. 375px is the narrowest screen supported. */
+  --breakpoint-xxs: 26.25rem;
+  --breakpoint-xs: 32.5rem;
+  --breakpoint-md: 48rem;
+  --breakpoint-tabs: 56.25rem;
+  --breakpoint-lg: 64rem;
+  --breakpoint-wide: 75rem;
+}
+
+@layer base {
+  :root {
+    color-scheme: dark;
+  }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    min-width: 375px;
+    background: var(--color-surface);
+    color: var(--color-ink);
+    font-size: 14px;
+    line-height: 1.5;
+  }
+
+  h1 {
+    font-size: 20px;
+    font-weight: 600;
+    line-height: 1.25;
+    letter-spacing: -0.01em;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-chart);
+    outline-offset: 2px;
+  }
+}
+
+/* The small uppercase label that names a panel, a column or an indicator. */
+@utility label {
+  font-size: 11px;
+  line-height: 1.4;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+  color: var(--color-muted);
+}
+
+/* The goal fills in steps, like a gauge. */
+@utility meter-steps {
+  background: repeating-linear-gradient(90deg, var(--color-border-strong) 0 6px, transparent 6px 9px);
+}
+
+@utility meter-fill {
+  background: repeating-linear-gradient(90deg, var(--color-chart) 0 6px, transparent 6px 9px);
+}
