@@ -2,6 +2,7 @@ import { type ChildProcess, spawn } from 'node:child_process';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { afterEach, describe, expect, it } from 'vitest';
+import { useTestDatabase } from './test/database';
 
 const API_DIR = join(__dirname, '..');
 
@@ -31,6 +32,8 @@ function announcedPort(child: ChildProcess): Promise<string> {
 }
 
 describe('npm start', () => {
+  // The schema exists and the tables are empty: the API does not load the full sample.
+  useTestDatabase();
   let child: ChildProcess | undefined;
 
   afterEach(() => {

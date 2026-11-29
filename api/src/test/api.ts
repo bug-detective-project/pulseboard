@@ -2,6 +2,7 @@ import type { INestApplication } from '@nestjs/common';
 import request from 'supertest';
 import { afterAll, afterEach, beforeAll, beforeEach, vi } from 'vitest';
 import { createApp } from '../create-app';
+import { useTestDatabase } from './database';
 
 /** The day every API test runs on: the Tuesday of the mocks. */
 export const TODAY = '2026-12-15';
@@ -12,8 +13,12 @@ interface RequestOptions {
   host?: string;
 }
 
-/** The API on the fixed day. Every request goes with the Host a local client sends. */
-export function useApi() {
+/**
+ * The API on the fixed day, on the test database. Every request goes with the Host a local client
+ * sends. With `database`, every test starts with empty tables and builds its own rows.
+ */
+export function useApi({ database = false }: { database?: boolean } = {}) {
+  useTestDatabase({ emptyEachTest: database });
   let app: INestApplication;
 
   beforeAll(async () => {
