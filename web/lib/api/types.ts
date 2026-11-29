@@ -24,6 +24,49 @@ export interface Overview extends Totals {
   notice: { title: string; text: string } | null;
 }
 
+export interface SaleRow {
+  id: number;
+  number: string;
+  soldAt: string;
+  customer: { id: number; company: string };
+  seller: { id: number; name: string; region: string };
+  items: number;
+  status: 'paid' | 'refunded';
+  totalCents: number;
+}
+
+export interface SalePage {
+  total: number;
+  page: number;
+  pageSize: number;
+  from: string;
+  to: string;
+  sales: SaleRow[];
+}
+
+export interface CustomerRow {
+  id: number;
+  company: string;
+  contact: string;
+  city: string;
+  state: string;
+  owner: { id: number; name: string };
+  sales12m: number;
+  lastPurchase: string | null;
+  revenue12mCents: number;
+}
+
+export interface CustomerPage {
+  total: number;
+  page: number;
+  pageSize: number;
+  customers: CustomerRow[];
+}
+
+export interface SellerList {
+  sellers: { id: number; name: string; region: string }[];
+}
+
 export interface CurrentGoal {
   month: string;
   goalCents: number;
