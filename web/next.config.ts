@@ -5,9 +5,12 @@ const apiUrl = process.env.API_URL ?? 'http://127.0.0.1:3001';
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
+  // `next dev` serves its scripts only to the addresses it trusts: localhost, and 127.0.0.1 too.
+  allowedDevOrigins: ['127.0.0.1'],
   experimental: {
-    // The memory of `next build` grows with the cores of the machine; a fixed number of workers keeps
-    // it the same on every computer.
+    // `npm run build` uses webpack (package.json): its memory stays near 0.5 GB with 2 or 16 cores,
+    // where Turbopack's grows with the cores (0.6 to 1.1 GB). Two workers keep the rest of the build
+    // the same on every computer.
     cpus: 2,
   },
   async rewrites() {

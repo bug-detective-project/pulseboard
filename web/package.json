@@ -7,10 +7,10 @@
     "node": ">=26.12.1"
   },
   "scripts": {
-    "dev": "next dev --port 5173",
-    "build": "next build",
-    "start": "next start --port 5173",
-    "typecheck": "next typegen && tsc --noEmit",
+    "dev": "NEXT_TELEMETRY_DISABLED=1 next dev --port 5173",
+    "build": "NEXT_TELEMETRY_DISABLED=1 next build --webpack",
+    "start": "NEXT_TELEMETRY_DISABLED=1 next start --port 5173",
+    "typecheck": "NEXT_TELEMETRY_DISABLED=1 next typegen && tsc --noEmit",
     "test": "vitest run"
   },
   "dependencies": {
