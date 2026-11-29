@@ -12,7 +12,7 @@ export class OverviewController {
   constructor(private readonly overview: OverviewService) {}
 
   @Get()
-  @ApiQuery({ name: 'days', required: false, enum: PERIODS, description: 'The last 7, 30 or 90 days, today included; 30 when left out' })
+  @ApiQuery({ name: 'days', required: false, enum: [...PERIODS], description: 'The last 7, 30 or 90 days, today included; 30 when left out' })
   @ApiQuery({ name: 'regionId', required: false, type: Number, description: 'Only the sales of this region' })
   @ApiOkResponse({ type: Overview })
   get(@Query() query: Record<string, unknown>): Promise<Overview> {
