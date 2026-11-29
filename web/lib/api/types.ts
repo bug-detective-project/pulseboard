@@ -67,6 +67,20 @@ export interface SellerList {
   sellers: { id: number; name: string; region: string }[];
 }
 
+export interface SalesReport {
+  from: string;
+  to: string;
+  revenueCents: number;
+  sales: number;
+  averageCents: number;
+  refundedCents: number;
+  refundedSales: number;
+  /** The month before's revenue; null for the year to date and for all time. */
+  previousRevenueCents: number | null;
+  bySeller: { sellerId: number; name: string; region: string; sales: number; revenueCents: number; averageCents: number; sharePercent: number }[];
+  byRegion: { regionId: number; name: string; sellers: number; revenueCents: number; sharePercent: number }[];
+}
+
 export interface CurrentGoal {
   month: string;
   goalCents: number;
