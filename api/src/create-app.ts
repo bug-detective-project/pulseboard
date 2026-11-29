@@ -3,6 +3,7 @@ import { NestFactory } from '@nestjs/core';
 import type { NestExpressApplication } from '@nestjs/platform-express';
 import type { NextFunction, Request, Response } from 'express';
 import { AppModule } from './app.module';
+import { ApiError } from './errors';
 
 /** The API of PulseBoard, under /api, ready for `init()` or `listen()`. */
 export async function createApp(): Promise<INestApplication> {
@@ -33,8 +34,8 @@ function allowedHost(req: Request, res: Response, next: NextFunction) {
 }
 
 /**
- * Turns what a route threw into the answer the site reads: `{ "error": "..." }`. An error nobody
- * planned for goes to the log, and the answer says only that something went wrong.
+ * Turns what a route threw into the answer the site reads: `{ "error": "...", "fields": {...} }`.
+ * An error nobody planned for goes to the log, and the answer says only that something went wrong.
  */
 @Catch()
 class ErrorFilter implements ExceptionFilter {
@@ -42,13 +43,32 @@ class ErrorFilter implements ExceptionFilter {
 
   catch(error: unknown, host: ArgumentsHost) {
     const response = host.switchToHttp().getResponse<Response>();
+    if (error instanceof ApiError) {
+      response.status(error.getStatus()).json({ error: error.message, ...(error.fields && { fields: error.fields }) });
+      return;
+    }
     if (error instanceof HttpException) {
-      const status = error.getStatus();
-      // NestJS answers a path it does not know with "Cannot GET /api/...": the site needs only the fact.
-      response.status(status).json({ error: status === HttpStatus.NOT_FOUND ? 'Not found' : error.message });
+      response.status(error.getStatus()).json({ error: publicMessage(error) });
       return;
     }
     this.logger.error(error instanceof Error ? (error.stack ?? error.message) : String(error));
     response.status(HttpStatus.INTERNAL_SERVER_ERROR).json({ error: 'Something went wrong on the server' });
   }
+}
+
+/** The message of an error NestJS or Express raised, in the words the site shows. */
+function publicMessage(error: HttpException): string {
+  const status = error.getStatus();
+  // A path the API does not know: NestJS says "Cannot GET /api/...", and the site needs only the fact.
+  if (status === HttpStatus.NOT_FOUND) {
+    return 'Not found';
+  }
+  if (status === HttpStatus.PAYLOAD_TOO_LARGE) {
+    return 'The body is too large';
+  }
+  // The body parser's own words name a position in the text nobody sees.
+  if (error.cause instanceof SyntaxError) {
+    return 'The body is not valid JSON';
+  }
+  return error.message;
 }

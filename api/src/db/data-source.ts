@@ -1,4 +1,5 @@
 import 'reflect-metadata';
+import { types } from 'pg';
 import { DataSource, type DataSourceOptions } from 'typeorm';
 import { databaseUrl } from '../config';
 import { Customer } from '../entities/customer.entity';
@@ -10,6 +11,10 @@ import { Sale } from '../entities/sale.entity';
 import { Seller } from '../entities/seller.entity';
 import { Init1764000000000 } from '../migrations/1764000000000-Init';
 import { SearchAndStats1764100000000 } from '../migrations/1764100000000-SearchAndStats';
+
+// Counts and sums of cents arrive as int8, which pg hands over as text; every one of them fits a
+// JavaScript number.
+types.setTypeParser(types.builtins.INT8, Number);
 
 export const ENTITIES = [Region, Seller, Customer, Product, Sale, SaleItem, Goal];
 export const MIGRATIONS = [Init1764000000000, SearchAndStats1764100000000];

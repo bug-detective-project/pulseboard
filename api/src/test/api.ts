@@ -37,5 +37,7 @@ export function useApi({ database = false }: { database?: boolean } = {}) {
 
   return {
     get: (url: string, options: RequestOptions = {}) => request(app.getHttpServer()).get(url).set('Host', options.host ?? HOST),
+    put: (url: string, body: unknown, options: RequestOptions = {}) =>
+      request(app.getHttpServer()).put(url).set('Host', options.host ?? HOST).send(body as object),
   };
 }
