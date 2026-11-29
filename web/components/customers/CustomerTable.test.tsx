@@ -102,6 +102,19 @@ describe('CustomerTable', () => {
     await waitFor(() => expect(customerRequests(api.calls).at(-1)).toMatchObject({ ownerId: '1', regionId: '2', page: '1' }));
   });
 
+  it('a new region clears the account owner and goes back to the first page', async () => {
+    const { api, rerender } = renderWithApi(<CustomerTable regionId={1} />, { '/api/customers': PAGE, '/api/sellers': SELLERS });
+    await screen.findByText('Café Añejo Roasters');
+    await userEvent.selectOptions(screen.getByRole('combobox', { name: 'Account owner' }), 'Marisol Vega');
+    await userEvent.click(screen.getByRole('button', { name: 'Next' }));
+    await waitFor(() => expect(customerRequests(api.calls).at(-1)).toMatchObject({ ownerId: '1', page: '2', regionId: '1' }));
+
+    rerender(<CustomerTable regionId={2} />);
+
+    await waitFor(() => expect(customerRequests(api.calls).at(-1)).toMatchObject({ page: '1', regionId: '2' }));
+    expect(customerRequests(api.calls).at(-1)).not.toHaveProperty('ownerId');
+  });
+
   it('sorts by last purchase when its header is clicked', async () => {
     const { api } = renderWithApi(<CustomerTable />, { '/api/customers': PAGE, '/api/sellers': SELLERS });
     await screen.findByText('Café Añejo Roasters');

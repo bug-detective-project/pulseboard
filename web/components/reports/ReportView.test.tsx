@@ -83,6 +83,18 @@ describe('ReportView', () => {
     expect(table().getByText('All 10 sellers')).toBeInTheDocument();
   });
 
+  it('a new period or region starts the sellers on the first page', async () => {
+    const { rerender } = view();
+    await userEvent.click(screen.getByRole('button', { name: 'Next' }));
+    expect(screen.getByText('Priya Raman')).toBeInTheDocument();
+
+    const mountain = { ...REPORT, bySeller: REPORT.bySeller.slice(0, 9) };
+    rerender(<ReportView data={{ report: mountain, today: '2026-12-15', period: undefined, regionId: 2 }} />);
+
+    expect(screen.getByText('Marisol Vega')).toBeInTheDocument();
+    expect(screen.getByText('Showing 1 to 8 of 9 · highest revenue first')).toBeInTheDocument();
+  });
+
   it('shows an empty report for a month with no sale', () => {
     view({ revenueCents: 0, sales: 0, averageCents: 0, refundedCents: 0, refundedSales: 0, previousRevenueCents: 0, bySeller: [], byRegion: [] });
 

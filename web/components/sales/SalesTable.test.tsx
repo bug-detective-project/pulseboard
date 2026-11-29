@@ -108,6 +108,28 @@ describe('SalesTable', () => {
     await waitFor(() => expect(salesRequests(api.calls).at(-1)).toMatchObject({ sort: 'total', dir: 'asc' }));
   });
 
+  it('a new region clears the seller and goes back to the first page', async () => {
+    const { api, rerender } = renderWithApi(<SalesTable regionId={1} />, { '/api/sales': PAGE, '/api/sellers': SELLERS });
+    await screen.findByText('SO-160412');
+    await userEvent.selectOptions(screen.getByRole('combobox', { name: 'Seller' }), 'Marisol Vega');
+    await userEvent.click(screen.getByRole('button', { name: 'Next' }));
+    await waitFor(() => expect(salesRequests(api.calls).at(-1)).toMatchObject({ sellerId: '1', page: '2', regionId: '1' }));
+
+    rerender(<SalesTable regionId={2} />);
+
+    await waitFor(() => expect(salesRequests(api.calls).at(-1)).toMatchObject({ page: '1', regionId: '2' }));
+    expect(salesRequests(api.calls).at(-1)).not.toHaveProperty('sellerId');
+    expect(screen.getByRole('link', { name: 'Export CSV' }).getAttribute('href')).not.toContain('sellerId');
+  });
+
+  it('opens on the first page when it comes back with another region', async () => {
+    useSalesFilters.setState({ region: 1, page: 3, sellerId: 1 });
+    const { api } = renderWithApi(<SalesTable regionId={2} />, { '/api/sales': PAGE, '/api/sellers': SELLERS });
+
+    await waitFor(() => expect(salesRequests(api.calls).at(-1)).toMatchObject({ page: '1', regionId: '2' }));
+    expect(salesRequests(api.calls).at(-1)).not.toHaveProperty('sellerId');
+  });
+
   it('the export link carries the filters', async () => {
     renderWithApi(<SalesTable regionId={4} />, { '/api/sales': PAGE, '/api/sellers': SELLERS });
     await screen.findByText('SO-160412');

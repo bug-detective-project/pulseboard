@@ -6,7 +6,7 @@ import { ApiError } from '../../lib/api/errors';
 import type { CustomerPage, SellerList } from '../../lib/api/types';
 import { formatMoney } from '../../lib/format/money';
 import { plural } from '../../lib/format/plural';
-import { toCustomerQuery, useCustomerFilters, type CustomerFilters } from '../../store/customer-filters';
+import { inRegion, toCustomerQuery, useCustomerFilters, type CustomerFilters } from '../../store/customer-filters';
 import { Avatar } from '../ui/Avatar';
 import { DataTable } from '../ui/DataTable';
 import { ErrorPanel } from '../ui/ErrorPanel';
@@ -38,8 +38,10 @@ interface Result {
 
 /** The customers: the search, the account owner, the table and the pager, 25 at a time. */
 export function CustomerTable({ regionId }: { regionId?: number }) {
-  const filters = useCustomerFilters();
-  const { setFilter, setPage, sortBy } = filters;
+  const store = useCustomerFilters();
+  const { setFilter, setPage, sortBy, forRegion } = store;
+  // Filters chosen in another region are cleared at once, before the store catches up.
+  const filters = inRegion(store, regionId);
   const [attempt, setAttempt] = useState(0);
   const [result, setResult] = useState<Result>();
   const [shown, setShown] = useState<CustomerPage>();
@@ -49,6 +51,10 @@ export function CustomerTable({ regionId }: { regionId?: number }) {
   const key = `${queryKey}#${attempt}`;
   const loading = result?.key !== key;
   const onSearch = useCallback((text: string) => setFilter('q', text), [setFilter]);
+
+  useEffect(() => {
+    forRegion(regionId);
+  }, [regionId, forRegion]);
 
   useEffect(() => {
     let current = true;

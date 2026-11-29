@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { apiGet } from '../../lib/api/client';
 import { ApiError, queryString } from '../../lib/api/errors';
 import type { SalePage, SellerList } from '../../lib/api/types';
@@ -8,7 +8,7 @@ import { formatDay, formatShortDay, formatWhen } from '../../lib/format/dates';
 import { formatMoney } from '../../lib/format/money';
 import { plural } from '../../lib/format/plural';
 import { REGIONS } from '../../lib/regions';
-import { toQuery, useSalesFilters, type SalesFilters } from '../../store/sales-filters';
+import { inRegion, toQuery, useSalesFilters, type SalesFilters } from '../../store/sales-filters';
 import { buttonClass } from '../ui/Button';
 import { DataTable } from '../ui/DataTable';
 import { ErrorPanel } from '../ui/ErrorPanel';
@@ -46,27 +46,24 @@ interface Result {
  * stay while the next ones load, so the table does not jump.
  */
 export function SalesTable({ regionId }: { regionId?: number }) {
-  const filters = useSalesFilters();
-  const { setFilter, setPage, setPageSize, sortBy } = filters;
+  const store = useSalesFilters();
+  const { setFilter, setPage, setPageSize, sortBy, forRegion } = store;
+  // Filters chosen in another region are cleared at once, before the store catches up.
+  const filters = inRegion(store, regionId);
   const [text, setText] = useState(filters.q);
   const [attempt, setAttempt] = useState(0);
   const [result, setResult] = useState<Result>();
   const [shown, setShown] = useState<SalePage>();
   const [sellers, setSellers] = useState<SellerList['sellers']>([]);
-  const regionRef = useRef(regionId);
 
   // The request as text: a new filter, page or attempt is a new key, and a new request.
   const queryKey = JSON.stringify(toQuery(filters, regionId));
   const key = `${queryKey}#${attempt}`;
   const loading = result?.key !== key;
 
-  // Another region: back to the first page.
   useEffect(() => {
-    if (regionRef.current !== regionId) {
-      regionRef.current = regionId;
-      setPage(1);
-    }
-  }, [regionId, setPage]);
+    forRegion(regionId);
+  }, [regionId, forRegion]);
 
   // The text is asked for 250 ms after the typing stops.
   useEffect(() => {

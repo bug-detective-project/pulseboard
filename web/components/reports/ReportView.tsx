@@ -79,7 +79,8 @@ export function ReportView({ data }: { data: ReportResult }) {
 
       <div className="grid grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)] items-start gap-4 max-wide:grid-cols-1">
         <Panel title="By seller" aside={<span className="text-[11px] text-muted">The last row is the sum of the sellers, and equals the revenue above</span>}>
-          <SellerTable report={report} />
+          {/* A new period or region is a new list: its first page. */}
+          <SellerTable key={`${report.from}|${report.to}|${regionId ?? ''}`} report={report} />
         </Panel>
         <Panel title="By region">
           {report.byRegion.length === 0 ? (
