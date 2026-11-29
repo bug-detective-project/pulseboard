@@ -54,14 +54,14 @@ describe('the sample data', () => {
     expect(rows).toEqual([
       { company: 'Brontë Bookkeeping', contact: 'Zoë Hart', city: 'Boston, MA', owner: 'Renée Dubois' },
       { company: 'Café Añejo Roasters', contact: 'José Álvarez', city: 'Santa Fe, NM', owner: 'José Ramírez' },
-      { company: "Josefina's Bakery Supply", contact: 'Carla Nuñez', city: 'El Paso, TX', owner: 'Kenji Watanabe' },
+      { company: 'Josefina\'s Bakery Supply', contact: 'Carla Nuñez', city: 'El Paso, TX', owner: 'Kenji Watanabe' },
       { company: 'Noël Design Studio', contact: 'Noël Bergström', city: 'Portland, OR', owner: 'Marisol Vega' },
       { company: 'Peña & Sons Dental', contact: 'Inés Peña', city: 'Tucson, AZ', owner: 'José Ramírez' },
       { company: 'San José Print Shop', contact: 'Marcus Lee', city: 'San Jose, CA', owner: 'Marisol Vega' },
     ]);
   });
 
-  it("every sale's total is the sum of its items", async () => {
+  it('every sale\'s total is the sum of its items', async () => {
     const totals = await one(`
       select count(*) filter (where s.total_cents <> i.total)::int as wrong,
              min(i.lines)::int as fewest, max(i.lines)::int as most
@@ -87,7 +87,7 @@ describe('the sample data', () => {
     expect(refunded).toBeLessThan(0.03);
   });
 
-  it("every customer's owner sells in the customer's region", async () => {
+  it('every customer\'s owner sells in the customer\'s region', async () => {
     // A state whose customers are owned by sellers of two regions would put a customer in the wrong one.
     const mixed = await db.query(`
       select c.state from customers c join sellers s on s.id = c.owner_id
@@ -103,7 +103,7 @@ describe('the sample data', () => {
     expect(await digest()).toBe(before);
   }, 60_000);
 
-  it("the goal of the app's month is 42,000,000", async () => {
+  it('the goal of the app\'s month is 42,000,000', async () => {
     expect(await one(`select goal_cents from goals where month = '2026-12'`)).toEqual({ goal_cents: 42_000_000 });
     expect(await one(`select count(*)::int as months, min(month) as first from goals`)).toEqual({ months: 25, first: '2024-12' });
   });
