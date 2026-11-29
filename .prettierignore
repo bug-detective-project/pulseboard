@@ -4,7 +4,12 @@
 **/*.js
 **/*.jsx
 **/*.mjs
+**/*.mts
 **/*.cjs
 package-lock.json
 node_modules/
 dist/
+.next/
+coverage/
+test-results/
+playwright-report/
