@@ -7,6 +7,8 @@ const TIME_ZONE = 'America/Los_Angeles';
 const DAY = new Intl.DateTimeFormat('en-US', { timeZone: 'UTC', month: 'short', day: 'numeric', year: 'numeric' });
 const SHORT_DAY = new Intl.DateTimeFormat('en-US', { timeZone: 'UTC', month: 'short', day: 'numeric' });
 const WEEKDAY = new Intl.DateTimeFormat('en-US', { timeZone: 'UTC', weekday: 'short' });
+const WEEKDAY_LONG = new Intl.DateTimeFormat('en-US', { timeZone: 'UTC', weekday: 'long' });
+const MONTH = new Intl.DateTimeFormat('en-US', { timeZone: 'UTC', month: 'long' });
 const WHEN = new Intl.DateTimeFormat('en-US', {
   timeZone: TIME_ZONE,
   month: 'short',
@@ -39,6 +41,16 @@ export function formatShortDay(day: string): string {
 /** "Tue". */
 export function formatWeekday(day: string): string {
   return WEEKDAY.format(noon(day));
+}
+
+/** "Tuesday". */
+export function formatWeekdayLong(day: string): string {
+  return WEEKDAY_LONG.format(noon(day));
+}
+
+/** "December", for a month ('2026-12'). */
+export function formatMonthName(month: string): string {
+  return MONTH.format(noon(`${month}-01`));
 }
 
 /** "Dec 15, 2026, 9:42 AM", the time it was in Portland. */
