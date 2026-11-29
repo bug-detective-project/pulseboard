@@ -64,7 +64,10 @@ function orderSql(filters: SaleFilters): string {
   return `order by ${column} ${direction}, s.id ${direction}`;
 }
 
-function toRow({ customerId, company, sellerId, sellerName, region, ...sale }: FlatSale): SaleRow {
+type Refs = Pick<FlatSale, 'customerId' | 'company' | 'sellerId' | 'sellerName' | 'region'>;
+
+/** A row of the query with its customer and its seller as objects. */
+function nested<T extends Refs>({ customerId, company, sellerId, sellerName, region, ...sale }: T) {
   return { ...sale, customer: { id: customerId, company }, seller: { id: sellerId, name: sellerName, region } };
 }
 
@@ -85,7 +88,7 @@ export class SalesService {
        limit $${parameters.length + 1} offset $${parameters.length + 2}`,
       [...parameters, pageSize, (page - 1) * pageSize],
     );
-    return { total, page, pageSize, from: period.from, to: period.to, sales: rows.map(toRow) };
+    return { total, page, pageSize, from: period.from, to: period.to, sales: rows.map(nested) };
   }
 
   /** Every sale of the filters, as the rows of the CSV export. */
@@ -125,7 +128,6 @@ export class SalesService {
        order by i.id`,
       [id],
     );
-    const { customerId, company, sellerId, sellerName, region, ...rest } = sale;
-    return { ...rest, customer: { id: customerId, company }, seller: { id: sellerId, name: sellerName, region }, items };
+    return { ...nested(sale), items };
   }
 }

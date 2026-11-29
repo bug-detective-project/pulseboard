@@ -1,7 +1,7 @@
 import { formatDay, formatShortDay, formatWeekdayLong } from '../../lib/format/dates';
 import { fillDays } from '../../lib/overview/fill-days';
 import type { OverviewResult } from '../../lib/overview/load';
-import { REGIONS } from '../../lib/regions';
+import { regionLabel } from '../../lib/regions';
 import { buttonClass } from '../ui/Button';
 import { ErrorPanel } from '../ui/ErrorPanel';
 import { Icon } from '../ui/Icon';
@@ -14,10 +14,6 @@ import { NoticeBar } from './NoticeBar';
 import { overviewHref, PeriodTabs } from './PeriodTabs';
 import { SalesChartFrame } from './SalesChartFrame';
 import { TopSellers } from './TopSellers';
-
-function regionName(regionId?: number): string {
-  return REGIONS.find((region) => region.id === regionId)?.name ?? 'all regions';
-}
 
 /** The overview of the period: the notice, the indicators, the days, the latest sales, the sellers, the regions. */
 export function OverviewView({ data }: { data: OverviewResult }) {
@@ -40,7 +36,7 @@ export function OverviewView({ data }: { data: OverviewResult }) {
         <div>
           <h1>Overview</h1>
           <p className="mt-0.5 text-[13px] text-muted">
-            Sales from {formatWeekdayLong(overview.from)}, {formatShortDay(overview.from)} to {formatWeekdayLong(overview.to)}, {formatDay(overview.to)} · {regionName(regionId)}
+            Sales from {formatWeekdayLong(overview.from)}, {formatShortDay(overview.from)} to {formatWeekdayLong(overview.to)}, {formatDay(overview.to)} · {regionLabel(regionId)}
           </p>
         </div>
         <div className="flex flex-wrap items-center gap-2">

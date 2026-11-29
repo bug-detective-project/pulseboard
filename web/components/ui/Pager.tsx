@@ -1,6 +1,5 @@
+import { formatCount } from '../../lib/format/plural';
 import { Button } from './Button';
-
-const COUNT = new Intl.NumberFormat('en-US');
 
 interface PagerProps {
   page: number;
@@ -20,7 +19,7 @@ interface PagerProps {
 export function Pager({ page, pageSize, total, sizes = [50, 100, 200], note, summary, onPage, onPageSize }: PagerProps) {
   const first = (page - 1) * pageSize + 1;
   const last = Math.min(page * pageSize, total);
-  const where = total === 0 ? 'Nothing to show' : `Showing ${COUNT.format(first)} to ${COUNT.format(last)} of ${COUNT.format(total)}`;
+  const where = total === 0 ? 'Nothing to show' : `Showing ${formatCount(first)} to ${formatCount(last)} of ${formatCount(total)}`;
   return (
     <div className="flex flex-wrap items-center justify-between gap-2.5 border-t border-border px-3.5 py-2 text-[11px] font-medium text-muted tabular-nums">
       <span>{summary ?? (note && total > 0 ? `${where} · ${note}` : where)}</span>

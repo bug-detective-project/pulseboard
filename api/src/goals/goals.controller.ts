@@ -2,10 +2,10 @@ import { Body, Controller, Get, Param, Put } from '@nestjs/common';
 import { ApiBody, ApiOkResponse, ApiUnprocessableEntityResponse } from '@nestjs/swagger';
 import { today } from '../clock';
 import { invalidFields } from '../errors';
+import { MONTH } from '../periods';
 import { CurrentGoal, GoalInput, SavedGoal } from './goals.dto';
 import { GoalsService } from './goals.service';
 
-const MONTH = /^\d{4}-(0[1-9]|1[0-2])$/;
 /** The largest number the goal column holds. */
 const MAX_CENTS = 2_147_483_647;
 

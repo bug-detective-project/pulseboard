@@ -12,8 +12,11 @@ interface Seller {
   regionId: number;
 }
 
-/** A sale belongs to the region of its seller; null means every region. */
-const IN_REGION = '($3::int is null or exists (select 1 from sellers se where se.id = s.seller_id and se.region_id = $3))';
+/** A sale belongs to the region of its seller; a null region (the placeholder `p`) means every region. */
+function inRegion(p: string): string {
+  return `(${p}::int is null or exists (select 1 from sellers se where se.id = s.seller_id and se.region_id = ${p}))`;
+}
+const IN_REGION = inRegion('$3');
 
 @Injectable()
 export class ReportsService {
@@ -69,7 +72,7 @@ export class ReportsService {
     }
     if (period === 'all') {
       const [{ first }] = await this.db.query(
-        `select min(s.sold_at) as first from sales s where $1::int is null or exists (select 1 from sellers se where se.id = s.seller_id and se.region_id = $1)`,
+        `select min(s.sold_at) as first from sales s where ${inRegion('$1')}`,
         [region],
       );
       return { from: first ? dayOf(first) : today, to: today };

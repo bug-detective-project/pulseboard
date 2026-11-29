@@ -6,11 +6,11 @@ import { formatDay, formatShortDay } from '../../lib/format/dates';
 import { formatMoney } from '../../lib/format/money';
 import { plural } from '../../lib/format/plural';
 import { describeDays } from '../../lib/overview/describe';
+import { CHART_HEIGHT, CHART_ROOM } from './chart-size';
 
 type Kind = 'day' | 'today' | 'zero';
 type ChartDay = DayRevenue & { kind: Kind };
 
-const HEIGHT = 260;
 /** The top of the scale when the period has no sale: $1,000, so the scale still reads. */
 const EMPTY_TOP = 100_000;
 const AXIS_TICK = { fill: 'var(--color-muted)', fontSize: 11 };
@@ -80,7 +80,7 @@ export default function SalesChart({ days, width }: { days: DayRevenue[]; width?
   // the chart skips the days with no data by itself
   const data: ChartDay[] = days.map((day) => ({ ...day, kind: day.day === today ? 'today' : day.sales === 0 ? 'zero' : 'day' }));
   const chart = (
-    <BarChart data={data} width={width} height={width ? HEIGHT : undefined} margin={{ top: 8, right: 4, bottom: 0, left: 0 }} accessibilityLayer={false}>
+    <BarChart data={data} width={width} height={width ? CHART_HEIGHT : undefined} margin={{ top: 8, right: 4, bottom: 0, left: 0 }} accessibilityLayer={false}>
       <defs>
         <pattern id="pulse-today" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
           <rect width="4" height="7" fill="var(--color-chart-2)" />
@@ -94,7 +94,7 @@ export default function SalesChart({ days, width }: { days: DayRevenue[]; width?
     </BarChart>
   );
   return (
-    <div role="img" aria-label={describeDays(days)} className="h-[260px] max-md:h-[210px]">
+    <div role="img" aria-label={describeDays(days)} className={CHART_ROOM}>
       {width ? chart : <ResponsiveContainer>{chart}</ResponsiveContainer>}
     </div>
   );

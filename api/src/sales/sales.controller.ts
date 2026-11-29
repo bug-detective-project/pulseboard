@@ -11,13 +11,16 @@ import { SalesService } from './sales.service';
 /** An id the integer column can hold; anything else is a sale that does not exist. */
 const SALE_ID = /^[1-9]\d{0,8}$/;
 
+const DAYS = [7, 30, 90, 365] as const;
+const SORTS = ['date', 'total'] as const;
+
 function readFilters(read: QueryReader): SaleFilters {
   return {
-    days: read.numberOneOf('days', [7, 30, 90, 365], 90, 'Choose 7, 30, 90 or 365 days'),
+    days: read.numberOneOf('days', DAYS, 90, 'Choose 7, 30, 90 or 365 days'),
     sellerId: read.optionalPositive('sellerId'),
     status: read.optionalOneOf('status', SALE_STATUSES, 'Choose paid or refunded'),
     q: read.text('q'),
-    sort: read.oneOf('sort', ['date', 'total'] as const, 'date', 'Choose date or total'),
+    sort: read.oneOf('sort', SORTS, 'date', 'Choose date or total'),
     dir: read.oneOf('dir', DIRECTIONS, 'desc', DIRECTION_MESSAGE),
     regionId: read.optionalPositive('regionId'),
   };
@@ -27,11 +30,11 @@ function readFilters(read: QueryReader): SaleFilters {
 function FilterQueries(): MethodDecorator {
   return (target, key, descriptor) => {
     const queries = [
-      { name: 'days', required: false, enum: [7, 30, 90, 365], description: 'The last days, today included; 90 when left out' },
+      { name: 'days', required: false, enum: [...DAYS], description: 'The last days, today included; 90 when left out' },
       { name: 'sellerId', required: false, type: Number },
       { name: 'status', required: false, enum: SALE_STATUSES },
       { name: 'q', required: false, description: 'Part of the order number or of the company, whatever the accents and the capitals' },
-      { name: 'sort', required: false, enum: ['date', 'total'] },
+      { name: 'sort', required: false, enum: [...SORTS] },
       { name: 'dir', required: false, enum: DIRECTIONS, description: 'desc when left out' },
       { name: 'regionId', required: false, type: Number, description: 'Only the sales of this region' },
     ];

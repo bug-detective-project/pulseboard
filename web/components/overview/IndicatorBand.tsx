@@ -1,10 +1,9 @@
 import type { CurrentGoal, DayRevenue, Overview } from '../../lib/api/types';
+import { formatCount } from '../../lib/format/plural';
 import { formatMoney } from '../../lib/format/money';
 import { change } from '../../lib/overview/goal';
 import { Indicator } from '../ui/Indicator';
 import { GoalCard } from './GoalCard';
-
-const COUNT = new Intl.NumberFormat('en-US');
 
 /** The four indicators in one band cut by hairlines: two rows below 1024px, one column below 420px. */
 export function IndicatorBand({ overview, goal, days, filled }: { overview: Overview; goal: CurrentGoal; days: number; filled: DayRevenue[] }) {
@@ -20,7 +19,7 @@ export function IndicatorBand({ overview, goal, days, filled }: { overview: Over
         note={note}
         trend={filled.map((day) => day.revenueCents)}
       />
-      <Indicator label="Sales" value={COUNT.format(overview.sales)} delta={change(overview.sales, previous.sales)} note={note} trend={filled.map((day) => day.sales)} />
+      <Indicator label="Sales" value={formatCount(overview.sales)} delta={change(overview.sales, previous.sales)} note={note} trend={filled.map((day) => day.sales)} />
       <Indicator
         label="Average sale"
         value={formatMoney(overview.averageCents)}

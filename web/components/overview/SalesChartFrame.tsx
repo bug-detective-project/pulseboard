@@ -2,11 +2,10 @@
 
 import dynamic from 'next/dynamic';
 import type { DayRevenue } from '../../lib/api/types';
-
-const ROOM = 'h-[260px] max-md:h-[210px]';
+import { CHART_ROOM } from './chart-size';
 
 /** The chart is drawn in the browser only, from its own file, after the rest of the page. */
-const SalesChart = dynamic(() => import('./SalesChart'), { ssr: false, loading: () => <div className={ROOM} /> });
+const SalesChart = dynamic(() => import('./SalesChart'), { ssr: false, loading: () => <div className={CHART_ROOM} /> });
 
 /** Keeps the room of the chart while its code loads, so nothing below moves. */
 export function SalesChartFrame({ days }: { days: DayRevenue[] }) {

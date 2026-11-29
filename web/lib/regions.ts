@@ -8,3 +8,13 @@ export const REGIONS = [
   { id: 3, name: 'Midwest' },
   { id: 4, name: 'Northeast' },
 ];
+
+/** The name of a region, or undefined for every region. */
+export function regionName(regionId: number | undefined): string | undefined {
+  return REGIONS.find((region) => region.id === regionId)?.name;
+}
+
+/** What a screen's heading calls the region chosen: "Mountain" or "all regions". */
+export function regionLabel(regionId: number | undefined): string {
+  return regionName(regionId) ?? 'all regions';
+}

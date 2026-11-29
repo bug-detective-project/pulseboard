@@ -7,7 +7,8 @@ import type { SalePage, SellerList } from '../../lib/api/types';
 import { formatDay, formatShortDay, formatWhen } from '../../lib/format/dates';
 import { formatMoney } from '../../lib/format/money';
 import { plural } from '../../lib/format/plural';
-import { REGIONS } from '../../lib/regions';
+import { regionLabel } from '../../lib/regions';
+import { TYPING_PAUSE_MS } from '../../lib/typing';
 import { inRegion, toQuery, useSalesFilters, type SalesFilters } from '../../store/sales-filters';
 import { buttonClass } from '../ui/Button';
 import { DataTable } from '../ui/DataTable';
@@ -15,6 +16,7 @@ import { ErrorPanel } from '../ui/ErrorPanel';
 import { Icon } from '../ui/Icon';
 import { Pager } from '../ui/Pager';
 import { Segmented } from '../ui/Segmented';
+import { SortButton } from '../ui/SortButton';
 import { StatusDot } from '../ui/StatusDot';
 
 const PERIODS: { days: SalesFilters['days']; label: string }[] = [
@@ -33,7 +35,6 @@ const ORDER = {
 
 const PICK = 'inline-flex h-8 items-center rounded-panel border border-border-strong bg-raised px-2 text-muted';
 const PICK_SELECT = 'h-full border-0 bg-transparent p-0 text-xs font-semibold text-ink';
-const SORT_BUTTON = 'inline-flex cursor-pointer items-center gap-1.5 uppercase';
 
 interface Result {
   key: string;
@@ -65,13 +66,13 @@ export function SalesTable({ regionId }: { regionId?: number }) {
     forRegion(regionId);
   }, [regionId, forRegion]);
 
-  // The text is asked for 250 ms after the typing stops.
+  // The text is asked for when the typing stops.
   useEffect(() => {
     const timer = setTimeout(() => {
       if (text.trim() !== useSalesFilters.getState().q) {
         setFilter('q', text.trim());
       }
-    }, 250);
+    }, TYPING_PAUSE_MS);
     return () => clearTimeout(timer);
   }, [text, setFilter]);
 
@@ -106,7 +107,6 @@ export function SalesTable({ regionId }: { regionId?: number }) {
     };
   }, [key, queryKey]);
 
-  const regionName = REGIONS.find((known) => known.id === regionId)?.name ?? 'all regions';
   const exportHref = `/api/sales.csv${queryString({ days: filters.days, sellerId: filters.sellerId, status: filters.status, q: filters.q, sort: filters.sort, dir: filters.dir, regionId })}`;
   const sortOf = (column: SalesFilters['sort']) => (filters.sort === column ? (filters.dir === 'asc' ? 'ascending' : 'descending') : 'none');
 
@@ -116,7 +116,7 @@ export function SalesTable({ regionId }: { regionId?: number }) {
         <div>
           <h1>Sales</h1>
           <p className="mt-0.5 min-h-5 text-[13px] text-muted">
-            {shown ? `${plural(shown.total, 'sale', 'sales')} from ${formatShortDay(shown.from)} to ${formatDay(shown.to)} · ${regionName}` : 'Loading the sales…'}
+            {shown ? `${plural(shown.total, 'sale', 'sales')} from ${formatShortDay(shown.from)} to ${formatDay(shown.to)} · ${regionLabel(regionId)}` : 'Loading the sales…'}
           </p>
         </div>
         <a href={exportHref} download className={buttonClass()}>
@@ -194,12 +194,7 @@ export function SalesTable({ regionId }: { regionId?: number }) {
                   key: 'date',
                   label: 'Date',
                   sort: sortOf('date'),
-                  header: (
-                    <button type="button" onClick={() => sortBy('date')} className={SORT_BUTTON}>
-                      Date
-                      <Icon name="sort" className="size-3" />
-                    </button>
-                  ),
+                  header: <SortButton label="Date" onClick={() => sortBy('date')} />,
                   cell: (sale) => formatWhen(sale.soldAt),
                 },
                 { key: 'customer', header: 'Customer', cell: (sale) => sale.customer.company },
@@ -211,12 +206,7 @@ export function SalesTable({ regionId }: { regionId?: number }) {
                   label: 'Total',
                   align: 'right',
                   sort: sortOf('total'),
-                  header: (
-                    <button type="button" onClick={() => sortBy('total')} className={SORT_BUTTON}>
-                      Total
-                      <Icon name="sort" className="size-3" />
-                    </button>
-                  ),
+                  header: <SortButton label="Total" onClick={() => sortBy('total')} />,
                   cell: (sale) => formatMoney(sale.totalCents),
                 },
               ]}

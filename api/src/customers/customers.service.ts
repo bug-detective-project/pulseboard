@@ -2,6 +2,7 @@ import { Injectable } from '@nestjs/common';
 import { DataSource } from 'typeorm';
 import { TIME_ZONE } from '../clock';
 import { instants, lastDays } from '../periods';
+import { likePattern } from '../query';
 import type { CustomerFilters, CustomerPage, CustomerRow } from './customers.dto';
 
 const PAGE_SIZE = 25;
@@ -18,7 +19,7 @@ export class CustomersService {
     const words = filters.q
       .split(/\s+/)
       .filter((word) => word !== '')
-      .map((word) => `%${word.replace(/[\\%_]/g, (character) => `\\${character}`)}%`);
+      .map(likePattern);
     const parameters: unknown[] = [];
     const conditions: string[] = [];
     for (const word of words) {

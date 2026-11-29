@@ -1,5 +1,8 @@
 import { addDays, endOfDay, startOfDay } from './clock';
 
+/** A month as the API takes it: '2026-11'. */
+export const MONTH = /^\d{4}-(0[1-9]|1[0-2])$/;
+
 /** A run of days, both included ('2026-11-16' to '2026-12-15'). */
 export interface Period {
   from: string;

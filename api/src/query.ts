@@ -90,7 +90,6 @@ export class QueryReader {
 }
 
 export const DIRECTIONS = ['asc', 'desc'] as const;
-export type Direction = (typeof DIRECTIONS)[number];
 export const DIRECTION_MESSAGE = 'Choose asc or desc';
 
 /** A text to look for inside a column with LIKE: %, _ and \ stand for themselves. */

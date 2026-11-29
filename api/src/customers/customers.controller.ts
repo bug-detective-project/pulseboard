@@ -5,6 +5,8 @@ import { DIRECTION_MESSAGE, DIRECTIONS, QueryReader } from '../query';
 import { CustomerPage } from './customers.dto';
 import { CustomersService } from './customers.service';
 
+const SORTS = ['name', 'lastPurchase'] as const;
+
 @Controller('customers')
 export class CustomersController {
   constructor(private readonly customers: CustomersService) {}
@@ -14,12 +16,12 @@ export class CustomersController {
   @ApiQuery({ name: 'ownerId', required: false, type: Number })
   @ApiQuery({ name: 'regionId', required: false, type: Number })
   @ApiQuery({ name: 'page', required: false, type: Number, description: '25 customers a page' })
-  @ApiQuery({ name: 'sort', required: false, enum: ['name', 'lastPurchase'] })
+  @ApiQuery({ name: 'sort', required: false, enum: [...SORTS] })
   @ApiQuery({ name: 'dir', required: false, enum: DIRECTIONS, description: 'asc by name and desc by last purchase when left out' })
   @ApiOkResponse({ type: CustomerPage })
   list(@Query() query: Record<string, unknown>): Promise<CustomerPage> {
     const read = new QueryReader(query);
-    const sort = read.oneOf('sort', ['name', 'lastPurchase'] as const, 'name', 'Choose name or lastPurchase');
+    const sort = read.oneOf('sort', SORTS, 'name', 'Choose name or lastPurchase');
     const filters = {
       q: read.text('q'),
       ownerId: read.optionalPositive('ownerId'),

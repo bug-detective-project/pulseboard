@@ -3,13 +3,11 @@ import { ApiOkResponse, ApiProduces, ApiQuery } from '@nestjs/swagger';
 import type { Response } from 'express';
 import { monthOf, today } from '../clock';
 import { toCsv } from '../csv';
-import { previousMonth } from '../periods';
+import { MONTH, previousMonth } from '../periods';
 import { QueryReader } from '../query';
 import type { ReportPeriod } from './reports.dto';
 import { SalesReport } from './reports.dto';
 import { ReportsService } from './reports.service';
-
-const MONTH = /^\d{4}-(0[1-9]|1[0-2])$/;
 
 /** The period of the request; without one, the last whole month before the app's day. */
 function readPeriod(read: QueryReader, day: string): ReportPeriod {

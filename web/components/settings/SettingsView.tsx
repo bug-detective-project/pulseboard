@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react';
 import type { CurrentGoal } from '../../lib/api/types';
+import { formatCount } from '../../lib/format/plural';
 import { formatDay, formatWhen } from '../../lib/format/dates';
 import { formatMoney } from '../../lib/format/money';
 import { buttonClass } from '../ui/Button';
@@ -15,7 +16,6 @@ export interface DatabaseNumbers {
   firstSale: string;
 }
 
-const COUNT = new Intl.NumberFormat('en-US');
 /** 9:42 AM of December 15, 2026 in Portland: the example of the formats. */
 const EXAMPLE_INSTANT = '2026-12-15T17:42:00.000Z';
 
@@ -54,9 +54,9 @@ export function SettingsView({ goal, numbers }: { goal: CurrentGoal; numbers: Da
           <Panel title="Data">
             <Values
               rows={[
-                ['Sales on record', COUNT.format(numbers.sales)],
-                ['Customers', COUNT.format(numbers.customers)],
-                ['Sellers', `${COUNT.format(numbers.sellers)} in ${numbers.regions} regions`],
+                ['Sales on record', formatCount(numbers.sales)],
+                ['Customers', formatCount(numbers.customers)],
+                ['Sellers', `${formatCount(numbers.sellers)} in ${numbers.regions} regions`],
                 ['First sale', formatDay(numbers.firstSale)],
               ]}
             />

@@ -2,13 +2,13 @@
 
 import { useState } from 'react';
 import type { SalesReport } from '../../lib/api/types';
+import { formatCount } from '../../lib/format/plural';
 import { Avatar } from '../ui/Avatar';
 import { DataTable } from '../ui/DataTable';
 import { Pager } from '../ui/Pager';
 import { formatMoney } from './money';
 
 const PAGE_SIZE = 8;
-const COUNT = new Intl.NumberFormat('en-US');
 const TOTAL_CELL = 'px-3.5 py-[9px] text-[13.5px] max-lg:flex max-lg:justify-between max-lg:px-0 max-lg:py-0.5 max-lg:before:label max-lg:before:text-[10px] max-lg:before:content-[attr(data-label)]';
 
 /**
@@ -39,7 +39,7 @@ export function SellerTable({ report }: { report: SalesReport }) {
             ),
           },
           { key: 'region', header: 'Region', cell: (row) => row.region },
-          { key: 'sales', header: 'Sales', align: 'right', cell: (row) => COUNT.format(row.sales) },
+          { key: 'sales', header: 'Sales', align: 'right', cell: (row) => formatCount(row.sales) },
           { key: 'revenue', header: 'Revenue', align: 'right', cell: (row) => formatMoney(row.revenueCents) },
           { key: 'average', header: 'Average', align: 'right', cell: (row) => formatMoney(row.averageCents) },
           { key: 'share', header: 'Share', align: 'right', cell: (row) => `${row.sharePercent.toFixed(1)}%` },
@@ -51,7 +51,7 @@ export function SellerTable({ report }: { report: SalesReport }) {
               {report.byRegion.length === 1 ? '1 region' : `${report.byRegion.length} regions`}
             </td>
             <td data-label="Sales" className={`${TOTAL_CELL} text-right tabular-nums`}>
-              {COUNT.format(report.sales)}
+              {formatCount(report.sales)}
             </td>
             <td data-label="Revenue" className={`${TOTAL_CELL} text-right tabular-nums`}>
               {formatMoney(report.revenueCents)}

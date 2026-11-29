@@ -2,13 +2,14 @@
 
 import { useEffect, useState } from 'react';
 import type { SellerList } from '../../lib/api/types';
+import { TYPING_PAUSE_MS } from '../../lib/typing';
 import { Icon } from '../ui/Icon';
 
 interface CustomerSearchProps {
   text: string;
   owners: SellerList['sellers'];
   ownerId?: number;
-  /** Called 250 ms after the typing stops, with the text trimmed. */
+  /** Called when the typing stops (TYPING_PAUSE_MS), with the text trimmed. */
   onSearch: (text: string) => void;
   onOwner: (ownerId: number | undefined) => void;
 }
@@ -22,7 +23,7 @@ export function CustomerSearch({ text, owners, ownerId, onSearch, onOwner }: Cus
       if (typed.trim() !== text) {
         onSearch(typed.trim());
       }
-    }, 250);
+    }, TYPING_PAUSE_MS);
     return () => clearTimeout(timer);
   }, [typed, text, onSearch]);
 
