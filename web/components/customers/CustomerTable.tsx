@@ -142,7 +142,7 @@ export function CustomerTable({ regionId }: { regionId?: number }) {
             pageSize={shown.pageSize}
             total={shown.total}
             note={ORDER[`${filters.sort}-${filters.dir}`]}
-            summary={filters.q ? `${plural(shown.total, 'customer', 'customers')} match "${filters.q}"` : undefined}
+            summary={filters.q ? `${plural(shown.total, 'customer', 'customers')} ${shown.total === 1 ? 'matches' : 'match'} "${filters.q}"` : undefined}
             onPage={setPage}
           />
         </div>

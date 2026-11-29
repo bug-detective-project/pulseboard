@@ -11,6 +11,8 @@ type Kind = 'day' | 'today' | 'zero';
 type ChartDay = DayRevenue & { kind: Kind };
 
 const HEIGHT = 260;
+/** The top of the scale when the period has no sale: $1,000, so the scale still reads. */
+const EMPTY_TOP = 100_000;
 const AXIS_TICK = { fill: 'var(--color-muted)', fontSize: 11 };
 
 /** "$24k", "$1.5k", "$500", "$0": the scale of the chart. */
@@ -86,7 +88,7 @@ export default function SalesChart({ days, width }: { days: DayRevenue[]; width?
       </defs>
       <CartesianGrid vertical={false} stroke="var(--color-border)" />
       <XAxis dataKey="day" tickFormatter={formatShortDay} interval="preserveStartEnd" minTickGap={28} tick={AXIS_TICK} tickLine={false} axisLine={{ stroke: 'var(--color-border-strong)' }} />
-      <YAxis tickFormatter={shortMoney} width={44} tick={AXIS_TICK} tickLine={false} axisLine={false} />
+      <YAxis tickFormatter={shortMoney} width={44} tick={AXIS_TICK} tickLine={false} axisLine={false} domain={[0, (top: number) => (top > 0 ? top : EMPTY_TOP)]} />
       <Tooltip cursor={{ fill: 'var(--color-chart)', fillOpacity: 0.08 }} content={<DayTip />} />
       <Bar dataKey="revenueCents" minPointSize={2} isAnimationActive={false} shape={(props: unknown) => <DayBar {...(props as BarShape)} />} />
     </BarChart>

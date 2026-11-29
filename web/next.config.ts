@@ -1,6 +1,9 @@
 import type { NextConfig } from 'next';
 
-/** Where the API listens. The site sends every /api request there, so the browser talks to one address. */
+/**
+ * Where the API listens. The site sends every /api request there, so the browser talks to one
+ * address. Next.js writes this target into the build: `npm run build` reads API_URL, not `next start`.
+ */
 const apiUrl = process.env.API_URL ?? 'http://127.0.0.1:3001';
 
 const nextConfig: NextConfig = {

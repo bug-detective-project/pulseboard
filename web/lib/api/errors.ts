@@ -33,5 +33,9 @@ export async function readAnswer<T>(response: Response): Promise<T> {
     return (await response.json()) as T;
   }
   const body = (await response.json().catch(() => null)) as { error?: string; fields?: Record<string, string> } | null;
+  if (!body?.error && response.status >= 500) {
+    // Not an answer of the API: the site's /api could not reach it.
+    throw new ApiError(UNREACHABLE, response.status);
+  }
   throw new ApiError(body?.error ?? `The API answered ${response.status}`, response.status, body?.fields);
 }

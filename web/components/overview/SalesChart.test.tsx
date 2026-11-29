@@ -27,6 +27,16 @@ describe('SalesChart', () => {
     expect(container.querySelector('[data-day="2026-12-15"]')).toHaveAttribute('data-kind', 'today');
   });
 
+  it('keeps a scale for a period with no sale', () => {
+    const empty = fillDays([], '2026-11-16', '2026-12-15');
+    const { container } = render(<SalesChart days={empty} width={600} />);
+
+    // Recharts draws the labels of the scale in a layer of their own; they are the texts in dollars.
+    const ticks = [...container.querySelectorAll('text')].map((text) => text.textContent ?? '').filter((text) => text.startsWith('$'));
+    expect(ticks.length).toBeGreaterThan(1);
+    expect(new Set(ticks).size).toBe(ticks.length);
+  });
+
   it('names today and the days with no sale in its description', () => {
     const twoDays = [
       { day: '2026-11-25', revenueCents: 2000, sales: 1 },
