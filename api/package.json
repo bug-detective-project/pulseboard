@@ -7,11 +7,11 @@
     "node": ">=26.12.1"
   },
   "scripts": {
-    "dev": "node --watch --import @swc-node/register/esm-register src/main.ts",
-    "start": "node --import @swc-node/register/esm-register src/main.ts",
+    "dev": "node --watch -r @swc-node/register src/main.ts",
+    "start": "node -r @swc-node/register src/main.ts",
     "typecheck": "tsc --noEmit",
-    "db:reset": "node --import @swc-node/register/esm-register src/scripts/reset-db.ts",
-    "db:migrate": "node --import @swc-node/register/esm-register src/scripts/migrate.ts",
+    "db:reset": "node -r @swc-node/register src/scripts/reset-db.ts",
+    "db:migrate": "node -r @swc-node/register src/scripts/migrate.ts",
     "test": "vitest run"
   },
   "dependencies": {
