@@ -18,3 +18,21 @@ export async function countQueries(run: () => Promise<unknown>): Promise<number>
       and s.query not ilike '%pg_stat_statements%'`);
   return calls;
 }
+
+/**
+ * How many blocks (8 kB pages) the statements whose text matches `pattern` (an ILIKE pattern)
+ * read while `run` ran, from the buffer cache or from the disk.
+ */
+export async function blocksRead(run: () => Promise<unknown>, pattern: string): Promise<number> {
+  const db = await getDataSource();
+  await db.query('select pg_stat_statements_reset()');
+  await run();
+  const [{ blocks }] = await db.query(
+    `select coalesce(sum(s.shared_blks_hit + s.shared_blks_read), 0)::int as blocks
+     from pg_stat_statements s
+     join pg_database d on d.oid = s.dbid
+     where d.datname = current_database() and s.query ilike $1 and s.query not ilike '%pg_stat_statements%'`,
+    [pattern],
+  );
+  return blocks;
+}

@@ -3,6 +3,7 @@ import { NestFactory } from '@nestjs/core';
 import type { NestExpressApplication } from '@nestjs/platform-express';
 import type { NextFunction, Request, Response } from 'express';
 import { AppModule } from './app.module';
+import { setupDocs } from './docs';
 import { ApiError } from './errors';
 
 /** The API of PulseBoard, under /api, ready for `init()` or `listen()`. */
@@ -13,6 +14,7 @@ export async function createApp(): Promise<INestApplication> {
   app.use(allowedHost);
   app.setGlobalPrefix('api');
   app.useGlobalFilters(new ErrorFilter());
+  setupDocs(app);
   return app;
 }
 

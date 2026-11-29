@@ -76,6 +76,11 @@ export class QueryReader {
     return found;
   }
 
+  /** Notes a parameter whose value the API does not accept. */
+  reject(name: string, message: string): void {
+    this.fields[name] ??= message;
+  }
+
   /** Refuses the request if any parameter had a value the API does not accept. */
   done(): void {
     if (Object.keys(this.fields).length > 0) {

@@ -1,7 +1,8 @@
 import { BadRequestException, Controller, Get, Query } from '@nestjs/common';
+import { ApiOkResponse, ApiQuery } from '@nestjs/swagger';
 import { today } from '../clock';
 import { QueryReader } from '../query';
-import type { Overview } from './overview.dto';
+import { Overview } from './overview.dto';
 import { OverviewService } from './overview.service';
 
 const PERIODS = [7, 30, 90] as const;
@@ -11,6 +12,9 @@ export class OverviewController {
   constructor(private readonly overview: OverviewService) {}
 
   @Get()
+  @ApiQuery({ name: 'days', required: false, enum: PERIODS, description: 'The last 7, 30 or 90 days, today included; 30 when left out' })
+  @ApiQuery({ name: 'regionId', required: false, type: Number, description: 'Only the sales of this region' })
+  @ApiOkResponse({ type: Overview })
   get(@Query() query: Record<string, unknown>): Promise<Overview> {
     const read = new QueryReader(query);
     const days = PERIODS.find((option) => String(option) === (query.days ?? '30'));

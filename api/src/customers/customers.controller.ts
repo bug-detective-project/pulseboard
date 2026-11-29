@@ -1,7 +1,8 @@
 import { Controller, Get, Query } from '@nestjs/common';
+import { ApiOkResponse, ApiQuery } from '@nestjs/swagger';
 import { today } from '../clock';
 import { DIRECTION_MESSAGE, DIRECTIONS, QueryReader } from '../query';
-import type { CustomerPage } from './customers.dto';
+import { CustomerPage } from './customers.dto';
 import { CustomersService } from './customers.service';
 
 @Controller('customers')
@@ -9,6 +10,13 @@ export class CustomersController {
   constructor(private readonly customers: CustomersService) {}
 
   @Get()
+  @ApiQuery({ name: 'q', required: false, description: 'Words that must all appear in the company, the contact or the city, whatever the accents and the capitals' })
+  @ApiQuery({ name: 'ownerId', required: false, type: Number })
+  @ApiQuery({ name: 'regionId', required: false, type: Number })
+  @ApiQuery({ name: 'page', required: false, type: Number, description: '25 customers a page' })
+  @ApiQuery({ name: 'sort', required: false, enum: ['name', 'lastPurchase'] })
+  @ApiQuery({ name: 'dir', required: false, enum: DIRECTIONS, description: 'asc by name and desc by last purchase when left out' })
+  @ApiOkResponse({ type: CustomerPage })
   list(@Query() query: Record<string, unknown>): Promise<CustomerPage> {
     const read = new QueryReader(query);
     const sort = read.oneOf('sort', ['name', 'lastPurchase'] as const, 'name', 'Choose name or lastPurchase');

@@ -28,6 +28,12 @@ export function monthPeriod(month: string): Period {
   return { from: `${month}-01`, to: `${month}-${String(last).padStart(2, '0')}` };
 }
 
+/** The month before ('2026-11' for '2026-12', '2025-12' for '2026-01'). */
+export function previousMonth(month: string): string {
+  const [year, number] = month.split('-').map(Number);
+  return number === 1 ? `${year - 1}-12` : `${year}-${String(number - 1).padStart(2, '0')}`;
+}
+
 /** From January 1 to today. */
 export function yearToDate(today: string): Period {
   return { from: `${today.slice(0, 4)}-01-01`, to: today };

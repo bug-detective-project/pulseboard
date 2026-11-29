@@ -1,7 +1,8 @@
 import { Body, Controller, Get, Param, Put } from '@nestjs/common';
+import { ApiBody, ApiOkResponse, ApiUnprocessableEntityResponse } from '@nestjs/swagger';
 import { today } from '../clock';
 import { invalidFields } from '../errors';
-import type { CurrentGoal, SavedGoal } from './goals.dto';
+import { CurrentGoal, GoalInput, SavedGoal } from './goals.dto';
 import { GoalsService } from './goals.service';
 
 const MONTH = /^\d{4}-(0[1-9]|1[0-2])$/;
@@ -13,11 +14,15 @@ export class GoalsController {
   constructor(private readonly goals: GoalsService) {}
 
   @Get('current')
+  @ApiOkResponse({ type: CurrentGoal })
   current(): Promise<CurrentGoal> {
     return this.goals.current(today());
   }
 
   @Put(':month')
+  @ApiBody({ type: GoalInput })
+  @ApiOkResponse({ type: SavedGoal })
+  @ApiUnprocessableEntityResponse({ description: 'The month or the goal is not valid; `fields` says which' })
   save(@Param('month') month: string, @Body() body: unknown): Promise<SavedGoal> {
     const fields: Record<string, string> = {};
     if (!MONTH.test(month)) {
