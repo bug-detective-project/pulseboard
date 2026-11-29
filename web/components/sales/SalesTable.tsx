@@ -53,7 +53,7 @@ export function SalesTable({ regionId }: { regionId?: number }) {
   const [result, setResult] = useState<Result>();
   const [shown, setShown] = useState<SalePage>();
   const [sellers, setSellers] = useState<SellerList['sellers']>([]);
-  const region = useRef(regionId);
+  const regionRef = useRef(regionId);
 
   // The request as text: a new filter, page or attempt is a new key, and a new request.
   const queryKey = JSON.stringify(toQuery(filters, regionId));
@@ -62,8 +62,8 @@ export function SalesTable({ regionId }: { regionId?: number }) {
 
   // Another region: back to the first page.
   useEffect(() => {
-    if (region.current !== regionId) {
-      region.current = regionId;
+    if (regionRef.current !== regionId) {
+      regionRef.current = regionId;
       setPage(1);
     }
   }, [regionId, setPage]);
