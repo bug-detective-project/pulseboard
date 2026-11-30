@@ -1,0 +1,40 @@
+{
+  "name": "pulseboard",
+  "version": "1.0.0",
+  "type": "module",
+  "private": true,
+  "workspaces": [
+    "api",
+    "web"
+  ],
+  "engines": {
+    "node": ">=26.12.1"
+  },
+  "scripts": {
+    "dev": "concurrently --names api,web --prefix-colors blue,green \"npm run dev -w api\" \"npm run dev -w web\"",
+    "preview": "npm run build -w web && concurrently --names api,web --prefix-colors blue,green \"npm run start -w api\" \"npm run start -w web\"",
+    "build": "npm run build -w web",
+    "typecheck": "npm run typecheck -w api && npm run typecheck -w web",
+    "test": "vitest run",
+    "db:reset": "npm run db:reset -w api",
+    "db:migrate": "npm run db:migrate -w api",
+    "lint": "eslint . && npm run typecheck",
+    "lint:fix": "eslint . --fix",
+    "format": "prettier --write .",
+    "format:check": "prettier --check ."
+  },
+  "devDependencies": {
+    "@eslint-react/eslint-plugin": "5.30.2",
+    "@eslint/js": "10.0.1",
+    "@stylistic/eslint-plugin": "6.0.0",
+    "@types/node": "26.6.5",
+    "concurrently": "10.0.7",
+    "eslint": "10.15.0",
+    "eslint-plugin-react-hooks": "7.1.1",
+    "globals": "17.14.0",
+    "prettier": "3.10.1",
+    "typescript": "6.0.3",
+    "typescript-eslint": "8.72.2",
+    "vitest": "5.0.5"
+  }
+}
