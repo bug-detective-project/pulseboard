@@ -16,6 +16,6 @@
 5. **Use o token de texto secundário.** No `Indicator.tsx` e no `Pager.tsx`, `text-muted` no lugar de `text-[#5b6b7d]` e `text-[#56677a]`. A cor do token é definida uma vez no `globals.css` e foi escolhida para passar em todo painel do tema.
 6. **Confira de novo** em 375 px: nada escorrega, os indicadores se empilham e a auditoria fica limpa.
 
-A referência também acrescenta um teste de regressão, `web/components/ui/tokensOnly.test.ts`: nenhum componente ou página do site escreve uma cor na mão (`#…` ou `rgb(…)`); as cores moram nos tokens.
+A referência também acrescenta um teste de regressão, `web/components/ui/tokensOnly.test.ts`: nenhum componente ou página do site escreve uma cor na mão (`#…` ou `rgb(…)`) no código, fora os comentários; as cores moram nos tokens.
 
 Depois rode `npm test`, confira a largura de celular mais uma vez e mova o cartão para **In QA**.

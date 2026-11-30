@@ -1,5 +1,6 @@
 import { expect, test } from '@playwright/test';
 import { currentGoal, dollars } from '../../../support/app.ts';
+import { withoutGoal } from '../../../support/database.ts';
 import { scriptBytes } from '../../../support/measure.ts';
 
 /** The budget of the overview with the card: at most this many compressed bytes of script (about 260,000 without it). */
@@ -47,5 +48,17 @@ test.describe('Ticket front-9: the goal card on the overview, within the budget'
 
     const bytes = await scriptBytes(page, '/');
     expect(bytes, `compressed bytes of script asked for by the overview: ${bytes}`).toBeLessThanOrEqual(SCRIPT_BUDGET);
+  });
+
+  test('a month with no goal shows "Not set" and the way to Settings', async ({ page, request }) => {
+    const goal = await currentGoal(request);
+
+    await withoutGoal(goal.month, async () => {
+      await page.goto('/');
+
+      await expect(page.getByText('Not set', { exact: true })).toBeVisible();
+      await expect(page.getByRole('link', { name: 'Set the goal in Settings' })).toHaveAttribute('href', '/settings');
+    });
+    expect((await currentGoal(request)).goalCents, 'the goal is back after the check').toBe(goal.goalCents);
   });
 });

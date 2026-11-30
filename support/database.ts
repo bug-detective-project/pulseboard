@@ -46,3 +46,24 @@ export async function monthInDatabase(month: string): Promise<MonthInDatabase> {
     await client.end();
   }
 }
+
+/**
+ * Runs `check` while `month` has no goal in the database of DATABASE_URL (the API refuses to save a
+ * goal of zero, so a month without one is a row taken away), and puts the goal back afterwards.
+ */
+export async function withoutGoal(month: string, check: () => Promise<void>): Promise<void> {
+  const client = new pg.Client({ connectionString: process.env.DATABASE_URL });
+  await client.connect();
+  try {
+    const { rows } = await client.query<{ goal_cents: number }>('delete from goals where month = $1 returning goal_cents', [month]);
+    try {
+      await check();
+    } finally {
+      for (const row of rows) {
+        await client.query('insert into goals (month, goal_cents) values ($1, $2)', [month, row.goal_cents]);
+      }
+    }
+  } finally {
+    await client.end();
+  }
+}

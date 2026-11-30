@@ -16,6 +16,6 @@
 5. **Use the token for secondary text.** In `Indicator.tsx` and `Pager.tsx`, `text-muted` instead of `text-[#5b6b7d]` and `text-[#56677a]`. The token's colour is defined once in `globals.css` and was chosen to pass on every panel of the theme.
 6. **Check again** at 375 px: nothing slides, the indicators stack, and the audit is clean.
 
-The reference also adds a regression test, `web/components/ui/tokensOnly.test.ts`: no component or page of the site writes a colour by hand (`#…` or `rgb(…)`); colours live in the tokens.
+The reference also adds a regression test, `web/components/ui/tokensOnly.test.ts`: no component or page of the site writes a colour by hand (`#…` or `rgb(…)`) in its code, comments aside; colours live in the tokens.
 
 Then run `npm test`, check the phone width once more, and move the card to **In QA**.

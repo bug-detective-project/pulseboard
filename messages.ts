@@ -50,7 +50,7 @@ export const messages: Record<Language, Messages> = {
         type === 'build'
           ? 'Gate 2 failed: the ticket is not delivered yet. Part of what it asks for is still missing or does not work.'
           : type === 'optimize'
-            ? 'Gate 2 failed: the goal of the ticket is not reached yet. There is no bug to find: the measure below is still on the wrong side of its target.'
+            ? 'Gate 2 failed: the goal of the ticket is not reached yet. The failing check below says what is missing: a measure on the wrong side of its target, or a result that is no longer right.'
             : 'Gate 2 failed: the reported bug is still unresolved. The app still shows the behavior described in the ticket.',
       timeout: (seconds) =>
         `Timeout: QA exceeded the time limit of ${seconds} seconds, possibly because of a hang or infinite loop.`,
@@ -87,7 +87,7 @@ export const messages: Record<Language, Messages> = {
         type === 'build'
           ? 'Gate 2 falhou: o ticket ainda não foi entregue. Parte do que ele pede ainda falta ou não funciona.'
           : type === 'optimize'
-            ? 'Gate 2 falhou: a meta do ticket ainda não foi atingida. Não há defeito a achar: a medida abaixo ainda está do lado errado do alvo.'
+            ? 'Gate 2 falhou: a meta do ticket ainda não foi atingida. A conferência que falhou, abaixo, diz o que falta: uma medida do lado errado do alvo, ou um resultado que deixou de estar certo.'
             : 'Gate 2 falhou: o bug reportado ainda não foi resolvido. A aplicação ainda apresenta o comportamento descrito no ticket.',
       timeout: (seconds) =>
         `Timeout: o QA excedeu o limite de ${seconds} segundos, possivelmente por causa de um travamento ou loop infinito.`,
