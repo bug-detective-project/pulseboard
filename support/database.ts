@@ -11,6 +11,21 @@ export interface MonthInDatabase {
   refundedSales: number;
 }
 
+/** Every paid sale in the database of DATABASE_URL, added up by seller: sellerId → sales and cents. */
+export async function paidBySeller(): Promise<Map<number, { sales: number; revenueCents: number }>> {
+  const client = new pg.Client({ connectionString: process.env.DATABASE_URL });
+  await client.connect();
+  try {
+    const { rows } = await client.query<{ sellerId: number; sales: number; revenueCents: number }>(
+      `select seller_id as "sellerId", count(*)::int as sales, sum(total_cents)::bigint::float8 as "revenueCents"
+       from sales where status = 'paid' group by seller_id`,
+    );
+    return new Map(rows.map(({ sellerId, sales, revenueCents }) => [sellerId, { sales, revenueCents }]));
+  } finally {
+    await client.end();
+  }
+}
+
 /** The sales of `month` (2026-11) in the database of DATABASE_URL, from midnight to midnight in Portland. */
 export async function monthInDatabase(month: string): Promise<MonthInDatabase> {
   const client = new pg.Client({ connectionString: process.env.DATABASE_URL });

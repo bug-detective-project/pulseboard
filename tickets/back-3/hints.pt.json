@@ -1,0 +1,7 @@
+{
+  "hints": [
+    "Divida o tempo da requisição nos passos dela: as consultas (o pg_stat_statements diz milissegundos) e o que a API faz com as linhas depois. Ponha um `console.time` em volta de cada passo do `ReportsService.salesReport` e peça o relatório de todo o período.",
+    "O tempo está no `groupBySeller` em `api/src/reports/group-by-seller.ts`. Para cada uma das 59.000 linhas ele filtra as 59.000 linhas de novo para achar as vendas do mesmo vendedor: cerca de 3,5 bilhões de comparações. O trabalho cresce com o quadrado do número de vendas.",
+    "Passe pelas linhas uma vez só, guardando um total corrente por vendedor no `Map` que já está lá: para cada linha, pegue a entrada do vendedor dela (ou uma nova), some 1 às vendas e os centavos da linha à receita, e some os centavos à receita geral. Deixar o banco fazer `group by seller_id` é outro caminho válido."
+  ]
+}

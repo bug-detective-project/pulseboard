@@ -1,0 +1,56 @@
+diff --git a/api/src/reports/group-by-seller.ts b/api/src/reports/group-by-seller.ts
+index 340dff2..4a64478 100644
+--- a/api/src/reports/group-by-seller.ts
++++ b/api/src/reports/group-by-seller.ts
+@@ -6,19 +6,21 @@ export function sharePercent(part: number, whole: number): number {
+ }
+ 
+ /**
+- * The paid sales of a period, added up by seller: how many, how much, the average and the share
+- * of the revenue. The highest revenue first.
++ * The paid sales of a period, added up by seller in one pass: how many, how much, the average
++ * and the share of the revenue. The highest revenue first.
+  */
+ export function groupBySeller(
+   rows: { sellerId: number; totalCents: number }[],
+   sellers: { id: number; name: string; region: string }[],
+ ): SellerRow[] {
+-  const revenue = rows.reduce((sum, row) => sum + row.totalCents, 0);
+   const totals = new Map<number, { sales: number; revenueCents: number }>();
+-  // Each sale brings its seller's line up to date, so a line is complete as soon as it exists.
++  let revenue = 0;
+   for (const row of rows) {
+-    const sameSeller = rows.filter((other) => other.sellerId === row.sellerId);
+-    totals.set(row.sellerId, { sales: sameSeller.length, revenueCents: sameSeller.reduce((sum, other) => sum + other.totalCents, 0) });
++    const seller = totals.get(row.sellerId) ?? { sales: 0, revenueCents: 0 };
++    seller.sales += 1;
++    seller.revenueCents += row.totalCents;
++    totals.set(row.sellerId, seller);
++    revenue += row.totalCents;
+   }
+   const grouped: SellerRow[] = [];
+   for (const seller of sellers) {
+diff --git a/api/src/reports/groupFast.test.ts b/api/src/reports/groupFast.test.ts
+new file mode 100644
+index 0000000..2918763
+--- /dev/null
++++ b/api/src/reports/groupFast.test.ts
+@@ -0,0 +1,18 @@
++import { describe, expect, it } from 'vitest';
++import { groupBySeller } from './group-by-seller';
++
++describe('groupBySeller, on two years of sales', () => {
++  it('groups 60,000 rows of 40 sellers in under 100 ms', () => {
++    const sellers = Array.from({ length: 40 }, (_, index) => ({ id: index + 1, name: `Seller ${index + 1}`, region: 'West' }));
++    const rows = Array.from({ length: 60_000 }, (_, index) => ({ sellerId: (index % 40) + 1, totalCents: 1000 + (index % 997) }));
++
++    const started = performance.now();
++    const grouped = groupBySeller(rows, sellers);
++    const elapsed = performance.now() - started;
++
++    expect(grouped).toHaveLength(40);
++    expect(grouped.reduce((sum, row) => sum + row.sales, 0)).toBe(60_000);
++    expect(grouped.reduce((sum, row) => sum + row.revenueCents, 0)).toBe(rows.reduce((sum, row) => sum + row.totalCents, 0));
++    expect(elapsed).toBeLessThan(100);
++  }, 60_000);
++});

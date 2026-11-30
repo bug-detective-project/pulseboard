@@ -1,0 +1,7 @@
+{
+  "hints": [
+    "Split the request's time into its steps: the queries (pg_stat_statements says milliseconds) and what the API does with the rows afterwards. Put a `console.time` around each step of `ReportsService.salesReport` and request the report of all time.",
+    "The time is in `groupBySeller` in `api/src/reports/group-by-seller.ts`. For each of the 59,000 rows it filters all 59,000 rows again to find the same seller's sales: about 3.5 billion comparisons. The work grows with the square of the number of sales.",
+    "Go through the rows once, keeping a running total per seller in the `Map` that is already there: for each row, take its seller's entry (or a new one), add 1 to its sales and the row's cents to its revenue, and add the cents to the overall revenue. Letting the database `group by seller_id` is another valid way."
+  ]
+}

@@ -109,7 +109,7 @@ Each ticket branch is `main` + its `bug.patch` + its Jira card (`TICKET.en.md`, 
   | front-9 | requests to `/api` while the overview loads, and script bytes of `/` | at most 1 request, at most 275,000 bytes |
   | back-1 | queries of `GET /api/sales` for 50 rows and for 200 rows | the same number for both, at most 6 |
   | back-2 | blocks read by the monthly sales report | under 300 |
-  | back-3 | time of the sales report of all periods, by seller | under 1 second, best of three |
+  | back-3 | time of the whole request `GET /api/reports/sales?period=all` (the report by seller of all time), after a warm-up; each timed run gives up at 2 s, so a slow branch does not spend the run's time | under 1 second, best of three |
 
 - Every run loads the full sample data, generated without randomness around the app's day, so it is the same on every computer. Tests read expected values from the API where the ticket does not fix them; a spec hard-codes a value only when its card states it.
 - Each test checks observable behavior, so any valid fix passes (front-3 may page or virtualize the list; back-2 may change the filter or add an index that serves it; back-3 may group in one pass or in the database).

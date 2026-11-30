@@ -86,6 +86,10 @@
       "back-2": {
         "subject": "New ticket: PB-202",
         "body": "Elena ran the monthly report's queries with EXPLAIN: each one reads the whole sales table to keep one month, 1,502 blocks in all for November, and it grows every month. The target is under 300.\n\nRead the plan, find why the index on sold_at is not used, and make the report read only its month."
+      },
+      "back-3": {
+        "subject": "New ticket: PB-203",
+        "body": "Ruth's report of all time takes 7 seconds, and Settings is slow with it. Elena says the database answers in milliseconds: the time is spent after it. The limit is under 1 second.\n\nFind which step of the report holds the seconds, and why it grows so fast with the number of sales."
       }
     },
     "completion": {

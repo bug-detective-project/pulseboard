@@ -1,0 +1,32 @@
+diff --git a/api/src/reports/group-by-seller.ts b/api/src/reports/group-by-seller.ts
+index 4a64478..340dff2 100644
+--- a/api/src/reports/group-by-seller.ts
++++ b/api/src/reports/group-by-seller.ts
+@@ -6,21 +6,19 @@ export function sharePercent(part: number, whole: number): number {
+ }
+ 
+ /**
+- * The paid sales of a period, added up by seller in one pass: how many, how much, the average
+- * and the share of the revenue. The highest revenue first.
++ * The paid sales of a period, added up by seller: how many, how much, the average and the share
++ * of the revenue. The highest revenue first.
+  */
+ export function groupBySeller(
+   rows: { sellerId: number; totalCents: number }[],
+   sellers: { id: number; name: string; region: string }[],
+ ): SellerRow[] {
++  const revenue = rows.reduce((sum, row) => sum + row.totalCents, 0);
+   const totals = new Map<number, { sales: number; revenueCents: number }>();
+-  let revenue = 0;
++  // Each sale brings its seller's line up to date, so a line is complete as soon as it exists.
+   for (const row of rows) {
+-    const seller = totals.get(row.sellerId) ?? { sales: 0, revenueCents: 0 };
+-    seller.sales += 1;
+-    seller.revenueCents += row.totalCents;
+-    totals.set(row.sellerId, seller);
+-    revenue += row.totalCents;
++    const sameSeller = rows.filter((other) => other.sellerId === row.sellerId);
++    totals.set(row.sellerId, { sales: sameSeller.length, revenueCents: sameSeller.reduce((sum, other) => sum + other.totalCents, 0) });
+   }
+   const grouped: SellerRow[] = [];
+   for (const seller of sellers) {

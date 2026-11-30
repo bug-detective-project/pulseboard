@@ -86,6 +86,10 @@
       "back-2": {
         "subject": "Novo ticket: PB-202",
         "body": "A Elena rodou as consultas do relatório mensal com EXPLAIN: cada uma lê a tabela de vendas inteira para ficar com um mês, 1.502 blocos ao todo para novembro, e cresce todo mês. O alvo é abaixo de 300.\n\nLeia o plano, descubra por que o índice em sold_at não é usado e faça o relatório ler só o mês dele."
+      },
+      "back-3": {
+        "subject": "Novo ticket: PB-203",
+        "body": "O relatório de todo o período da Ruth leva 7 segundos, e Settings fica lenta junto. A Elena diz que o banco responde em milissegundos: o tempo é gasto depois. O limite é abaixo de 1 segundo.\n\nDescubra qual passo do relatório guarda os segundos, e por que ele cresce tão rápido com o número de vendas."
       }
     },
     "completion": {
