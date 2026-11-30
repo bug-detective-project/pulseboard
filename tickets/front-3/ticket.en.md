@@ -42,6 +42,7 @@ Nobody reads 7,861 sales at once. We want the list to show a page of them quickl
 
 ## Acceptance criteria
 
+- [ ] Opening the list asks the API for at most 3 pages of sales before it settles, not for the whole period. QA counts the requests to `/api/sales`.
 - [ ] The sales table never holds more than 200 rows in the document, for any period, also after going through the list.
 - [ ] The oldest sale of the period can be reached, by going through the pages or by scrolling the list. QA checks it on the last 7 days.
 - [ ] The filters, the sorting and the export keep working, and a new region still starts the list from its beginning.

@@ -42,6 +42,7 @@ Ninguém lê 7.861 vendas de uma vez. A gente quer que a lista mostre uma págin
 
 ## Critérios de aceite
 
+- [ ] Abrir a lista pede à API no máximo 3 páginas de vendas até ela assentar, não o período inteiro. A QA conta as requisições a `/api/sales`.
 - [ ] A tabela de vendas nunca guarda mais de 200 linhas no documento, em qualquer período, também depois de percorrer a lista.
 - [ ] A venda mais antiga do período pode ser alcançada, avançando as páginas ou rolando a lista. A QA confere nos últimos 7 dias.
 - [ ] Os filtros, a ordenação e a exportação continuam funcionando, e uma região nova continua começando a lista do início.

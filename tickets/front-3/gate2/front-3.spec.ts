@@ -5,20 +5,30 @@ import { salesPage } from '../../../support/app.ts';
 /** The most rows of sales the table may hold in the document at once. */
 const MOST_ROWS = 200;
 
+/** The most requests for sales while the list loads: a page (and room to fetch one or two ahead), not the whole period. */
+const MOST_REQUESTS = 3;
+
 const table = (page: Page) => page.getByRole('table', { name: 'Sales' });
 
 /** The rows that are sales: the row of headers has no cell. */
 const saleRows = (page: Page) => table(page).getByRole('row').filter({ has: page.getByRole('cell') });
 
 test.describe('Ticket front-3: the sales list holds a page of rows, and every sale is still reachable', () => {
-  test('the list of the last 90 days never has more than 200 rows in the document', async ({ page, request }) => {
+  test('the list of the last 90 days asks for a few pages at most and never has more than 200 rows in the document', async ({ page, request }) => {
     const { total } = await salesPage(request, 'days=90');
     expect(total, 'the sales of the last 90 days in the sample data').toBeGreaterThan(MOST_ROWS);
+    const asked: string[] = [];
+    page.on('request', (sent) => {
+      if (new URL(sent.url()).pathname === '/api/sales') {
+        asked.push(sent.url());
+      }
+    });
 
     await page.goto('/sales');
     await expect(saleRows(page).first()).toBeVisible({ timeout: 20_000 });
     await page.waitForTimeout(1000);
 
+    expect(asked.length, `requests to /api/sales while the list loads: ${asked.length}`).toBeLessThanOrEqual(MOST_REQUESTS);
     expect(await saleRows(page).count()).toBeLessThanOrEqual(MOST_ROWS);
   });
 
