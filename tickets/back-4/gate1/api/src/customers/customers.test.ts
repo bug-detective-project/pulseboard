@@ -30,6 +30,13 @@ describe('GET /api/customers', () => {
     expect(await companies('q=o\'brien')).toEqual(['O\'Brien Dental']);
   });
 
+  it('ignores the capitals of the words typed', async () => {
+    await given.customer({ company: 'Harper Logistics', contact: 'Andre Coleman', city: 'Pittsburgh', state: 'PA' });
+    await given.customer({ company: 'Plain Supply', city: 'Boston', state: 'MA' });
+
+    expect(await companies('q=PITTSBURGH')).toEqual(['Harper Logistics']);
+  });
+
   it('needs every word to match', async () => {
     await given.customer({ company: 'Peña & Sons Dental', city: 'Tucson', state: 'AZ' });
     await given.customer({ company: 'Harbor Dental', city: 'Boston', state: 'MA' });

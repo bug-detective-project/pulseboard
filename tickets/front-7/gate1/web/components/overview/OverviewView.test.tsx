@@ -56,7 +56,7 @@ function indicator(label: string) {
 }
 
 describe('OverviewView', () => {
-  it('shows the four indicators with the change against the period before', () => {
+  it('shows the revenue, the sales and the average sale with the change against the period before', () => {
     render(<OverviewView data={data()} />);
 
     expect(screen.getByText('Sales from Monday, Nov 16 to Tuesday, Dec 15, 2026 · all regions')).toBeInTheDocument();
