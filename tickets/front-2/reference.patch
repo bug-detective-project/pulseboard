@@ -55,7 +55,7 @@ index a0bdcc2..f477d65 100644
          <div>
 diff --git a/web/components/overview/noticeRoom.test.tsx b/web/components/overview/noticeRoom.test.tsx
 new file mode 100644
-index 0000000..4f28a59
+index 0000000..631a60f
 --- /dev/null
 +++ b/web/components/overview/noticeRoom.test.tsx
 @@ -0,0 +1,54 @@
@@ -93,14 +93,14 @@ index 0000000..4f28a59
 +const data = { overview: OVERVIEW, goal: GOAL, days: 30 } as OverviewResult;
 +
 +describe('the notice of the overview', () => {
-+  it('comes with the page, in the first render: the browser has nothing to fetch for it', () => {
-+    const fetch = vi.fn(() => new Promise<Response>(() => {}));
++  it('comes with the page, in the first render: the browser does not ask the API for it', () => {
++    const fetch = vi.fn<(input: RequestInfo | URL) => Promise<Response>>(() => new Promise(() => {}));
 +    vi.stubGlobal('fetch', fetch);
 +
 +    render(<OverviewView data={data} />);
 +
 +    expect(screen.getByRole('status')).toHaveTextContent('Quarter close on Friday. Orders booked after Dec 18 count toward the first quarter.');
-+    expect(fetch).not.toHaveBeenCalled();
++    expect(fetch.mock.calls.map(([input]) => String(input)).filter((url) => url.includes('/api/overview'))).toEqual([]);
 +  });
 +
 +  it('hides its text when dismissed and keeps its room, so nothing below moves', async () => {

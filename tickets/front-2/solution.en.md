@@ -15,6 +15,6 @@
 4. **Make `NoticeBar` draw what it is given.** Back to `({ title, text }: { title: string; text: string })`, with no fetch and no state for the notice. The `dismissed` state stays: hiding with `visibility: hidden` keeps the room, so dismissing moves nothing either.
 5. **Measure again.** The notice is in the first HTML (`curl -s localhost:5173/ | grep -o 'Quarter close'`), Layout Shift Regions shows nothing, and Lighthouse's CLS falls to about 0.005, the font.
 
-The reference also adds a regression test, `web/components/overview/noticeRoom.test.tsx`: the notice is there in the first render with no fetch, and dismissing it keeps its room.
+The reference also adds a regression test, `web/components/overview/noticeRoom.test.tsx`: the notice is there in the first render, with no request to `/api/overview`, and dismissing it keeps its room.
 
 Then run `npm test`, measure once more on `npm run preview`, and move the card to **In QA**.

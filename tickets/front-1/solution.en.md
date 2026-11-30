@@ -25,6 +25,6 @@
 6. **Delete `OverviewLoader.tsx`.** The skeleton of `app/loading.tsx` still shows while the server reads, when you move between tabs.
 7. **Measure again.** The `curl` finds the notice, and LCP falls to about 1.5 s.
 
-The reference also adds a regression test, `web/app/overviewServerRender.test.tsx`: the page, awaited, reads through `loadOverview` and draws the indicators and the latest sales at once, with no skeleton, while nothing the browser could fetch ever answers.
+The reference also adds a regression test, `web/app/overviewServerRender.test.tsx`: the page, awaited, reads through `loadOverview` and draws the indicators and the latest sales at once, while nothing the browser could fetch ever answers.
 
 Then run `npm test`, measure once more on `npm run preview`, and move the card to **In QA**.

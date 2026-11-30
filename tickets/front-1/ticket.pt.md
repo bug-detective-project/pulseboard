@@ -44,7 +44,7 @@ curl -s localhost:5173/ | grep -o 'Quarter close on Friday'
 
 ## Critérios de aceite
 
-- [ ] O HTML que o servidor manda para o overview já traz o aviso, os indicadores do período e as últimas vendas, para qualquer período e região escolhidos no endereço (`/?days=7`, `/?region=2`). A QA lê esse HTML com um navegador que não roda script.
+- [ ] O HTML que o servidor manda para o overview já traz o aviso, os indicadores do período e as últimas vendas, para qualquer período e região escolhidos no endereço (`/?days=7`, `/?region=2`). A QA lê o HTML que o servidor manda, como o `curl` acima.
 - [ ] LCP abaixo de 2,5 s no modo celular do Lighthouse, no `npm run preview`.
 - [ ] Quando a API não consegue responder, o overview continua mostrando a mensagem da API.
 
@@ -57,4 +57,4 @@ curl -s localhost:5173/ | grep -o 'Quarter close on Friday'
 ## Atividade
 
 **Elena Sokolova** · 14 dez. 2026 08:30
-> Olhei o painel de rede: a API responde o overview em cerca de 30 ms. Os outros três segundos e meio vão para outro lugar.
+> Cronometrei a API com `curl`: ela responde o overview em cerca de 10 ms. O resto dos quase quatro segundos vai para outro lugar.

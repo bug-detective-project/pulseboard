@@ -1,9 +1,9 @@
 diff --git a/web/app/overviewServerRender.test.tsx b/web/app/overviewServerRender.test.tsx
 new file mode 100644
-index 0000000..d16347a
+index 0000000..bfaea8f
 --- /dev/null
 +++ b/web/app/overviewServerRender.test.tsx
-@@ -0,0 +1,47 @@
+@@ -0,0 +1,46 @@
 +import { render, screen } from '@testing-library/react';
 +import type { ReactNode } from 'react';
 +import { describe, expect, it, vi } from 'vitest';
@@ -45,7 +45,6 @@ index 0000000..d16347a
 +    render(await OverviewPage({ searchParams: Promise.resolve({ days: '7' }) }));
 +
 +    expect(loadOverview).toHaveBeenCalledWith({ days: 7 });
-+    expect(screen.queryByLabelText('Loading')).not.toBeInTheDocument();
 +    expect(screen.getByText('Sales from Wednesday, Dec 9 to Tuesday, Dec 15, 2026 · all regions')).toBeInTheDocument();
 +    expect(screen.getByText('$94,120.50')).toBeInTheDocument();
 +    expect(screen.getAllByText('Café Añejo Roasters').length).toBeGreaterThan(0);

@@ -15,6 +15,6 @@
 4. **Faça o `NoticeBar` desenhar o que recebe.** De volta a `({ title, text }: { title: string; text: string })`, sem busca e sem estado para o aviso. O estado `dismissed` fica: esconder com `visibility: hidden` guarda o lugar, então dispensar também não mexe nada.
 5. **Meça de novo.** O aviso está no primeiro HTML (`curl -s localhost:5173/ | grep -o 'Quarter close'`), o Layout Shift Regions não mostra nada, e o CLS do Lighthouse cai para cerca de 0,005, a fonte.
 
-A referência também acrescenta um teste de regressão, `web/components/overview/noticeRoom.test.tsx`: o aviso está lá na primeira renderização sem nenhuma busca, e dispensá-lo guarda o lugar dele.
+A referência também acrescenta um teste de regressão, `web/components/overview/noticeRoom.test.tsx`: o aviso está lá na primeira renderização, sem nenhuma requisição a `/api/overview`, e dispensá-lo guarda o lugar dele.
 
 Depois rode `npm test`, meça mais uma vez no `npm run preview` e mova o cartão para **In QA**.

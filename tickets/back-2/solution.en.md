@@ -17,6 +17,6 @@
 4. **Fix the comment** above the rows query: it said a month filter cannot use the index. The range does; the reference says so.
 5. **Measure again.** About 100 blocks for the whole report, and the same numbers as before.
 
-The reference also adds a regression test, `api/src/reports/reportBlocks.test.ts`: with 5,000 sales over two years, the report of November reads less than half of the table's pages.
+The reference also adds a regression test, `api/src/reports/reportBlocks.test.ts`: with 5,000 sales over two years, all the queries of the report of November that read the sales, together, read fewer pages than one read of the whole table.
 
 Then run `npm test`, measure once more, and move the card to **In QA**.

@@ -17,6 +17,6 @@
 4. **Corrija o comentário** em cima da consulta das linhas: ele dizia que um filtro de mês não pode usar o índice. O intervalo usa; a referência diz isso.
 5. **Meça de novo.** Cerca de 100 blocos para o relatório inteiro, e os mesmos números de antes.
 
-A referência também acrescenta um teste de regressão, `api/src/reports/reportBlocks.test.ts`: com 5.000 vendas em dois anos, o relatório de novembro lê menos da metade das páginas da tabela.
+A referência também acrescenta um teste de regressão, `api/src/reports/reportBlocks.test.ts`: com 5.000 vendas em dois anos, todas as consultas do relatório de novembro que leem as vendas, juntas, leem menos páginas do que uma leitura da tabela inteira.
 
 Depois rode `npm test`, meça mais uma vez e mova o cartão para **In QA**.

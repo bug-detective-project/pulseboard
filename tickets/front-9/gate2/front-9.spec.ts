@@ -20,7 +20,7 @@ test.describe('Ticket front-9: the goal card on the overview, within the budget'
     await expect(page.getByText('December goal', { exact: true })).toBeVisible();
     await expect(page.getByText(`${percent}%`, { exact: true }).filter({ visible: true }).first()).toBeVisible();
     await expect(page.getByText(`${dollars(goal.revenueCents)} of ${dollars(goal.goalCents)}`, { exact: true })).toBeVisible();
-    await expect(page.getByRole('img', { name: `${percent}% of the goal, with ${pace}% of the month gone` })).toBeVisible();
+    await expect(page.getByLabel(`${percent}% of the goal, with ${pace}% of the month gone`, { exact: true })).toBeVisible();
     await expect(page.getByText(`${percent >= pace ? 'On pace' : 'Behind'}: ${pace}% of the month is gone`, { exact: true })).toBeVisible();
   });
 

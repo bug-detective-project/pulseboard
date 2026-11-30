@@ -25,6 +25,6 @@
 6. **Apague o `OverviewLoader.tsx`.** O esqueleto do `app/loading.tsx` continua aparecendo enquanto o servidor lê, quando você troca de aba.
 7. **Meça de novo.** O `curl` acha o aviso, e o LCP cai para cerca de 1,5 s.
 
-A referência também acrescenta um teste de regressão, `web/app/overviewServerRender.test.tsx`: a página, aguardada, lê pelo `loadOverview` e desenha os indicadores e as últimas vendas de uma vez, sem esqueleto, enquanto nada que o navegador pudesse buscar responde.
+A referência também acrescenta um teste de regressão, `web/app/overviewServerRender.test.tsx`: a página, aguardada, lê pelo `loadOverview` e desenha os indicadores e as últimas vendas de uma vez, enquanto nada que o navegador pudesse buscar responde.
 
 Depois rode `npm test`, meça mais uma vez no `npm run preview` e mova o cartão para **In QA**.
