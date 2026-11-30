@@ -1,0 +1,7 @@
+{
+  "hints": [
+    "Before changing code, read what the server sends: open the page's source (Ctrl+U) or run the `curl` of the card. Then look at the LCP phases in the Lighthouse report: which phase holds most of the time?",
+    "`web/app/page.tsx` renders `OverviewLoader`, a client component: on the server it has no data, so the HTML carries only the skeleton. In the browser the page waits for its scripts, hydrates, and only then asks the API for the overview and the goal, one wait after the other.",
+    "`loadOverview` in `web/lib/overview/load.ts` reads the same two answers on the server and turns an API error into the view's message. Make the page `await loadOverview(readParams(await searchParams))` and render `<OverviewView data={…} />` itself; `OverviewLoader` can go."
+  ]
+}

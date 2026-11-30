@@ -1,0 +1,15 @@
+{
+  "type": "optimize",
+  "skills": {
+    "en": [
+      "Browser performance",
+      "Reading a measurement report",
+      "Measuring before and after"
+    ],
+    "pt": [
+      "Desempenho no navegador",
+      "Ler um relatório de medição",
+      "Medir antes e depois"
+    ]
+  }
+}

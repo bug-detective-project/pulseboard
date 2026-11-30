@@ -4,9 +4,18 @@
     "about": "Harbor & Pine Supply sells office and breakroom supplies to about two thousand businesses from Portland, Oregon: forty sellers in four regions (West, Mountain, Midwest and Northeast). PulseBoard is the dashboard the sales team reads every morning: the month against its goal, the sales of every day, the sellers and the customers.",
     "contacts": "Dana Castillo (sales manager), Elena Sokolova (IT lead) and Ruth Adeyemi (finance controller) report the tickets.",
     "reporters": [
-      { "name": "Dana Castillo", "role": "Sales manager" },
-      { "name": "Elena Sokolova", "role": "IT lead" },
-      { "name": "Ruth Adeyemi", "role": "Finance controller" }
+      {
+        "name": "Dana Castillo",
+        "role": "Sales manager"
+      },
+      {
+        "name": "Elena Sokolova",
+        "role": "IT lead"
+      },
+      {
+        "name": "Ruth Adeyemi",
+        "role": "Finance controller"
+      }
     ]
   },
   "project": {
@@ -33,7 +42,12 @@
       "subject": "Welcome to the PulseBoard project!",
       "body": "Hi, and welcome aboard!\n\nI'm Rafaela, the engineering manager here. You're joining **PulseBoard**, the sales dashboard of **Harbor & Pine Supply**, an office supply distributor in Portland, Oregon. Dana runs the sales team and reads the dashboard first thing every morning, Elena looks after the systems, and Ruth checks the numbers before they go to the owners.\n\nThe team has one complaint above the others: PulseBoard is slow. So most tickets here are not bugs. They have a number as their target: a page that has to show up faster, a request that makes too many queries, a report that reads too much of the table. The ticket tells you what was measured and where the target is. Measure before you change anything, change one thing at a time, and measure again.\n\nHere's how we work:\n\n- Your tickets show up on the **Board**. Take one at a time: drag it to **In Progress** when you start, and to **In QA** when you think it's done.\n- The code lives in your workspace container. **Open in VS Code** attaches your editor to it. Run `npm run dev` in the VS Code terminal to work, and use **Open app in browser** to try PulseBoard. **To measure, use `npm run preview`**: it builds the site the way it runs for real. The development server is slow by nature, and a number read on it says nothing.\n- The app's day is always Tuesday, December 15, 2026, in Portland's time zone, and the sample data is written around it, so the numbers you see are the numbers the tickets quote.\n- This project has a **PostgreSQL** database running next to your workspace. `psql \"$DATABASE_URL\"` opens it; `pg_stat_statements` counts every query, and `EXPLAIN (ANALYZE, BUFFERS)` shows what one costs. `npm run db:reset` brings the sample data back. The README has the details.\n- Money is whole cents everywhere; only a screen turns it into dollars.\n- QA runs the project tests first, then checks the ticket itself. For a ticket with a target, QA measures the cause, not a score, and the card comes back with the number if it is not there yet.\n- Stuck? Message **Priya** from the ticket. She'll point you in the right direction, one hint at a time.\n\nWhen you're ready, click **Get next assignment**.\n\nRafaela"
     },
-    "assignments": {},
+    "assignments": {
+      "front-1": {
+        "subject": "New ticket: PB-101",
+        "body": "Dana opens the overview on her phone every morning, and it shows grey boxes for almost four seconds before the numbers come. Elena measured an LCP of 3.8 s; the target is under 2.5 s.\n\nMeasure it first on `npm run preview`, find where the time goes, and bring the numbers to the first screen."
+      }
+    },
     "completion": {
       "subject": "PulseBoard: project done!",
       "body": "You completed the whole {{track}} track of PulseBoard, so this project is done on your side. Dana says the dashboard is open before her coffee is ready, and Ruth stopped checking the totals by hand.\n\nYou can keep going with the other tracks of PulseBoard whenever you like. New projects are on their way too.\n\nThanks for the effort.\n\nRafaela"

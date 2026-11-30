@@ -21,6 +21,13 @@ export const CUSTOMERS = {
   unique: { company: 'Saguaro Distillery', contact: 'Maria Lopez', lastPurchase: 'Dec 10, 2026' },
 };
 
+const DOLLARS = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' });
+
+/** Cents as the app writes them: 120490 is "$1,204.90". */
+export function dollars(cents: number): string {
+  return DOLLARS.format(cents / 100);
+}
+
 async function json<T>(request: APIRequestContext, path: string): Promise<T> {
   const response = await request.get(`${API_URL}${path}`);
   if (!response.ok()) {

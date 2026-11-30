@@ -1,0 +1,7 @@
+{
+  "hints": [
+    "Antes de mudar código, leia o que o servidor manda: abra o código-fonte da página (Ctrl+U) ou rode o `curl` do cartão. Depois olhe as fases do LCP no relatório do Lighthouse: qual fase fica com a maior parte do tempo?",
+    "`web/app/page.tsx` desenha o `OverviewLoader`, um componente de cliente: no servidor ele não tem dados, então o HTML leva só o esqueleto. No navegador a página espera os scripts, hidrata e só então pede à API o overview e a meta, uma espera depois da outra.",
+    "`loadOverview`, em `web/lib/overview/load.ts`, lê as mesmas duas respostas no servidor e transforma um erro da API na mensagem da tela. Faça a página dar `await loadOverview(readParams(await searchParams))` e desenhar o `<OverviewView data={…} />` ela mesma; o `OverviewLoader` pode sair."
+  ]
+}
