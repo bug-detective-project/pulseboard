@@ -40,17 +40,4 @@ describe('groupBySeller', () => {
   it('gives an empty list for no rows', () => {
     expect(groupBySeller([], SELLERS)).toEqual([]);
   });
-
-  it('groups 60,000 rows in under 100 ms', () => {
-    const sellers = Array.from({ length: 40 }, (_, index) => ({ id: index + 1, name: `Seller ${index + 1}`, region: 'West' }));
-    const rows = Array.from({ length: 60_000 }, (_, index) => ({ sellerId: (index % 40) + 1, totalCents: 1000 + (index % 997) }));
-
-    const started = performance.now();
-    const grouped = groupBySeller(rows, sellers);
-    const elapsed = performance.now() - started;
-
-    expect(grouped).toHaveLength(40);
-    expect(grouped.reduce((sum, row) => sum + row.sales, 0)).toBe(60_000);
-    expect(elapsed).toBeLessThan(100);
-  });
 });

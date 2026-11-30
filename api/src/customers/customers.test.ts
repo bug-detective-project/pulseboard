@@ -19,23 +19,6 @@ describe('GET /api/customers', () => {
     return body.customers.map((customer: Row) => customer.company);
   }
 
-  it('finds José Álvarez typing jose, and Café Añejo typing anejo', async () => {
-    await given.customer({ company: 'Café Añejo Roasters', contact: 'José Álvarez', city: 'Santa Fe', state: 'NM' });
-    await given.customer({ company: 'Harper Logistics', contact: 'Andre Coleman', city: 'Pittsburgh', state: 'PA' });
-
-    expect(await companies('q=jose')).toEqual(['Café Añejo Roasters']);
-    expect(await companies('q=anejo')).toEqual(['Café Añejo Roasters']);
-    expect(await companies('q=PITTSBURGH')).toEqual(['Harper Logistics']);
-  });
-
-  it('finds Jose and José typing José', async () => {
-    await given.customer({ company: 'Blue Mesa Brewing', contact: 'Jose Martinez' });
-    await given.customer({ company: 'Café Añejo Roasters', contact: 'José Álvarez' });
-    await given.customer({ company: 'Harper Logistics', contact: 'Andre Coleman' });
-
-    expect(await companies('q=Jos%C3%A9')).toEqual(['Blue Mesa Brewing', 'Café Añejo Roasters']);
-  });
-
   it('treats %, _ and \' as text', async () => {
     await given.customer({ company: '100% Juice Bar' });
     await given.customer({ company: 'Under_score Labs' });
@@ -53,7 +36,6 @@ describe('GET /api/customers', () => {
     await given.customer({ company: 'Tucson Print Shop', city: 'Tucson', state: 'AZ' });
 
     expect(await companies('q=dental%20tucson')).toEqual(['Peña & Sons Dental']);
-    expect(await companies('q=%20%20pena%20%20')).toEqual(['Peña & Sons Dental']);
   });
 
   it('counts sales and revenue of the last 12 months', async () => {

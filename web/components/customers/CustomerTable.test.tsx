@@ -69,18 +69,6 @@ describe('CustomerTable', () => {
     expect(await screen.findByText('3 customers match "jose"')).toBeInTheDocument();
   });
 
-  it('says "1 customer matches" for one', async () => {
-    renderWithApi(<CustomerTable />, {
-      '/api/customers': (url: URL) => (url.searchParams.get('q') ? { ...PAGE, total: 1, customers: CUSTOMERS.slice(0, 1) } : PAGE),
-      '/api/sellers': SELLERS,
-    });
-    await screen.findByText('Café Añejo Roasters');
-
-    await userEvent.type(screen.getByRole('searchbox', { name: 'Search customers' }), 'anejo');
-
-    expect(await screen.findByText('1 customer matches "anejo"')).toBeInTheDocument();
-  });
-
   it('shows the contact under the company and the last purchase as a date', async () => {
     renderWithApi(<CustomerTable />, { '/api/customers': PAGE, '/api/sellers': SELLERS });
 

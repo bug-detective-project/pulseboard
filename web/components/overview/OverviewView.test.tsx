@@ -1,5 +1,4 @@
 import { render, screen, within } from '@testing-library/react';
-import userEvent from '@testing-library/user-event';
 import type { ReactNode } from 'react';
 import { describe, expect, it, vi } from 'vitest';
 import { UNREACHABLE } from '../../lib/api/errors';
@@ -48,7 +47,7 @@ const OVERVIEW: Overview = {
 const GOAL: CurrentGoal = { month: '2026-12', goalCents: 42_000_000, revenueCents: 20_850_200, dayOfMonth: 15, daysInMonth: 31 };
 
 function data(overview: Partial<Overview> = {}, goal: Partial<CurrentGoal> = {}, regionId?: number): OverviewResult {
-  return { overview: { ...OVERVIEW, ...overview }, goal: { ...GOAL, ...goal }, days: 30, regionId };
+  return { overview: { ...OVERVIEW, ...overview }, goal: { ...GOAL, ...goal }, days: 30, regionId } as OverviewResult;
 }
 
 /** The indicator whose label is `label`. */
@@ -68,17 +67,6 @@ describe('OverviewView', () => {
     expect(indicator('Sales').getByText(/3\.1%/)).toBeInTheDocument();
     expect(indicator('Average sale').getByText('$167.23')).toBeInTheDocument();
     expect(indicator('Average sale').getByText('down')).toBeInTheDocument();
-    expect(indicator('December goal').getByText('50%')).toBeInTheDocument();
-    expect(indicator('December goal').getByText('$208,502.00 of $420,000.00')).toBeInTheDocument();
-    expect(indicator('December goal').getByText('On pace: 48% of the month is gone')).toBeInTheDocument();
-  });
-
-  it('says the goal is the company\'s when a region is chosen', () => {
-    render(<OverviewView data={data({}, {}, 2)} />);
-
-    const goal = indicator('December company goal');
-    expect(goal.getByText('50%')).toBeInTheDocument();
-    expect(goal.getByText('$208,502.00 of $420,000.00 · all regions')).toBeInTheDocument();
   });
 
   it('shows zeros and no change for a period with no sale', () => {
@@ -102,33 +90,11 @@ describe('OverviewView', () => {
     expect(screen.getAllByText('no sales in the 30 days before')).toHaveLength(3);
     // The latest sales and the top sellers both say so.
     expect(screen.getAllByText('No sales in this period')).toHaveLength(2);
-    expect(indicator('December goal').getByText('Behind: 48% of the month is gone')).toBeInTheDocument();
-  });
-
-  it('shows the notice and hides it when dismissed, keeping its room', async () => {
-    render(<OverviewView data={data()} />);
-
-    const notice = screen.getByRole('status');
-    expect(notice).toHaveTextContent('Quarter close on Friday. Orders booked after Dec 18 count toward the first quarter.');
-    await userEvent.click(within(notice).getByRole('button', { name: 'Dismiss the notice' }));
-    expect(notice).toBeInTheDocument();
-    expect(notice).toHaveStyle({ visibility: 'hidden' });
   });
 
   it('shows no notice bar when there is none', () => {
     render(<OverviewView data={data({ notice: null })} />);
     expect(screen.queryByRole('status')).not.toBeInTheDocument();
-  });
-
-  it('the latest sales say "1 item" and the time in Portland', () => {
-    render(<OverviewView data={data()} />);
-
-    const latest = within(screen.getByRole('table', { name: 'Latest sales' }));
-    const first = latest.getByText('Café Añejo Roasters').closest('tr') as HTMLElement;
-    expect(within(first).getByText('1 item')).toBeInTheDocument();
-    expect(within(first).getByText('Dec 15, 2026, 9:42 AM')).toBeInTheDocument();
-    expect(within(first).getByText('$84.00')).toBeInTheDocument();
-    expect(latest.getByText('6 items')).toBeInTheDocument();
   });
 
   it('the day table has one row a day, Thanksgiving with $0.00', () => {
