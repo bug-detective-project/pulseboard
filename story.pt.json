@@ -78,6 +78,10 @@
       "front-9": {
         "subject": "Novo ticket: PB-109",
         "body": "A Dana quer a meta do mês no overview: quanto ela já andou e se a gente está acompanhando o ritmo. A API já tem os números. A condição da Elena é um orçamento em números: o overview precisa ficar dentro de 275 kB de script e uma requisição à API.\n\nMeça antes e depois, e construa o cartão dentro do orçamento."
+      },
+      "back-1": {
+        "subject": "Novo ticket: PB-201",
+        "body": "A olhada de segunda-feira da Elena no pg_stat_statements achou o GET /api/sales custando 202 consultas para uma página de 50, e 802 para uma de 200. A lista fazia isso em 2.\n\nConte as consultas você mesmo e faça o custo de uma página parar de crescer com o tamanho dela."
       }
     },
     "completion": {

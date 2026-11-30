@@ -1,0 +1,37 @@
+diff --git a/api/src/sales/sales.service.ts b/api/src/sales/sales.service.ts
+index 8f2b3ee..abf0d6f 100644
+--- a/api/src/sales/sales.service.ts
++++ b/api/src/sales/sales.service.ts
+@@ -79,15 +79,24 @@ export class SalesService {
+     const period = lastDays(filters.days, today);
+     const { where, parameters } = filterSql(filters, period);
+     const [{ total }] = await this.db.query(`select count(*) as total ${SALE_TABLES} ${where}`, parameters);
++    const list: { id: number; number: string; soldAt: Date; status: SaleRow['status']; totalCents: number; customerId: number; sellerId: number }[]
++      = await this.db.query(
++        `select s.id, s.number, s.sold_at as "soldAt", s.status, s.total_cents as "totalCents", s.customer_id as "customerId", s.seller_id as "sellerId"
++         ${SALE_TABLES}
++         ${where}
++         ${orderSql(filters)}
++         limit $${parameters.length + 1} offset $${parameters.length + 2}`,
++        [...parameters, pageSize, (page - 1) * pageSize],
++      );
+     // one query per sale keeps the memory low
+-    const rows: FlatSale[] = await this.db.query(
+-      `select ${SALE_COLUMNS}, ${ITEMS_COLUMN}
+-       ${SALE_TABLES}
+-       ${where}
+-       ${orderSql(filters)}
+-       limit $${parameters.length + 1} offset $${parameters.length + 2}`,
+-      [...parameters, pageSize, (page - 1) * pageSize],
+-    );
++    const rows: FlatSale[] = [];
++    for (const sale of list) {
++      const [customer] = await this.db.query('select company from customers where id = $1', [sale.customerId]);
++      const [seller] = await this.db.query('select name, region_id as "regionId" from sellers where id = $1', [sale.sellerId]);
++      const [region] = await this.db.query('select name from regions where id = $1', [seller.regionId]);
++      const [{ items }] = await this.db.query('select coalesce(sum(quantity), 0)::int as items from sale_items where sale_id = $1', [sale.id]);
++      rows.push({ ...sale, items, company: customer.company, sellerName: seller.name, region: region.name });
++    }
+     return { total, page, pageSize, from: period.from, to: period.to, sales: rows.map(nested) };
+   }
+ 

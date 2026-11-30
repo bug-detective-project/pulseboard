@@ -1,0 +1,69 @@
+diff --git a/api/src/sales/sales.service.ts b/api/src/sales/sales.service.ts
+index abf0d6f..0b9bc0d 100644
+--- a/api/src/sales/sales.service.ts
++++ b/api/src/sales/sales.service.ts
+@@ -79,24 +79,15 @@ export class SalesService {
+     const period = lastDays(filters.days, today);
+     const { where, parameters } = filterSql(filters, period);
+     const [{ total }] = await this.db.query(`select count(*) as total ${SALE_TABLES} ${where}`, parameters);
+-    const list: { id: number; number: string; soldAt: Date; status: SaleRow['status']; totalCents: number; customerId: number; sellerId: number }[]
+-      = await this.db.query(
+-        `select s.id, s.number, s.sold_at as "soldAt", s.status, s.total_cents as "totalCents", s.customer_id as "customerId", s.seller_id as "sellerId"
+-         ${SALE_TABLES}
+-         ${where}
+-         ${orderSql(filters)}
+-         limit $${parameters.length + 1} offset $${parameters.length + 2}`,
+-        [...parameters, pageSize, (page - 1) * pageSize],
+-      );
+-    // one query per sale keeps the memory low
+-    const rows: FlatSale[] = [];
+-    for (const sale of list) {
+-      const [customer] = await this.db.query('select company from customers where id = $1', [sale.customerId]);
+-      const [seller] = await this.db.query('select name, region_id as "regionId" from sellers where id = $1', [sale.sellerId]);
+-      const [region] = await this.db.query('select name from regions where id = $1', [seller.regionId]);
+-      const [{ items }] = await this.db.query('select coalesce(sum(quantity), 0)::int as items from sale_items where sale_id = $1', [sale.id]);
+-      rows.push({ ...sale, items, company: customer.company, sellerName: seller.name, region: region.name });
+-    }
++    // one query for the whole page, with its customer, seller, region and items joined in
++    const rows: FlatSale[] = await this.db.query(
++      `select ${SALE_COLUMNS}, ${ITEMS_COLUMN}
++       ${SALE_TABLES}
++       ${where}
++       ${orderSql(filters)}
++       limit $${parameters.length + 1} offset $${parameters.length + 2}`,
++      [...parameters, pageSize, (page - 1) * pageSize],
++    );
+     return { total, page, pageSize, from: period.from, to: period.to, sales: rows.map(nested) };
+   }
+ 
+diff --git a/api/src/sales/salesQueries.test.ts b/api/src/sales/salesQueries.test.ts
+new file mode 100644
+index 0000000..69dcf7c
+--- /dev/null
++++ b/api/src/sales/salesQueries.test.ts
+@@ -0,0 +1,25 @@
++import { beforeEach, describe, expect, it } from 'vitest';
++import { useApi } from '../test/api';
++import { given } from '../test/given';
++import { countQueries } from '../test/queries';
++
++describe('GET /api/sales, in queries', () => {
++  const api = useApi({ database: true });
++
++  beforeEach(async () => {
++    await given.regions();
++  });
++
++  it('costs the same number of queries for 50 and for 200 rows, at most 3', async () => {
++    const customer = await given.customer({ company: 'Harper Logistics' });
++    for (let hour = 0; hour < 210; hour += 1) {
++      await given.sale({ soldAt: new Date(Date.parse('2026-12-15T17:00:00Z') - hour * 3_600_000), customerId: customer.id, items: [{ unitCents: 1000 + hour }] });
++    }
++
++    const fifty = await countQueries(() => api.get('/api/sales?pageSize=50'));
++    const twoHundred = await countQueries(() => api.get('/api/sales?pageSize=200'));
++
++    expect(fifty).toBe(twoHundred);
++    expect(fifty).toBeLessThanOrEqual(3);
++  }, 30_000);
++});

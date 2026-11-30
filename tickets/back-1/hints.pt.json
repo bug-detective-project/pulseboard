@@ -1,0 +1,7 @@
+{
+  "hints": [
+    "Rode os comandos de `pg_stat_statements` do cartão e leia quais consultas têm 50 chamadas para uma página de 50. Elas são curtas, e cada uma pede uma linha só pelo id.",
+    "O `SalesService.page` em `api/src/sales/sales.service.ts` lê os ids da página e depois, para cada venda, o cliente, o vendedor, a região do vendedor e a soma dos itens: quatro consultas por linha. O arquivo já tem as peças de uma consulta que traz tudo isso de uma vez (`SALE_COLUMNS`, `ITEMS_COLUMN`, `SALE_TABLES`).",
+    "Peça a página numa consulta só: `select ${SALE_COLUMNS}, ${ITEMS_COLUMN} ${SALE_TABLES} ${where} ${orderSql(filters)} limit … offset …`, com os mesmos parâmetros da contagem, e converta as linhas com o `nested`. A contagem mais a lista: 2 consultas para qualquer tamanho de página."
+  ]
+}

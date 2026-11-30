@@ -78,6 +78,10 @@
       "front-9": {
         "subject": "New ticket: PB-109",
         "body": "Dana wants the goal of the month on the overview: how far along it is, and whether we are keeping pace. The API already has it. Elena's condition is a budget in numbers: the overview must stay within 275 kB of script and one request to the API.\n\nMeasure before and after, and build the card within the budget."
+      },
+      "back-1": {
+        "subject": "New ticket: PB-201",
+        "body": "Elena's Monday look at pg_stat_statements found GET /api/sales costing 202 queries for a page of 50, and 802 for a page of 200. The list used to do it in 2.\n\nCount the queries yourself, then make the cost of a page stop growing with its size."
       }
     },
     "completion": {

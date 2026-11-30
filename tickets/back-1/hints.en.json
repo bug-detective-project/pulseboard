@@ -1,0 +1,7 @@
+{
+  "hints": [
+    "Run the `pg_stat_statements` commands of the card and read which queries have 50 calls for a page of 50. They are short, and each one asks for a single row by its id.",
+    "`SalesService.page` in `api/src/sales/sales.service.ts` reads the ids of the page, then, for each sale, its customer, its seller, the seller's region and the sum of its items: four queries a row. The file already has the pieces of one query that brings all of that at once (`SALE_COLUMNS`, `ITEMS_COLUMN`, `SALE_TABLES`).",
+    "Ask for the page in one query: `select ${SALE_COLUMNS}, ${ITEMS_COLUMN} ${SALE_TABLES} ${where} ${orderSql(filters)} limit … offset …`, with the same parameters as the count, and map the rows with `nested`. The count plus the list: 2 queries for any page size."
+  ]
+}

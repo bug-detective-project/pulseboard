@@ -1,0 +1,13 @@
+{
+  "type": "optimize",
+  "skills": {
+    "en": [
+      "Server performance",
+      "Databases and queries"
+    ],
+    "pt": [
+      "Desempenho no servidor",
+      "Banco de dados e consultas"
+    ]
+  }
+}
