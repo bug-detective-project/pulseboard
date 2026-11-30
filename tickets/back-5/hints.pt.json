@@ -1,0 +1,7 @@
+{
+  "hints": [
+    "Ache a condição que a busca monta para cada palavra em `api/src/customers/customers.service.ts` e teste na mão no `psql`: `select 'Añejo' ilike '%anejo%';`. O que o `ilike` ignora, e o que não ignora?",
+    "O `ILIKE` ignora maiúsculas, não acentos: 'ñ' e 'n' são letras diferentes para ele. A condição compara as colunas como estão com a palavra como foi digitada, então um lado tem os acentos e o outro não.",
+    "Tire os acentos dos dois lados antes de comparar: `unaccent(lower(c.company || ' ' || c.contact || ' ' || c.city)) like unaccent(lower($n)) escape '\\'`. A extensão `unaccent` é instalada pelas migrações do projeto, e o `likePattern` já escapa `%`, `_` e `\\` na palavra."
+  ]
+}

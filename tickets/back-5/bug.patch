@@ -1,0 +1,14 @@
+diff --git a/api/src/customers/customers.service.ts b/api/src/customers/customers.service.ts
+index 7fa350a..5435b67 100644
+--- a/api/src/customers/customers.service.ts
++++ b/api/src/customers/customers.service.ts
+@@ -24,7 +24,8 @@ export class CustomersService {
+     const conditions: string[] = [];
+     for (const word of words) {
+       parameters.push(word);
+-      conditions.push(`unaccent(lower(c.company || ' ' || c.contact || ' ' || c.city)) like unaccent(lower($${parameters.length})) escape '\\'`);
++      const placeholder = `$${parameters.length}`;
++      conditions.push(`(c.company ilike ${placeholder} escape '\\' or c.contact ilike ${placeholder} escape '\\' or c.city ilike ${placeholder} escape '\\')`);
+     }
+     if (filters.ownerId !== undefined) {
+       parameters.push(filters.ownerId);

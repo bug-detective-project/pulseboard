@@ -94,6 +94,10 @@
       "back-4": {
         "subject": "Novo ticket: PB-204",
         "body": "A Ruth somou as linhas por vendedor de novembro e chegou a $402,635.94. O total do relatório, e a última linha do CSV dele, dizem $410,179.45: exatamente as devoluções do mês a mais. Os donos leem o total.\n\nDescubra de onde vem o total e faça ele concordar com as linhas."
+      },
+      "back-5": {
+        "subject": "Novo ticket: PB-205",
+        "body": "A Dana digitou \"anejo\" na busca de clientes e não achou nada, embora a Café Añejo Roasters seja uma das nossas clientes mais antigas. \"José\" e \"jose\" também dão resultados diferentes. A busca deveria ignorar acentos.\n\nDescubra por que ela parou, e faça ela igualar os acentos dos dois lados."
       }
     },
     "completion": {

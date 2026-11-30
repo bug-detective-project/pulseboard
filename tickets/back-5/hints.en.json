@@ -1,0 +1,7 @@
+{
+  "hints": [
+    "Find the condition the search builds for each word in `api/src/customers/customers.service.ts`, and try it by hand in `psql`: `select 'Añejo' ilike '%anejo%';`. What does `ilike` ignore, and what does it not?",
+    "`ILIKE` ignores capitals, not accents: 'ñ' and 'n' are different letters to it. The condition compares the columns as they are with the word as it was typed, so one side has the accents and the other does not.",
+    "Take the accents out of both sides before comparing: `unaccent(lower(c.company || ' ' || c.contact || ' ' || c.city)) like unaccent(lower($n)) escape '\\'`. The `unaccent` extension is installed by the project's migrations, and `likePattern` already escapes `%`, `_` and `\\` in the word."
+  ]
+}

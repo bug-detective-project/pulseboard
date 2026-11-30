@@ -1,0 +1,59 @@
+diff --git a/api/src/customers/accentSearch.test.ts b/api/src/customers/accentSearch.test.ts
+new file mode 100644
+index 0000000..de9f584
+--- /dev/null
++++ b/api/src/customers/accentSearch.test.ts
+@@ -0,0 +1,39 @@
++import { beforeEach, describe, expect, it } from 'vitest';
++import { useApi } from '../test/api';
++import { given } from '../test/given';
++
++describe('GET /api/customers, searching whatever the accents', () => {
++  const api = useApi({ database: true });
++
++  beforeEach(async () => {
++    await given.regions();
++  });
++
++  async function companies(query: string): Promise<string[]> {
++    const { body } = await api.get(`/api/customers?${query}`);
++    return body.customers.map((customer: { company: string }) => customer.company);
++  }
++
++  it('finds José Álvarez typing jose, and Café Añejo typing anejo', async () => {
++    await given.customer({ company: 'Café Añejo Roasters', contact: 'José Álvarez', city: 'Santa Fe', state: 'NM' });
++    await given.customer({ company: 'Harper Logistics', contact: 'Andre Coleman', city: 'Pittsburgh', state: 'PA' });
++
++    expect(await companies('q=jose')).toEqual(['Café Añejo Roasters']);
++    expect(await companies('q=anejo')).toEqual(['Café Añejo Roasters']);
++  });
++
++  it('finds Jose and José typing José', async () => {
++    await given.customer({ company: 'Blue Mesa Brewing', contact: 'Jose Martinez' });
++    await given.customer({ company: 'Café Añejo Roasters', contact: 'José Álvarez' });
++    await given.customer({ company: 'Harper Logistics', contact: 'Andre Coleman' });
++
++    expect(await companies('q=Jos%C3%A9')).toEqual(['Blue Mesa Brewing', 'Café Añejo Roasters']);
++  });
++
++  it('finds Peña & Sons typing pena, among spaces', async () => {
++    await given.customer({ company: 'Peña & Sons Dental', city: 'Tucson', state: 'AZ' });
++    await given.customer({ company: 'Harbor Dental', city: 'Boston', state: 'MA' });
++
++    expect(await companies('q=%20%20pena%20%20')).toEqual(['Peña & Sons Dental']);
++  });
++});
+diff --git a/api/src/customers/customers.service.ts b/api/src/customers/customers.service.ts
+index 5435b67..7fa350a 100644
+--- a/api/src/customers/customers.service.ts
++++ b/api/src/customers/customers.service.ts
+@@ -24,8 +24,7 @@ export class CustomersService {
+     const conditions: string[] = [];
+     for (const word of words) {
+       parameters.push(word);
+-      const placeholder = `$${parameters.length}`;
+-      conditions.push(`(c.company ilike ${placeholder} escape '\\' or c.contact ilike ${placeholder} escape '\\' or c.city ilike ${placeholder} escape '\\')`);
++      conditions.push(`unaccent(lower(c.company || ' ' || c.contact || ' ' || c.city)) like unaccent(lower($${parameters.length})) escape '\\'`);
+     }
+     if (filters.ownerId !== undefined) {
+       parameters.push(filters.ownerId);
