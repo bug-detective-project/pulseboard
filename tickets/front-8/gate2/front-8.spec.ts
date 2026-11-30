@@ -30,9 +30,13 @@ test.describe('Ticket front-8: PulseBoard is readable on a phone', () => {
   test('every indicator of the overview fits the screen', async ({ page, request }) => {
     const data = await overview(request, 30);
     await page.goto('/');
+    await page.waitForLoadState('networkidle');
 
     for (const text of [dollars(data.revenueCents), COUNT.format(data.sales), dollars(data.averageCents), 'December goal']) {
-      const box = await page.getByText(text, { exact: true }).first().boundingBox();
+      // The overview streams in after the page's fallback and is revealed a moment later: measure it once shown.
+      const element = page.getByText(text, { exact: true }).first();
+      await expect(element).toBeVisible();
+      const box = await element.boundingBox();
       expect(box, `${text} is on the page`).not.toBeNull();
       expect(box!.x, `${text} starts inside the screen`).toBeGreaterThanOrEqual(0);
       expect(box!.x + box!.width, `${text} ends inside the screen`).toBeLessThanOrEqual(WIDTH);
