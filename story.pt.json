@@ -1,0 +1,46 @@
+{
+  "client": {
+    "name": "Harbor & Pine Supply",
+    "about": "A Harbor & Pine Supply vende material de escritório e de copa para cerca de duas mil empresas a partir de Portland, no Oregon: quarenta vendedores em quatro regiões (West, Mountain, Midwest e Northeast). O PulseBoard é o painel que a equipe de vendas lê toda manhã: o mês contra a meta, as vendas de cada dia, os vendedores e os clientes.",
+    "contacts": "Dana Castillo (gerente de vendas), Elena Sokolova (líder de TI) e Ruth Adeyemi (controladora financeira) reportam os tickets.",
+    "reporters": [
+      { "name": "Dana Castillo", "role": "Gerente de vendas" },
+      { "name": "Elena Sokolova", "role": "Líder de TI" },
+      { "name": "Ruth Adeyemi", "role": "Controladora financeira" }
+    ]
+  },
+  "project": {
+    "name": "PulseBoard",
+    "about": "O painel de vendas de uma distribuidora: um resumo dos últimos dias, a lista de vendas, o relatório do mês, os clientes e a meta do mês, sobre dois anos de vendas. A equipe diz que ele é lento; a maioria dos tickets tem um número como alvo.",
+    "stack": "Next.js com App Router, React, TypeScript, Zustand, Recharts e Tailwind; NestJS, TypeORM e uma documentação OpenAPI gerada do código; PostgreSQL com pg_stat_statements.",
+    "skills": [
+      "Renderização no servidor e hidratação",
+      "Responsividade",
+      "Internacionalização",
+      "Desempenho no navegador",
+      "Visualização de dados e gráficos",
+      "Banco de dados e consultas",
+      "Desempenho no servidor",
+      "Busca textual",
+      "Contrato primeiro (OpenAPI)",
+      "Complexidade de algoritmo",
+      "Ler um relatório de medição",
+      "Medir antes e depois"
+    ]
+  },
+  "messages": {
+    "welcome": {
+      "subject": "Boas-vindas ao projeto PulseBoard!",
+      "body": "Olá, e boas-vindas!\n\nEu sou a Rafaela, gerente de engenharia aqui. Você está entrando no **PulseBoard**, o painel de vendas da **Harbor & Pine Supply**, uma distribuidora de material de escritório em Portland, no Oregon. A Dana cuida da equipe de vendas e lê o painel logo cedo, toda manhã; a Elena cuida dos sistemas; e a Ruth confere os números antes de eles irem para os donos.\n\nA equipe tem uma reclamação acima das outras: o PulseBoard é lento. Por isso a maioria dos tickets daqui não é defeito. Eles têm um número como alvo: uma página que precisa aparecer mais rápido, uma requisição que faz consultas demais, um relatório que lê demais da tabela. O ticket diz o que foi medido e onde está o alvo. Meça antes de mudar qualquer coisa, mude uma coisa de cada vez, e meça de novo.\n\nComo trabalhamos:\n\n- Seus tickets aparecem no **Board**. Pegue um de cada vez: arraste para **In Progress** quando começar e para **In QA** quando achar que terminou.\n- O código fica no contêiner do seu workspace. **Open in VS Code** conecta o seu editor a ele. Rode `npm run dev` no terminal do VS Code para trabalhar e use **Open app in browser** para usar o PulseBoard. **Para medir, use `npm run preview`**: ele gera o site do jeito que roda de verdade. O servidor de desenvolvimento é lento por natureza, e um número lido nele não diz nada.\n- O dia do app é sempre terça-feira, 15 de dezembro de 2026, no fuso de Portland, e os dados de exemplo são escritos em volta dele; então os números que você vê são os que os tickets citam.\n- Este projeto tem um banco **PostgreSQL** rodando ao lado do seu workspace. `psql \"$DATABASE_URL\"` abre o banco; o `pg_stat_statements` conta cada consulta, e o `EXPLAIN (ANALYZE, BUFFERS)` mostra quanto uma custa. `npm run db:reset` traz os dados de exemplo de volta. O README tem os detalhes.\n- Dinheiro é centavo inteiro em todo lugar; só a tela transforma em dólares.\n- A QA roda primeiro os testes do projeto e depois confere o próprio ticket. Num ticket com alvo, a QA mede a causa, não uma nota, e o cartão volta com o número se ele ainda não chegou lá.\n- Travou? Mande uma mensagem para a **Priya** pelo ticket. Ela indica o caminho, uma dica de cada vez.\n\nQuando estiver pronto, clique em **Get next assignment**.\n\nRafaela"
+    },
+    "assignments": {},
+    "completion": {
+      "subject": "PulseBoard: projeto concluído!",
+      "body": "Você concluiu toda a trilha {{track}} do PulseBoard, então este projeto está feito do seu lado. A Dana diz que o painel abre antes de o café dela ficar pronto, e a Ruth parou de conferir os totais à mão.\n\nVocê pode seguir com as outras trilhas do PulseBoard quando quiser. Projetos novos também estão a caminho.\n\nObrigada pelo esforço.\n\nRafaela"
+    },
+    "trackCompletion": {
+      "subject": "A trilha {{track}} está concluída!",
+      "body": "Você fechou todos os tickets de {{track}} do PulseBoard. A Dana reparou: ninguém reclamou do painel na reunião desta manhã.\n\nObrigada pelo esforço.\n\nRafaela"
+    }
+  }
+}
