@@ -64,4 +64,10 @@ describe('the QA CLI', () => {
     expect(cli).toContain("['run', 'db:reset']");
     expect(cli).toMatch(/API_URL: apiUrl/);
   });
+
+  it('waits for a page of the site that every ticket branch serves at once (Settings reads the report that back-3 slows down)', () => {
+    const cli = read('run.ts');
+    expect(cli).toContain('[`${siteUrl}/api/today`, `${siteUrl}/sales`]');
+    expect(cli).not.toContain('`${siteUrl}/settings`');
+  });
 });

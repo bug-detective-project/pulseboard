@@ -586,7 +586,9 @@ async function runGate2(context: Context): Promise<boolean> {
         await startService(
           'npx',
           ['--no-install', 'next', 'start', '--hostname', '127.0.0.1', '--port', String(sitePort)],
-          [`${siteUrl}/api/today`, `${siteUrl}/settings`],
+          // The site answers through its rewrite to the API, and a page draws on the server with the
+          // API's day; /sales reads nothing else on the server, so it is quick on every ticket branch.
+          [`${siteUrl}/api/today`, `${siteUrl}/sales`],
           processOptions(context, join(app, 'web'), 'site', { ...APP_SETTINGS, API_URL: apiUrl }),
           text.steps.start,
         ),
