@@ -1,0 +1,101 @@
+diff --git a/web/app/charts-provider.tsx b/web/app/charts-provider.tsx
+new file mode 100644
+index 0000000..fcd55ca
+--- /dev/null
++++ b/web/app/charts-provider.tsx
+@@ -0,0 +1,17 @@
++'use client';
++
++import { createContext, type ReactNode, use } from 'react';
++import { Bar, BarChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
++
++/** The chart parts every page draws with, registered once for the whole app. */
++const kit = { Bar, BarChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxis };
++const ChartsContext = createContext(kit);
++
++export function ChartsProvider({ children }: { children: ReactNode }) {
++  return <ChartsContext value={kit}>{children}</ChartsContext>;
++}
++
++/** The chart parts, from the provider of the layout. */
++export function useChartKit() {
++  return use(ChartsContext);
++}
+diff --git a/web/app/layout.tsx b/web/app/layout.tsx
+index 3fcc37f..4433ea4 100644
+--- a/web/app/layout.tsx
++++ b/web/app/layout.tsx
+@@ -3,6 +3,7 @@ import type { Metadata } from 'next';
+ import { type ReactNode, Suspense } from 'react';
+ import { TopBar, TopBarPlaceholder } from '../components/shell/TopBar';
+ import { apiGet } from '../lib/api/server';
++import { ChartsProvider } from './charts-provider';
+ import './globals.css';
+ 
+ export const metadata: Metadata = {
+@@ -27,7 +28,9 @@ export default async function RootLayout({ children }: { children: ReactNode })
+         <Suspense fallback={<TopBarPlaceholder today={today} />}>
+           <TopBar today={today} />
+         </Suspense>
+-        <main className="mx-auto grid w-full max-w-[1400px] content-start gap-4 p-5 max-md:gap-3.5 max-md:p-3.5">{children}</main>
++        <ChartsProvider>
++          <main className="mx-auto grid w-full max-w-[1400px] content-start gap-4 p-5 max-md:gap-3.5 max-md:p-3.5">{children}</main>
++        </ChartsProvider>
+       </body>
+     </html>
+   );
+diff --git a/web/components/overview/SalesChart.tsx b/web/components/overview/SalesChart.tsx
+index 7cab13e..60dacb5 100644
+--- a/web/components/overview/SalesChart.tsx
++++ b/web/components/overview/SalesChart.tsx
+@@ -1,6 +1,6 @@
+ 'use client';
+ 
+-import { Bar, BarChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
++import { useChartKit } from '../../app/charts-provider';
+ import type { DayRevenue } from '../../lib/api/types';
+ import { formatDay, formatShortDay } from '../../lib/format/dates';
+ import { formatMoney } from '../../lib/format/money';
+@@ -76,19 +76,20 @@ function DayTip({ active, payload }: { active?: boolean; payload?: { payload: Ch
+  * the description here and the table of the days next to the chart.
+  */
+ export default function SalesChart({ days, width }: { days: DayRevenue[]; width?: number }) {
++  const kit = useChartKit();
+   const today = days.at(-1)?.day;
+   // the chart skips the days with no data by itself
+   const data: ChartDay[] = days.map((day) => ({ ...day, kind: day.day === today ? 'today' : day.sales === 0 ? 'zero' : 'day' }));
+   const chart = (
+-    <BarChart data={data} width={width} height={width ? CHART_HEIGHT : undefined} margin={{ top: 8, right: 4, bottom: 0, left: 0 }} accessibilityLayer={false}>
++    <kit.BarChart data={data} width={width} height={width ? CHART_HEIGHT : undefined} margin={{ top: 8, right: 4, bottom: 0, left: 0 }} accessibilityLayer={false}>
+       <defs>
+         <pattern id="pulse-today" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+           <rect width="4" height="7" fill="var(--color-chart-2)" />
+         </pattern>
+       </defs>
+-      <CartesianGrid vertical={false} stroke="var(--color-border)" />
+-      <XAxis dataKey="day" tickFormatter={formatShortDay} interval="preserveStartEnd" minTickGap={28} tick={AXIS_TICK} tickLine={false} axisLine={{ stroke: 'var(--color-border-strong)' }} />
+-      <YAxis
++      <kit.CartesianGrid vertical={false} stroke="var(--color-border)" />
++      <kit.XAxis dataKey="day" tickFormatter={formatShortDay} interval="preserveStartEnd" minTickGap={28} tick={AXIS_TICK} tickLine={false} axisLine={{ stroke: 'var(--color-border-strong)' }} />
++      <kit.YAxis
+         tickFormatter={shortMoney}
+         width={44}
+         tick={AXIS_TICK}
+@@ -97,13 +98,13 @@ export default function SalesChart({ days, width }: { days: DayRevenue[]; width?
+         // Recharts rounds the scale on its own; a period with no sale needs a top to have a scale at all.
+         domain={days.some((day) => day.revenueCents > 0) ? undefined : [0, EMPTY_TOP]}
+       />
+-      <Tooltip cursor={{ fill: 'var(--color-chart)', fillOpacity: 0.08 }} content={<DayTip />} />
+-      <Bar dataKey="revenueCents" minPointSize={2} isAnimationActive={false} shape={(props: unknown) => <DayBar {...(props as BarShape)} />} />
+-    </BarChart>
++      <kit.Tooltip cursor={{ fill: 'var(--color-chart)', fillOpacity: 0.08 }} content={<DayTip />} />
++      <kit.Bar dataKey="revenueCents" minPointSize={2} isAnimationActive={false} shape={(props: unknown) => <DayBar {...(props as BarShape)} />} />
++    </kit.BarChart>
+   );
+   return (
+     <div role="img" aria-label={describeDays(days)} className={CHART_ROOM}>
+-      {width ? chart : <ResponsiveContainer>{chart}</ResponsiveContainer>}
++      {width ? chart : <kit.ResponsiveContainer>{chart}</kit.ResponsiveContainer>}
+     </div>
+   );
+ }

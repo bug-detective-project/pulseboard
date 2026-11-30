@@ -54,6 +54,10 @@
       "front-3": {
         "subject": "Novo ticket: PB-103",
         "body": "A Ruth espera meio minuto pela tela Sales dos últimos 90 dias, e depois a rolagem engasga: a página guarda as 7.861 vendas e cerca de 79.000 elementos.\n\nFaça a lista mostrar uma página rápido e manter toda venda ao alcance."
+      },
+      "front-4": {
+        "subject": "Novo ticket: PB-104",
+        "body": "A Elena descobriu que Settings baixa 258 kB de script e não desenha nenhum gráfico: a biblioteca de gráficos agora vem com toda página. O orçamento de uma página sem gráfico é de 170 kB.\n\nMeça o que cada página baixa e deixe a biblioteca onde o gráfico está."
       }
     },
     "completion": {

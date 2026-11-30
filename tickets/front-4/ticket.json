@@ -1,0 +1,13 @@
+{
+  "type": "optimize",
+  "skills": {
+    "en": [
+      "Browser performance",
+      "Measuring before and after"
+    ],
+    "pt": [
+      "Desempenho no navegador",
+      "Medir antes e depois"
+    ]
+  }
+}

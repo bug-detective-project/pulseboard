@@ -1,0 +1,7 @@
+{
+  "hints": [
+    "Abra Settings com o painel Coverage gravando e ordene pelos bytes sem uso. Que biblioteca está numa página que não desenha gráfico, e qual arquivo do projeto é o primeiro a importá-la?",
+    "`web/app/layout.tsx` envolve toda página no `ChartsProvider` de `web/app/charts-provider.tsx`, e esse arquivo importa as peças do gráfico de `recharts`. O que o layout raiz importa, toda página baixa.",
+    "Deixe o `SalesChart` importar as peças de `recharts` ele mesmo, já que ele só é carregado pelo `next/dynamic` no `SalesChartFrame`, e tire o `ChartsProvider` do layout e o arquivo do provedor. Depois confira Settings de novo no painel Network."
+  ]
+}

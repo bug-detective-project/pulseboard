@@ -54,6 +54,10 @@
       "front-3": {
         "subject": "New ticket: PB-103",
         "body": "Ruth waits half a minute for the Sales screen of the last 90 days, and then scrolling stutters: the page holds all 7,861 sales and about 79,000 elements.\n\nMake the list show a page quickly and keep every sale within reach."
+      },
+      "front-4": {
+        "subject": "New ticket: PB-104",
+        "body": "Elena found that Settings downloads 258 kB of script and draws no chart: the chart library now comes with every page. The budget for a page without a chart is 170 kB.\n\nMeasure what each page downloads, and keep the library where the chart is."
       }
     },
     "completion": {

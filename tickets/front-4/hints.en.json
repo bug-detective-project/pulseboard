@@ -1,0 +1,7 @@
+{
+  "hints": [
+    "Open Settings with the Coverage panel recording and sort by unused bytes. Which library is in a page that draws no chart, and which file of the project is the first to import it?",
+    "`web/app/layout.tsx` wraps every page in `ChartsProvider` from `web/app/charts-provider.tsx`, and that file imports the chart parts from `recharts`. Whatever the root layout imports, every page downloads.",
+    "Let `SalesChart` import its parts from `recharts` itself, as it is only ever loaded through `next/dynamic` in `SalesChartFrame`, and remove `ChartsProvider` from the layout and the provider file. Then check Settings again in the Network panel."
+  ]
+}
