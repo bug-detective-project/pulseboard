@@ -82,6 +82,10 @@
       "back-1": {
         "subject": "New ticket: PB-201",
         "body": "Elena's Monday look at pg_stat_statements found GET /api/sales costing 202 queries for a page of 50, and 802 for a page of 200. The list used to do it in 2.\n\nCount the queries yourself, then make the cost of a page stop growing with its size."
+      },
+      "back-2": {
+        "subject": "New ticket: PB-202",
+        "body": "Elena ran the monthly report's queries with EXPLAIN: each one reads the whole sales table to keep one month, 1,502 blocks in all for November, and it grows every month. The target is under 300.\n\nRead the plan, find why the index on sold_at is not used, and make the report read only its month."
       }
     },
     "completion": {

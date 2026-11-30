@@ -1,0 +1,120 @@
+diff --git a/api/src/reports/reportBlocks.test.ts b/api/src/reports/reportBlocks.test.ts
+new file mode 100644
+index 0000000..9dc90cc
+--- /dev/null
++++ b/api/src/reports/reportBlocks.test.ts
+@@ -0,0 +1,29 @@
++import { describe, expect, it } from 'vitest';
++import { getDataSource } from '../db/data-source';
++import { useApi } from '../test/api';
++import { given } from '../test/given';
++import { blocksRead } from '../test/queries';
++
++describe('the sales report of a month, in blocks read', () => {
++  const api = useApi({ database: true });
++
++  it('reads only the month\'s part of the table', async () => {
++    await given.regions();
++    const customer = await given.customer({ company: 'Harper Logistics' });
++    const db = await getDataSource();
++    // 5,000 paid sales, one every three and a half hours over the two years before the app's day.
++    await db.query(
++      `insert into sales (number, customer_id, seller_id, sold_at, status, total_cents)
++       select 'SO-' || (200000 + n), $1, $2, timestamptz '2026-12-15 17:00:00+00' - n * interval '3 hours 30 minutes', 'paid', 1000 + n % 500
++       from generate_series(1, 5000) as n`,
++      [customer.id, customer.ownerId],
++    );
++    await db.query('analyze sales');
++    const [{ pages }] = await db.query(`select relpages as pages from pg_class where relname = 'sales'`);
++
++    const blocks = await blocksRead(() => api.get('/api/reports/sales?period=2026-11'), '%"sellerId", s.total_cents as "totalCents"%');
++
++    expect(blocks).toBeGreaterThan(0);
++    expect(blocks).toBeLessThan(pages / 2);
++  });
++});
+diff --git a/api/src/reports/reports.service.ts b/api/src/reports/reports.service.ts
+index 10c61aa..f162dc6 100644
+--- a/api/src/reports/reports.service.ts
++++ b/api/src/reports/reports.service.ts
+@@ -1,6 +1,6 @@
+ import { Injectable } from '@nestjs/common';
+ import { DataSource } from 'typeorm';
+-import { dayOf, TIME_ZONE } from '../clock';
++import { dayOf } from '../clock';
+ import { instants, monthPeriod, type Period, previousMonth, yearToDate } from '../periods';
+ import { groupBySeller, sharePercent } from './group-by-seller';
+ import type { RegionRow, ReportPeriod, SalesReport, SellerRow } from './reports.dto';
+@@ -16,15 +16,7 @@ interface Seller {
+ function inRegion(p: string): string {
+   return `(${p}::int is null or exists (select 1 from sellers se where se.id = s.seller_id and se.region_id = ${p}))`;
+ }
+-
+-/** The sales of a period: a month by its name, any other period by its first and last instant. */
+-function inPeriod(period: ReportPeriod, range: Period): { where: string; parameters: unknown[] } {
+-  if (typeof period === 'object') {
+-    return { where: `date_trunc('month', s.sold_at at time zone '${TIME_ZONE}') = $1::timestamp`, parameters: [`${period.month}-01`] };
+-  }
+-  const { start, end } = instants(range);
+-  return { where: 's.sold_at >= $1 and s.sold_at < $2', parameters: [start, end] };
+-}
++const IN_REGION = inRegion('$3');
+ 
+ @Injectable()
+ export class ReportsService {
+@@ -33,15 +25,14 @@ export class ReportsService {
+   async salesReport(period: ReportPeriod, today: string, regionId?: number): Promise<SalesReport> {
+     const region = regionId ?? null;
+     const range = await this.range(period, today, region);
+-    const { where, parameters } = inPeriod(period, range);
+-    const inTheRegion = inRegion(`$${parameters.length + 1}`);
++    const { start, end } = instants(range);
+ 
+-    // a month filter cannot use the index
++    // the period as a range of instants, which the index on sold_at serves
+     const rows: { sellerId: number; totalCents: number }[] = await this.db.query(
+       `select s.seller_id as "sellerId", s.total_cents as "totalCents"
+        from sales s
+-       where s.status = 'paid' and ${where} and ${inTheRegion}`,
+-      [...parameters, region],
++       where s.status = 'paid' and s.sold_at >= $1 and s.sold_at < $2 and ${IN_REGION}`,
++      [start, end, region],
+     );
+     const sellers: Seller[] = await this.db.query(
+       `select se.id, se.name, r.name as region, r.id as "regionId"
+@@ -53,8 +44,8 @@ export class ReportsService {
+     const [refunded] = await this.db.query(
+       `select coalesce(sum(s.total_cents), 0) as cents, count(*) as sales
+        from sales s
+-       where s.status = 'refunded' and ${where} and ${inTheRegion}`,
+-      [...parameters, region],
++       where s.status = 'refunded' and s.sold_at >= $1 and s.sold_at < $2 and ${IN_REGION}`,
++      [start, end, region],
+     );
+ 
+     const bySeller = groupBySeller(rows, sellers);
+@@ -68,7 +59,7 @@ export class ReportsService {
+       averageCents: sales === 0 ? 0 : Math.round(revenueCents / sales),
+       refundedCents: refunded.cents,
+       refundedSales: refunded.sales,
+-      previousRevenueCents: typeof period === 'object' ? await this.monthRevenue(previousMonth(period.month), region) : null,
++      previousRevenueCents: typeof period === 'object' ? await this.revenue(monthPeriod(previousMonth(period.month)), region) : null,
+       bySeller,
+       byRegion: byRegion(bySeller, sellers, revenueCents),
+     };
+@@ -89,11 +80,11 @@ export class ReportsService {
+     return monthPeriod(period.month);
+   }
+ 
+-  private async monthRevenue(month: string, region: number | null): Promise<number> {
+-    const { where, parameters } = inPeriod({ month }, monthPeriod(month));
++  private async revenue(period: Period, region: number | null): Promise<number> {
++    const { start, end } = instants(period);
+     const [{ cents }] = await this.db.query(
+-      `select coalesce(sum(s.total_cents), 0) as cents from sales s where s.status = 'paid' and ${where} and ${inRegion(`$${parameters.length + 1}`)}`,
+-      [...parameters, region],
++      `select coalesce(sum(s.total_cents), 0) as cents from sales s where s.status = 'paid' and s.sold_at >= $1 and s.sold_at < $2 and ${IN_REGION}`,
++      [start, end, region],
+     );
+     return cents;
+   }

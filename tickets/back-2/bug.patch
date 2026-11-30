@@ -1,0 +1,84 @@
+diff --git a/api/src/reports/reports.service.ts b/api/src/reports/reports.service.ts
+index 2871904..10c61aa 100644
+--- a/api/src/reports/reports.service.ts
++++ b/api/src/reports/reports.service.ts
+@@ -1,6 +1,6 @@
+ import { Injectable } from '@nestjs/common';
+ import { DataSource } from 'typeorm';
+-import { dayOf } from '../clock';
++import { dayOf, TIME_ZONE } from '../clock';
+ import { instants, monthPeriod, type Period, previousMonth, yearToDate } from '../periods';
+ import { groupBySeller, sharePercent } from './group-by-seller';
+ import type { RegionRow, ReportPeriod, SalesReport, SellerRow } from './reports.dto';
+@@ -16,7 +16,15 @@ interface Seller {
+ function inRegion(p: string): string {
+   return `(${p}::int is null or exists (select 1 from sellers se where se.id = s.seller_id and se.region_id = ${p}))`;
+ }
+-const IN_REGION = inRegion('$3');
++
++/** The sales of a period: a month by its name, any other period by its first and last instant. */
++function inPeriod(period: ReportPeriod, range: Period): { where: string; parameters: unknown[] } {
++  if (typeof period === 'object') {
++    return { where: `date_trunc('month', s.sold_at at time zone '${TIME_ZONE}') = $1::timestamp`, parameters: [`${period.month}-01`] };
++  }
++  const { start, end } = instants(range);
++  return { where: 's.sold_at >= $1 and s.sold_at < $2', parameters: [start, end] };
++}
+ 
+ @Injectable()
+ export class ReportsService {
+@@ -25,14 +33,15 @@ export class ReportsService {
+   async salesReport(period: ReportPeriod, today: string, regionId?: number): Promise<SalesReport> {
+     const region = regionId ?? null;
+     const range = await this.range(period, today, region);
+-    const { start, end } = instants(range);
++    const { where, parameters } = inPeriod(period, range);
++    const inTheRegion = inRegion(`$${parameters.length + 1}`);
+ 
+     // a month filter cannot use the index
+     const rows: { sellerId: number; totalCents: number }[] = await this.db.query(
+       `select s.seller_id as "sellerId", s.total_cents as "totalCents"
+        from sales s
+-       where s.status = 'paid' and s.sold_at >= $1 and s.sold_at < $2 and ${IN_REGION}`,
+-      [start, end, region],
++       where s.status = 'paid' and ${where} and ${inTheRegion}`,
++      [...parameters, region],
+     );
+     const sellers: Seller[] = await this.db.query(
+       `select se.id, se.name, r.name as region, r.id as "regionId"
+@@ -44,8 +53,8 @@ export class ReportsService {
+     const [refunded] = await this.db.query(
+       `select coalesce(sum(s.total_cents), 0) as cents, count(*) as sales
+        from sales s
+-       where s.status = 'refunded' and s.sold_at >= $1 and s.sold_at < $2 and ${IN_REGION}`,
+-      [start, end, region],
++       where s.status = 'refunded' and ${where} and ${inTheRegion}`,
++      [...parameters, region],
+     );
+ 
+     const bySeller = groupBySeller(rows, sellers);
+@@ -59,7 +68,7 @@ export class ReportsService {
+       averageCents: sales === 0 ? 0 : Math.round(revenueCents / sales),
+       refundedCents: refunded.cents,
+       refundedSales: refunded.sales,
+-      previousRevenueCents: typeof period === 'object' ? await this.revenue(monthPeriod(previousMonth(period.month)), region) : null,
++      previousRevenueCents: typeof period === 'object' ? await this.monthRevenue(previousMonth(period.month), region) : null,
+       bySeller,
+       byRegion: byRegion(bySeller, sellers, revenueCents),
+     };
+@@ -80,11 +89,11 @@ export class ReportsService {
+     return monthPeriod(period.month);
+   }
+ 
+-  private async revenue(period: Period, region: number | null): Promise<number> {
+-    const { start, end } = instants(period);
++  private async monthRevenue(month: string, region: number | null): Promise<number> {
++    const { where, parameters } = inPeriod({ month }, monthPeriod(month));
+     const [{ cents }] = await this.db.query(
+-      `select coalesce(sum(s.total_cents), 0) as cents from sales s where s.status = 'paid' and s.sold_at >= $1 and s.sold_at < $2 and ${IN_REGION}`,
+-      [start, end, region],
++      `select coalesce(sum(s.total_cents), 0) as cents from sales s where s.status = 'paid' and ${where} and ${inRegion(`$${parameters.length + 1}`)}`,
++      [...parameters, region],
+     );
+     return cents;
+   }

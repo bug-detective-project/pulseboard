@@ -1,0 +1,7 @@
+{
+  "hints": [
+    "Rode a consulta mais pesada do relatório com `EXPLAIN (ANALYZE, BUFFERS)`. Olhe o filtro que o plano aplica em `sales`: é uma condição na própria coluna `sold_at`, ou em algo calculado a partir dela?",
+    "O mês é filtrado com `date_trunc('month', s.sold_at at time zone 'America/Los_Angeles') = $1`. O índice em `sold_at` é ordenado por `sold_at`, não por essa expressão, então o PostgreSQL precisa calculá-la para cada linha da tabela. Os outros períodos do mesmo serviço são filtrados com um intervalo de instantes.",
+    "Filtre o mês como os outros períodos: `s.sold_at >= $1 and s.sold_at < $2`, com o primeiro instante do mês e o do mês seguinte em Portland (`instants(monthPeriod(month))` em `api/src/periods.ts` dá os dois), em toda consulta do relatório. Um índice na própria expressão também funcionaria, mas é mais um índice para manter para a mesma pergunta."
+  ]
+}

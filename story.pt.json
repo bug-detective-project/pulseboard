@@ -82,6 +82,10 @@
       "back-1": {
         "subject": "Novo ticket: PB-201",
         "body": "A olhada de segunda-feira da Elena no pg_stat_statements achou o GET /api/sales custando 202 consultas para uma página de 50, e 802 para uma de 200. A lista fazia isso em 2.\n\nConte as consultas você mesmo e faça o custo de uma página parar de crescer com o tamanho dela."
+      },
+      "back-2": {
+        "subject": "Novo ticket: PB-202",
+        "body": "A Elena rodou as consultas do relatório mensal com EXPLAIN: cada uma lê a tabela de vendas inteira para ficar com um mês, 1.502 blocos ao todo para novembro, e cresce todo mês. O alvo é abaixo de 300.\n\nLeia o plano, descubra por que o índice em sold_at não é usado e faça o relatório ler só o mês dele."
       }
     },
     "completion": {

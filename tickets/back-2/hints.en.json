@@ -1,0 +1,7 @@
+{
+  "hints": [
+    "Run the heaviest query of the report with `EXPLAIN (ANALYZE, BUFFERS)`. Look at the filter the plan applies to `sales`: is it a condition on the column `sold_at` itself, or on something computed from it?",
+    "The month is filtered with `date_trunc('month', s.sold_at at time zone 'America/Los_Angeles') = $1`. The index on `sold_at` is ordered by `sold_at`, not by that expression, so PostgreSQL has to compute it for every row of the table. The other periods of the same service are filtered with a range of instants.",
+    "Filter the month as the other periods are: `s.sold_at >= $1 and s.sold_at < $2`, with the first instant of the month and of the next one in Portland (`instants(monthPeriod(month))` in `api/src/periods.ts` gives both), in every query of the report. An index on the expression itself would also work, but it is one more index to keep for the same question."
+  ]
+}
