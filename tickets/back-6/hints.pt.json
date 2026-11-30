@@ -1,0 +1,7 @@
+{
+  "hints": [
+    "A documentação em `/api/docs` é gerada pelo NestJS a partir das classes do código. Ache a classe que descreve um cliente da lista na resposta de `GET /api/customers` e compare os campos dela com as colunas que o serviço seleciona.",
+    "`CustomerRow` em `api/src/customers/customers.dto.ts` declara `email`, com `@ApiProperty` e um exemplo. O `?` deixa o TypeScript calado quando o campo falta, mas o `@ApiProperty` continua pondo o campo na documentação, como campo de todo cliente.",
+    "Tire o `email` do `CustomerRow`: o campo e o decorador dele. Depois compare o `/api/docs-json` com as respostas de verdade de toda rota de leitura, para ter certeza de que nenhuma outra classe documenta um campo que nunca vem."
+  ]
+}

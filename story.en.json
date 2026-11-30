@@ -98,6 +98,10 @@
       "back-5": {
         "subject": "New ticket: PB-205",
         "body": "Dana typed \"anejo\" in the customer search and found nothing, though Café Añejo Roasters is one of our oldest customers. \"José\" and \"jose\" also give different results. The search is supposed to ignore accents.\n\nFind out why it stopped, and make it fold accents on both sides."
+      },
+      "back-6": {
+        "subject": "New ticket: PB-206",
+        "body": "A partner reads our customers through a client generated from /api/docs. The documentation promises an email for each customer, the endpoint never sends one, and their mailing went out with empty addresses.\n\nMake the documentation describe exactly what the API returns."
       }
     },
     "completion": {

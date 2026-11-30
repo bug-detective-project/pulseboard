@@ -98,6 +98,10 @@
       "back-5": {
         "subject": "Novo ticket: PB-205",
         "body": "A Dana digitou \"anejo\" na busca de clientes e não achou nada, embora a Café Añejo Roasters seja uma das nossas clientes mais antigas. \"José\" e \"jose\" também dão resultados diferentes. A busca deveria ignorar acentos.\n\nDescubra por que ela parou, e faça ela igualar os acentos dos dois lados."
+      },
+      "back-6": {
+        "subject": "Novo ticket: PB-206",
+        "body": "Um parceiro lê os nossos clientes com um cliente gerado do /api/docs. A documentação promete um email para cada cliente, o endpoint nunca manda nenhum, e a mala direta deles saiu com endereços vazios.\n\nFaça a documentação descrever exatamente o que a API devolve."
       }
     },
     "completion": {

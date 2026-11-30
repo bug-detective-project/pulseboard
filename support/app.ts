@@ -76,7 +76,7 @@ export function overview(request: APIRequestContext, days = 30): Promise<Overvie
 }
 
 /** A page of the sales list, with the parameters of GET /api/sales. */
-export function salesPage(request: APIRequestContext, query = ''): Promise<{ total: number; sales: { number: string; soldAt: string }[] }> {
+export function salesPage(request: APIRequestContext, query = ''): Promise<{ total: number; sales: { id: number; number: string; soldAt: string }[] }> {
   return json(request, `/api/sales${query ? `?${query}` : ''}`);
 }
 

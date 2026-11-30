@@ -1,0 +1,14 @@
+diff --git a/api/src/customers/customers.dto.ts b/api/src/customers/customers.dto.ts
+index 40da85a..88d04ff 100644
+--- a/api/src/customers/customers.dto.ts
++++ b/api/src/customers/customers.dto.ts
+@@ -18,6 +18,9 @@ export class CustomerRow {
+   @ApiProperty()
+   contact: string;
+ 
++  @ApiProperty({ example: 'jose.alvarez@cafeanejo.com', description: 'The email of the contact' })
++  email?: string;
++
+   @ApiProperty()
+   city: string;
+ 
