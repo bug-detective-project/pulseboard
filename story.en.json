@@ -74,6 +74,10 @@
       "front-8": {
         "subject": "New ticket: PB-108",
         "body": "Half the team reads PulseBoard on a phone, and it no longer fits: the indicators run off the edge, the pages slide sideways, and the line under the tables is too faint to read outdoors.\n\nMake it readable at 375 px again, with the theme's own colours."
+      },
+      "front-9": {
+        "subject": "New ticket: PB-109",
+        "body": "Dana wants the goal of the month on the overview: how far along it is, and whether we are keeping pace. The API already has it. Elena's condition is a budget in numbers: the overview must stay within 275 kB of script and one request to the API.\n\nMeasure before and after, and build the card within the budget."
       }
     },
     "completion": {

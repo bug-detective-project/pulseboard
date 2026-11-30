@@ -57,6 +57,19 @@ export interface SalesReport {
   bySeller: { name: string; sales: number; revenueCents: number }[];
 }
 
+export interface CurrentGoal {
+  month: string;
+  goalCents: number;
+  revenueCents: number;
+  dayOfMonth: number;
+  daysInMonth: number;
+}
+
+/** The goal of the app's month and the revenue so far, all regions. */
+export function currentGoal(request: APIRequestContext): Promise<CurrentGoal> {
+  return json(request, '/api/goals/current');
+}
+
 /** The overview of the last `days` days, all regions. */
 export function overview(request: APIRequestContext, days = 30): Promise<Overview> {
   return json(request, `/api/overview?days=${days}`);

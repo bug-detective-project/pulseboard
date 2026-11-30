@@ -1,0 +1,7 @@
+{
+  "hints": [
+    "Comece por onde o overview pega os números: `web/lib/overview/load.ts` lê a API no servidor antes de a página ser desenhada. Se a meta for lida ali também, o cartão não custa nenhuma requisição do navegador e nenhum script.",
+    "Leia `/goals/current` no `loadOverview` ao lado de `/overview` (com `Promise.all`), acrescente `goal: CurrentGoal` ao `OverviewData` e entregue-o do `OverviewView` ao `IndicatorBand`. A faixa tem um componente `Indicator` com rótulo, valor, nota e lugar para filhos: o medidor e a linha do ritmo vão ali.",
+    "Escreva um componente de servidor `GoalCard` (sem `'use client'`): `percent = goalCents > 0 ? Math.round(revenueCents / goalCents * 100) : 0`, `pacePercent = Math.round(dayOfMonth / daysInMonth * 100)`, no ritmo quando `percent >= pacePercent`. Passe `regionChosen` para o rótulo da empresa, desenhe `Not set` quando `goalCents` for 0 e devolva à faixa quatro colunas (duas abaixo de `lg`, uma nas telas mais estreitas)."
+  ]
+}

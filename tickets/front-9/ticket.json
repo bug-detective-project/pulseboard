@@ -1,0 +1,13 @@
+{
+  "type": "build",
+  "skills": {
+    "en": [
+      "Performance budget",
+      "Reusing logic"
+    ],
+    "pt": [
+      "Orçamento de desempenho",
+      "Reaproveitamento de lógica"
+    ]
+  }
+}

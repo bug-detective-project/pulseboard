@@ -74,6 +74,10 @@
       "front-8": {
         "subject": "Novo ticket: PB-108",
         "body": "Metade da equipe lê o PulseBoard no celular, e ele não cabe mais: os indicadores passam da borda, as páginas escorregam para o lado e a linha embaixo das tabelas é apagada demais para ler na rua.\n\nDeixe-o legível em 375 px de novo, com as cores do próprio tema."
+      },
+      "front-9": {
+        "subject": "Novo ticket: PB-109",
+        "body": "A Dana quer a meta do mês no overview: quanto ela já andou e se a gente está acompanhando o ritmo. A API já tem os números. A condição da Elena é um orçamento em números: o overview precisa ficar dentro de 275 kB de script e uma requisição à API.\n\nMeça antes e depois, e construa o cartão dentro do orçamento."
       }
     },
     "completion": {

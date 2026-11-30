@@ -1,0 +1,7 @@
+{
+  "hints": [
+    "Start from where the overview gets its numbers: `web/lib/overview/load.ts` reads the API on the server before the page is drawn. If the goal is read there too, the card costs no request from the browser and no script at all.",
+    "Read `/goals/current` in `loadOverview` next to `/overview` (with `Promise.all`), add `goal: CurrentGoal` to `OverviewData`, and hand it from `OverviewView` to `IndicatorBand`. The band has an `Indicator` component with a label, a value, a note and room for children: the gauge and the pace line go there.",
+    "Write a `GoalCard` server component (no `'use client'`): `percent = goalCents > 0 ? Math.round(revenueCents / goalCents * 100) : 0`, `pacePercent = Math.round(dayOfMonth / daysInMonth * 100)`, on pace when `percent >= pacePercent`. Pass it `regionChosen` for the company label, render `Not set` when `goalCents` is 0, and give the band four columns again (two below `lg`, one on the narrowest screens)."
+  ]
+}
