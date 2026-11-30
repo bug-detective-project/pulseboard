@@ -1,0 +1,19 @@
+{
+  "compilerOptions": {
+    "target": "es2024",
+    "lib": ["es2024"],
+    "module": "nodenext",
+    "moduleResolution": "nodenext",
+    "types": ["node"],
+    "strict": true,
+    "skipLibCheck": true,
+    // NestJS reads what a constructor needs from the metadata the compiler writes next to the
+    // decorators; SWC writes the same metadata when the API runs and in the tests.
+    "experimentalDecorators": true,
+    "emitDecoratorMetadata": true,
+    // TypeORM fills the fields of an entity, not its constructor.
+    "strictPropertyInitialization": false,
+    "noEmit": true
+  },
+  "include": ["src", "vitest.config.mts"]
+}
