@@ -73,6 +73,14 @@ describe('OverviewView', () => {
     expect(indicator('December goal').getByText('On pace: 48% of the month is gone')).toBeInTheDocument();
   });
 
+  it('says the goal is the company\'s when a region is chosen', () => {
+    render(<OverviewView data={data({}, {}, 2)} />);
+
+    const goal = indicator('December company goal');
+    expect(goal.getByText('50%')).toBeInTheDocument();
+    expect(goal.getByText('$208,502.00 of $420,000.00 · all regions')).toBeInTheDocument();
+  });
+
   it('shows zeros and no change for a period with no sale', () => {
     const empty = {
       revenueCents: 0,

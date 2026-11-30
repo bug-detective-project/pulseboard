@@ -6,7 +6,19 @@ import { Indicator } from '../ui/Indicator';
 import { GoalCard } from './GoalCard';
 
 /** The four indicators in one band cut by hairlines: two rows below 1024px, one column below 420px. */
-export function IndicatorBand({ overview, goal, days, filled }: { overview: Overview; goal: CurrentGoal; days: number; filled: DayRevenue[] }) {
+export function IndicatorBand({
+  overview,
+  goal,
+  days,
+  filled,
+  regionChosen,
+}: {
+  overview: Overview;
+  goal: CurrentGoal;
+  days: number;
+  filled: DayRevenue[];
+  regionChosen: boolean;
+}) {
   const { previous } = overview;
   const note = previous.sales === 0 ? `no sales in the ${days} days before` : `against the ${days} days before`;
   const sold = filled.filter((day) => day.sales > 0);
@@ -27,7 +39,7 @@ export function IndicatorBand({ overview, goal, days, filled }: { overview: Over
         note={note}
         trend={sold.map((day) => day.revenueCents / day.sales)}
       />
-      <GoalCard goal={goal} />
+      <GoalCard goal={goal} regionChosen={regionChosen} />
     </div>
   );
 }

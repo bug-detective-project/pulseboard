@@ -4,9 +4,12 @@ import { formatMoney } from '../../lib/format/money';
 import { goalProgress } from '../../lib/overview/goal';
 import { Indicator } from '../ui/Indicator';
 
-/** The goal of the month: how far along it is, as a gauge, against how much of the month is gone. */
-export function GoalCard({ goal }: { goal: CurrentGoal }) {
-  const label = `${formatMonthName(goal.month)} goal`;
+/**
+ * The goal of the month: how far along it is, as a gauge, against how much of the month is gone.
+ * The goal is the company's; with a region chosen, the card says so, next to that region's numbers.
+ */
+export function GoalCard({ goal, regionChosen = false }: { goal: CurrentGoal; regionChosen?: boolean }) {
+  const label = `${formatMonthName(goal.month)} ${regionChosen ? 'company goal' : 'goal'}`;
   if (goal.goalCents === 0) {
     return (
       <Indicator
@@ -24,7 +27,7 @@ export function GoalCard({ goal }: { goal: CurrentGoal }) {
   }
   const { percent, pacePercent, onPace } = goalProgress(goal);
   return (
-    <Indicator pop icon="target" label={label} value={`${percent}%`} note={`${formatMoney(goal.revenueCents)} of ${formatMoney(goal.goalCents)}`}>
+    <Indicator pop icon="target" label={label} value={`${percent}%`} note={`${formatMoney(goal.revenueCents)} of ${formatMoney(goal.goalCents)}${regionChosen ? ' · all regions' : ''}`}>
       <div role="img" aria-label={`${percent}% of the goal, with ${pacePercent}% of the month gone`} className="meter-steps mt-2 mb-1 h-2.5">
         <i className="meter-fill block h-full" style={{ width: `${Math.min(percent, 100)}%` }} />
       </div>

@@ -48,7 +48,7 @@ export function OverviewView({ data }: { data: OverviewResult }) {
         </div>
       </div>
 
-      <IndicatorBand overview={overview} goal={goal} days={days} filled={filled} />
+      <IndicatorBand overview={overview} goal={goal} days={days} filled={filled} regionChosen={regionId !== undefined} />
 
       <Panel title="Sales by day" aside={<span className="text-[11px] text-muted">Every day of the period has a bar, also a day with no sale</span>}>
         <SalesChartFrame days={filled} />
