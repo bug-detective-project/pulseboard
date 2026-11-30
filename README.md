@@ -25,7 +25,9 @@ pulseboard-qa/
   messages.ts            report messages (en, pt)
   playwright.config.ts   Gate 2 config (Chromium, headless, 1 worker)
   support/               Gate 2 helpers (app.ts: the app's day, API readers and the customers the tests
-                         name; measure.ts: the measures of the optimize tickets) and the progress reporters
+                         name; measure.ts: the measures of the optimize tickets; database.ts: the paid
+                         sales and refunds the reports must add up, read from the database) and the
+                         progress reporters
   .github/workflows/publication.yml   the pull request checks and the qa-v<version> tag (the catalog's project.yml,
                          pinned by commit hash to the version package.json depends on; bd validate checks it)
   tickets/<id>/          one folder per ticket, named <track>-<order>: front-1, front-2, ..., back-1, ...
@@ -113,6 +115,7 @@ Each ticket branch is `main` + its `bug.patch` + its Jira card (`TICKET.en.md`, 
   | back-3 | time of the whole request `GET /api/reports/sales?period=all` (the report by seller of all time), after a warm-up; each timed run gives up at 2 s, so a slow branch does not spend the run's time | under 1 second, best of three |
 
 - Every run loads the full sample data, generated without randomness around the app's day, so it is the same on every computer. Tests read expected values from the API where the ticket does not fix them; a spec hard-codes a value only when its card states it.
+- front-9's last test takes the month's goal out of the database (the API refuses a goal of zero, so a month with no goal is a missing row), checks that the card says Not set with the link to Settings, and puts the goal back.
 - Each test checks observable behavior, so any valid fix passes (front-3 may page or virtualize the list; back-2 may change the filter or add an index that serves it; back-3 may group in one pass or in the database).
 
 ## License

@@ -48,6 +48,12 @@ describe('SalesTable', () => {
     useSalesFilters.getState().reset();
   });
 
+  it('says how many sales the period has, from when to when, and for which region', async () => {
+    renderWithApi(<SalesTable />, { '/api/sales': PAGE, '/api/sellers': SELLERS });
+
+    expect(await screen.findByText('2 sales from Sep 17 to Dec 15, 2026 · all regions')).toBeInTheDocument();
+  });
+
   it('shows the rows with the status as a dot and a word', async () => {
     renderWithApi(<SalesTable />, { '/api/sales': PAGE, '/api/sellers': SELLERS });
 
