@@ -88,7 +88,15 @@ export default function SalesChart({ days, width }: { days: DayRevenue[]; width?
       </defs>
       <CartesianGrid vertical={false} stroke="var(--color-border)" />
       <XAxis dataKey="day" tickFormatter={formatShortDay} interval="preserveStartEnd" minTickGap={28} tick={AXIS_TICK} tickLine={false} axisLine={{ stroke: 'var(--color-border-strong)' }} />
-      <YAxis tickFormatter={shortMoney} width={44} tick={AXIS_TICK} tickLine={false} axisLine={false} domain={[0, (top: number) => (top > 0 ? top : EMPTY_TOP)]} />
+      <YAxis
+        tickFormatter={shortMoney}
+        width={44}
+        tick={AXIS_TICK}
+        tickLine={false}
+        axisLine={false}
+        // Recharts rounds the scale on its own; a period with no sale needs a top to have a scale at all.
+        domain={days.some((day) => day.revenueCents > 0) ? undefined : [0, EMPTY_TOP]}
+      />
       <Tooltip cursor={{ fill: 'var(--color-chart)', fillOpacity: 0.08 }} content={<DayTip />} />
       <Bar dataKey="revenueCents" minPointSize={2} isAnimationActive={false} shape={(props: unknown) => <DayBar {...(props as BarShape)} />} />
     </BarChart>

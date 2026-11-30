@@ -27,6 +27,18 @@ describe('SalesChart', () => {
     expect(container.querySelector('[data-day="2026-12-15"]')).toHaveAttribute('data-kind', 'today');
   });
 
+  it('spaces the scale evenly, from $0 to a round top', () => {
+    const { container } = render(<SalesChart days={fillDays([{ day: '2026-11-20', revenueCents: 513_000, sales: 30 }], '2026-11-16', '2026-12-15')} width={600} />);
+
+    const dollars = [...container.querySelectorAll('text')]
+      .map((text) => text.textContent ?? '')
+      .filter((text) => text.startsWith('$'))
+      .map((text) => Number(text.replace(/[$k]/g, '')) * (text.endsWith('k') ? 1000 : 1));
+    const steps = dollars.slice(1).map((value, index) => value - dollars[index]);
+    expect(dollars[0]).toBe(0);
+    expect(new Set(steps).size).toBe(1);
+  });
+
   it('keeps a scale for a period with no sale', () => {
     const empty = fillDays([], '2026-11-16', '2026-12-15');
     const { container } = render(<SalesChart days={empty} width={600} />);
