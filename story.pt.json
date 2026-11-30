@@ -66,6 +66,10 @@
       "front-6": {
         "subject": "Novo ticket: PB-106",
         "body": "A Ruth reparou que o Dia de Ação de Graças sumiu do gráfico dos últimos 30 dias: a gente não vendeu nada naquele dia, e o gráfico simplesmente pula o dia, como se a gente tivesse vendido todos os dias.\n\nUm dia sem venda deveria ser um zero no gráfico. Descubra onde o dia se perde."
+      },
+      "front-7": {
+        "subject": "Novo ticket: PB-107",
+        "body": "O Jonas deixa o navegador em alemão, e a tela Customers segue o navegador: \"10. Dez. 2026\" num app em inglês. A Elena também achou \"1 customers match\" e contagens sem vírgula na mesma tela.\n\nO PulseBoard fala inglês americano em todo navegador. Faça esta tela fazer o mesmo."
       }
     },
     "completion": {

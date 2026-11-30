@@ -66,6 +66,10 @@
       "front-6": {
         "subject": "New ticket: PB-106",
         "body": "Ruth noticed that Thanksgiving is missing from the chart of the last 30 days: we sold nothing that day, and the chart simply skips it, as if we had sold every day.\n\nA day with no sale should be a zero on the chart. Find out where the day gets lost."
+      },
+      "front-7": {
+        "subject": "New ticket: PB-107",
+        "body": "Jonas keeps his browser in German, and the Customers screen follows it: \"10. Dez. 2026\" in an English app. Elena also found \"1 customers match\" and counts without their comma on the same screen.\n\nPulseBoard speaks American English in every browser. Make this screen do the same."
       }
     },
     "completion": {

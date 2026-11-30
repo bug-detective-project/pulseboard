@@ -1,0 +1,100 @@
+diff --git a/web/components/customers/CustomerTable.tsx b/web/components/customers/CustomerTable.tsx
+index 7dacf60..547a5c0 100644
+--- a/web/components/customers/CustomerTable.tsx
++++ b/web/components/customers/CustomerTable.tsx
+@@ -3,7 +3,9 @@
+ import { useCallback, useEffect } from 'react';
+ import type { CustomerPage } from '../../lib/api/types';
+ import { useApiQuery, useSellers } from '../../lib/api/use-api-query';
++import { formatDay } from '../../lib/format/dates';
+ import { formatMoney } from '../../lib/format/money';
++import { plural } from '../../lib/format/plural';
+ import { inRegion, toCustomerQuery, useCustomerFilters, type CustomerFilters } from '../../store/customer-filters';
+ import { Avatar } from '../ui/Avatar';
+ import { DataTable } from '../ui/DataTable';
+@@ -12,11 +14,6 @@ import { Pager } from '../ui/Pager';
+ import { SortButton } from '../ui/SortButton';
+ import { CustomerSearch } from './CustomerSearch';
+ 
+-/** The day of a purchase, in the reader's language: "Dec 15, 2026". */
+-function formatDay(day: string): string {
+-  return new Intl.DateTimeFormat(navigator.language, { timeZone: 'UTC', month: 'short', day: 'numeric', year: 'numeric' }).format(new Date(`${day}T12:00:00Z`));
+-}
+-
+ const ORDER = {
+   'name-asc': 'by name',
+   'name-desc': 'by name, Z to A',
+@@ -89,7 +86,7 @@ export function CustomerTable({ regionId }: { regionId?: number }) {
+             pageSize={shown.pageSize}
+             total={shown.total}
+             note={ORDER[`${filters.sort}-${filters.dir}`]}
+-            summary={filters.q ? `${shown.total} customers match "${filters.q}"` : undefined}
++            summary={filters.q ? `${plural(shown.total, 'customer', 'customers')} ${shown.total === 1 ? 'matches' : 'match'} "${filters.q}"` : undefined}
+             onPage={setPage}
+           />
+         </div>
+diff --git a/web/components/customers/customerWords.test.tsx b/web/components/customers/customerWords.test.tsx
+new file mode 100644
+index 0000000..9a05a07
+--- /dev/null
++++ b/web/components/customers/customerWords.test.tsx
+@@ -0,0 +1,59 @@
++import { screen, within } from '@testing-library/react';
++import userEvent from '@testing-library/user-event';
++import { beforeEach, describe, expect, it, vi } from 'vitest';
++import { useCustomerFilters } from '../../store/customer-filters';
++import { renderWithApi } from '../../test/render';
++import { CustomerTable } from './CustomerTable';
++
++const SAGUARO = {
++  id: 41,
++  company: 'Saguaro Distillery',
++  contact: 'Maria Lopez',
++  city: 'Tucson',
++  state: 'AZ',
++  owner: { id: 12, name: 'José Ramírez' },
++  sales12m: 18,
++  lastPurchase: '2026-12-10',
++  revenue12mCents: 412_870,
++};
++
++const SELLERS = { sellers: [{ id: 12, name: 'José Ramírez', region: 'Mountain' }] };
++
++/** Answers every search with `total` matches, Saguaro Distillery on the page. */
++function customers(total: number) {
++  return (url: URL) => ({ total: url.searchParams.get('q') ? total : 2000, page: 1, pageSize: 25, customers: [SAGUARO] });
++}
++
++describe('the words of the customer list', () => {
++  beforeEach(() => {
++    useCustomerFilters.getState().reset();
++  });
++
++  it('says "1 customer matches" for one', async () => {
++    renderWithApi(<CustomerTable />, { '/api/customers': customers(1), '/api/sellers': SELLERS });
++    await screen.findByText('Saguaro Distillery');
++
++    await userEvent.type(screen.getByRole('searchbox', { name: 'Search customers' }), 'saguaro');
++
++    expect(await screen.findByText('1 customer matches "saguaro"')).toBeInTheDocument();
++  });
++
++  it('writes a count of matches the American way, with a comma', async () => {
++    renderWithApi(<CustomerTable />, { '/api/customers': customers(1204), '/api/sellers': SELLERS });
++    await screen.findByText('Saguaro Distillery');
++
++    await userEvent.type(screen.getByRole('searchbox', { name: 'Search customers' }), 'a');
++
++    expect(await screen.findByText('1,204 customers match "a"')).toBeInTheDocument();
++  });
++
++  it('writes the last purchase the American way also for a reader whose browser speaks German', async () => {
++    vi.spyOn(navigator, 'language', 'get').mockReturnValue('de-DE');
++    vi.spyOn(navigator, 'languages', 'get').mockReturnValue(['de-DE', 'de']);
++
++    renderWithApi(<CustomerTable />, { '/api/customers': customers(1), '/api/sellers': SELLERS });
++
++    const row = (await screen.findByText('Saguaro Distillery')).closest('tr') as HTMLElement;
++    expect(within(row).getByText('Dec 10, 2026')).toBeInTheDocument();
++  });
++});

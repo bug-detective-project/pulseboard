@@ -1,0 +1,7 @@
+{
+  "hints": [
+    "Os dois problemas estão no mesmo arquivo. Ache onde a linha embaixo da tabela de clientes e a coluna Last purchase são escritas, e compare com como o overview escreve \"1 item\" e as datas dele.",
+    "O `CustomerTable.tsx` escreve o resumo com uma palavra fixa, `customers match`, e o número como chega. O `formatDay` próprio dele monta um formatador com `navigator.language`, a língua do navegador, em vez de inglês americano.",
+    "Escreva a contagem com o `plural` de `web/lib/format/plural.ts` (ele põe a vírgula e escolhe \"customer\" ou \"customers\") e \"matches\" ou \"match\" pela contagem. Para a data, use o `formatDay` de `web/lib/format/dates.ts`, que já escreve \"Dec 10, 2026\" em inglês americano, e tire a cópia da tabela."
+  ]
+}

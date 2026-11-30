@@ -1,0 +1,7 @@
+{
+  "hints": [
+    "Both problems are in the same file. Find where the line under the customer table and the Last purchase column are written, and compare them with how the overview writes \"1 item\" and its dates.",
+    "`CustomerTable.tsx` writes the summary with a fixed word, `customers match`, and the number as it comes. Its own `formatDay` builds a formatter with `navigator.language`, the browser's language, instead of American English.",
+    "Write the count with `plural` from `web/lib/format/plural.ts` (it puts the comma in and picks \"customer\" or \"customers\") and \"matches\" or \"match\" by the count. For the date, use `formatDay` from `web/lib/format/dates.ts`, which already writes \"Dec 10, 2026\" in American English, and drop the table's own copy."
+  ]
+}
