@@ -1,0 +1,435 @@
+{
+  "format": "bug-detective-project",
+  "formatVersion": 1,
+  "project": {
+    "id": "pulseboard",
+    "name": "PulseBoard",
+    "difficulty": "intermediate",
+    "stack": {
+      "frontend": "Next.js · React · Zustand · Recharts",
+      "backend": "NestJS · REST · OpenAPI",
+      "database": "PostgreSQL · TypeORM"
+    },
+    "services": {
+      "db": {
+        "image": "postgres:17",
+        "memory": "512m",
+        "env": {
+          "POSTGRES_PASSWORD": "pulseboard",
+          "POSTGRES_DB": "pulseboard"
+        },
+        "variables": {
+          "DATABASE_URL": "postgres://postgres:pulseboard@{{host}}:{{port}}/pulseboard"
+        },
+        "args": [
+          "-c",
+          "shared_preload_libraries=pg_stat_statements"
+        ]
+      }
+    }
+  },
+  "version": "1.0.0",
+  "createdAt": "2026-11-30T10:41:47.754Z",
+  "tickets": {
+    "total": 15,
+    "front": 9,
+    "back": 6
+  },
+  "entries": [
+    {
+      "id": "front-1",
+      "track": "front",
+      "order": 1,
+      "branch": "front-1",
+      "tag": "front-1-v1.0.0",
+      "commit": "d1d4be4d4a91f498de0e622cc7ebbc2302992251",
+      "commitMessage": "PulseBoard release front-1",
+      "codeDigest": "sha256:d5a2d3f8c9675aa827efaadbe5e95e578e2a6d143a9f3d8cf75fede7c69a897c",
+      "codeFiles": 185,
+      "package": {
+        "path": "tickets/front-1",
+        "files": 60,
+        "digest": "sha256:a72db014b2fce421fd2780b2f25dbbc599586e55226b590b157aa2b554963c2e"
+      },
+      "type": "optimize",
+      "skills": {
+        "en": [
+          "Browser performance",
+          "Reading a measurement report",
+          "Measuring before and after"
+        ],
+        "pt": [
+          "Desempenho no navegador",
+          "Ler um relatório de medição",
+          "Medir antes e depois"
+        ]
+      }
+    },
+    {
+      "id": "front-2",
+      "track": "front",
+      "order": 2,
+      "branch": "front-2",
+      "tag": "front-2-v1.0.0",
+      "commit": "b67ffefcdee20767c3c517b20ae96c89a170f392",
+      "commitMessage": "PulseBoard release front-2",
+      "codeDigest": "sha256:d476f8bcfd3fdd0c92e7b374c2f17c439efe4db59b437291e7ac68270d57e7b4",
+      "codeFiles": 184,
+      "package": {
+        "path": "tickets/front-2",
+        "files": 60,
+        "digest": "sha256:98485158877f3a10e0f15d86053743db06ba2484ea7543464dfb2c0eb1b0562b"
+      },
+      "type": "optimize",
+      "skills": {
+        "en": [
+          "Browser performance",
+          "Improving without trading one problem for another"
+        ],
+        "pt": [
+          "Desempenho no navegador",
+          "Melhorar sem trocar um problema por outro"
+        ]
+      }
+    },
+    {
+      "id": "front-3",
+      "track": "front",
+      "order": 3,
+      "branch": "front-3",
+      "tag": "front-3-v1.0.0",
+      "commit": "1b072007515a2494f87a4cdfe14b21b3222b70c1",
+      "commitMessage": "PulseBoard release front-3",
+      "codeDigest": "sha256:e87f71ecee15eebc40de2fd7d4ff8322850b2b621771b8c714e80fba9612eaa8",
+      "codeFiles": 184,
+      "package": {
+        "path": "tickets/front-3",
+        "files": 60,
+        "digest": "sha256:58143f7ce832a6fb082a7e40a8c68b06538db195952af1c75a96f1b1ff604868"
+      },
+      "type": "optimize",
+      "skills": {
+        "en": [
+          "Browser performance",
+          "Local and derived state"
+        ],
+        "pt": [
+          "Desempenho no navegador",
+          "Estado local e derivado"
+        ]
+      }
+    },
+    {
+      "id": "front-4",
+      "track": "front",
+      "order": 4,
+      "branch": "front-4",
+      "tag": "front-4-v1.0.0",
+      "commit": "a9e1b955664663ad25694436d5e15cb79b9cf677",
+      "commitMessage": "PulseBoard release front-4",
+      "codeDigest": "sha256:36c5a6dc2dcea0e6fe66b41fbcd1e9d27a403b1b681fd7b211e3bc4f915e31e6",
+      "codeFiles": 185,
+      "package": {
+        "path": "tickets/front-4",
+        "files": 60,
+        "digest": "sha256:8646a403cdad4df290ba9180be642fc438019892afa70b22643612fa9acbae7f"
+      },
+      "type": "optimize",
+      "skills": {
+        "en": [
+          "Browser performance",
+          "Measuring before and after"
+        ],
+        "pt": [
+          "Desempenho no navegador",
+          "Medir antes e depois"
+        ]
+      }
+    },
+    {
+      "id": "front-5",
+      "track": "front",
+      "order": 5,
+      "branch": "front-5",
+      "tag": "front-5-v1.0.0",
+      "commit": "5e07a1f6f5ff3ed8b4a17effb9a742a7f61a1314",
+      "commitMessage": "PulseBoard release front-5",
+      "codeDigest": "sha256:1118111051b1ac2e1cccc98e912ce52294c11965f877627936607e4e6bdcff2a",
+      "codeFiles": 184,
+      "package": {
+        "path": "tickets/front-5",
+        "files": 60,
+        "digest": "sha256:4f6f72aacd0f918361c6016af77e68188baf520e71d550438aaf8927524999f8"
+      },
+      "type": "fix",
+      "skills": {
+        "en": [
+          "Server rendering and hydration"
+        ],
+        "pt": [
+          "Renderização no servidor e hidratação"
+        ]
+      }
+    },
+    {
+      "id": "front-6",
+      "track": "front",
+      "order": 6,
+      "branch": "front-6",
+      "tag": "front-6-v1.0.0",
+      "commit": "5ff4a8e83cf91fbcaac6013609b4def8122b51f6",
+      "commitMessage": "PulseBoard release front-6",
+      "codeDigest": "sha256:768986c75878b6c4b8cf3ccb4c49d37920b9b38d38b5444b36bf11e679af6e6f",
+      "codeFiles": 184,
+      "package": {
+        "path": "tickets/front-6",
+        "files": 60,
+        "digest": "sha256:b84621533affcef66d3c784f12e849dd0f19ad222676250e4bcba060d2b6eb5b"
+      },
+      "type": "fix",
+      "skills": {
+        "en": [
+          "Data visualization and charts"
+        ],
+        "pt": [
+          "Visualização de dados e gráficos"
+        ]
+      }
+    },
+    {
+      "id": "front-7",
+      "track": "front",
+      "order": 7,
+      "branch": "front-7",
+      "tag": "front-7-v1.0.0",
+      "commit": "3504a3dc91f3cbd981fd72a21e0f0608be240d71",
+      "commitMessage": "PulseBoard release front-7",
+      "codeDigest": "sha256:3d0dbf86d7ac5ee0505dc8ce6b6511f3f91031815fcfee6b2d7672178ebf8c50",
+      "codeFiles": 184,
+      "package": {
+        "path": "tickets/front-7",
+        "files": 60,
+        "digest": "sha256:50d2c8d5792d797e0b1e076b3760c3fcb98b467601f337eb80fca7fdac900226"
+      },
+      "type": "fix",
+      "skills": {
+        "en": [
+          "Internationalization"
+        ],
+        "pt": [
+          "Internacionalização"
+        ]
+      }
+    },
+    {
+      "id": "front-8",
+      "track": "front",
+      "order": 8,
+      "branch": "front-8",
+      "tag": "front-8-v1.0.0",
+      "commit": "8a70d555bc47782b748242512e585362928f4c60",
+      "commitMessage": "PulseBoard release front-8",
+      "codeDigest": "sha256:71c4b9a304ca968c8c81b48cffa8434938c6bb6928909bfee3cf308cfc1d9ca7",
+      "codeFiles": 184,
+      "package": {
+        "path": "tickets/front-8",
+        "files": 60,
+        "digest": "sha256:c00386564826d97e1b220a25ccb09de1e7cf62b57152e7c896e848077cea4bc9"
+      },
+      "type": "fix",
+      "skills": {
+        "en": [
+          "Responsive design",
+          "Themes and design tokens"
+        ],
+        "pt": [
+          "Responsividade",
+          "Temas e tokens de design"
+        ]
+      }
+    },
+    {
+      "id": "front-9",
+      "track": "front",
+      "order": 9,
+      "branch": "front-9",
+      "tag": "front-9-v1.0.0",
+      "commit": "4f4d9824f7d3ad33085fd2fdaa290df272cfef32",
+      "commitMessage": "PulseBoard release front-9",
+      "codeDigest": "sha256:dc4132732f4a3cc3806c6081c7ce0ef8af601c2ef53c3ae494e96dbc862a7e9c",
+      "codeFiles": 183,
+      "package": {
+        "path": "tickets/front-9",
+        "files": 60,
+        "digest": "sha256:3b5eef18994b37fb12acf108c1d64f8549d061edb81634e688a3ce6f3a44b9f6"
+      },
+      "type": "build",
+      "skills": {
+        "en": [
+          "Performance budget",
+          "Reusing logic"
+        ],
+        "pt": [
+          "Orçamento de desempenho",
+          "Reaproveitamento de lógica"
+        ]
+      }
+    },
+    {
+      "id": "back-1",
+      "track": "back",
+      "order": 1,
+      "branch": "back-1",
+      "tag": "back-1-v1.0.0",
+      "commit": "0f5c02503218c8bf234eb599404da604f61ad158",
+      "commitMessage": "PulseBoard release back-1",
+      "codeDigest": "sha256:71fba45ab87de345f682bcea051e3bf6abccb04f03c5e91770b9320d65f74b3f",
+      "codeFiles": 184,
+      "package": {
+        "path": "tickets/back-1",
+        "files": 60,
+        "digest": "sha256:117e366d0be45854c82a42a5f1b8861508dbd7162276bd3cefbe90f5b98f8ee5"
+      },
+      "type": "optimize",
+      "skills": {
+        "en": [
+          "Server performance",
+          "Databases and queries"
+        ],
+        "pt": [
+          "Desempenho no servidor",
+          "Banco de dados e consultas"
+        ]
+      }
+    },
+    {
+      "id": "back-2",
+      "track": "back",
+      "order": 2,
+      "branch": "back-2",
+      "tag": "back-2-v1.0.0",
+      "commit": "fadac595ab023e1d3683132aad725e67890eb358",
+      "commitMessage": "PulseBoard release back-2",
+      "codeDigest": "sha256:215b239e656a1345d14644231f88b84143ed68c728d9382ff563e261332640b2",
+      "codeFiles": 184,
+      "package": {
+        "path": "tickets/back-2",
+        "files": 60,
+        "digest": "sha256:f88cc373c9bab77324a2952a4e689cf24678f952963471c2b84621af1c81fb45"
+      },
+      "type": "optimize",
+      "skills": {
+        "en": [
+          "Server performance",
+          "Reading a measurement report"
+        ],
+        "pt": [
+          "Desempenho no servidor",
+          "Ler um relatório de medição"
+        ]
+      }
+    },
+    {
+      "id": "back-3",
+      "track": "back",
+      "order": 3,
+      "branch": "back-3",
+      "tag": "back-3-v1.0.0",
+      "commit": "f3d099b1001f6146f00461ec74ff123109991597",
+      "commitMessage": "PulseBoard release back-3",
+      "codeDigest": "sha256:520f1d374f9f765ed847ed48c34c2cdd438b366b4e7b2a1986afae5dda87ffa0",
+      "codeFiles": 184,
+      "package": {
+        "path": "tickets/back-3",
+        "files": 60,
+        "digest": "sha256:1d3c554eeae7bb5b40ae265d25c66dec77a7ad9ef597c95bb6002d71e9b33ad3"
+      },
+      "type": "optimize",
+      "skills": {
+        "en": [
+          "Algorithm complexity"
+        ],
+        "pt": [
+          "Complexidade de algoritmo"
+        ]
+      }
+    },
+    {
+      "id": "back-4",
+      "track": "back",
+      "order": 4,
+      "branch": "back-4",
+      "tag": "back-4-v1.0.0",
+      "commit": "50591456ffbb3db3f16d3fd8a1c1808a0af93cfc",
+      "commitMessage": "PulseBoard release back-4",
+      "codeDigest": "sha256:01dc07891cc966d5ae2a4ce3a3f479936fdfe62127f5cf27fbd2dba723fbcfc5",
+      "codeFiles": 184,
+      "package": {
+        "path": "tickets/back-4",
+        "files": 60,
+        "digest": "sha256:7328a404d67c193ac674c93848eac89459b542565c8bc16a1ea3b77a43d6f338"
+      },
+      "type": "fix",
+      "skills": {
+        "en": [
+          "Databases and queries",
+          "Business rules and layers"
+        ],
+        "pt": [
+          "Banco de dados e consultas",
+          "Regras de negócio e camadas"
+        ]
+      }
+    },
+    {
+      "id": "back-5",
+      "track": "back",
+      "order": 5,
+      "branch": "back-5",
+      "tag": "back-5-v1.0.0",
+      "commit": "ee0e32077694338a89c8e12b8bd6bf2758acc9e5",
+      "commitMessage": "PulseBoard release back-5",
+      "codeDigest": "sha256:4acfc9a3d0a9962e4778d4fb1f93ab18a07ff65f02c78d3e6b634f565df0d7f3",
+      "codeFiles": 184,
+      "package": {
+        "path": "tickets/back-5",
+        "files": 60,
+        "digest": "sha256:d653bc75d51a0b4e8eb1ca9e4b204c1c635697b8f6490431e0f459e43aaa594b"
+      },
+      "type": "fix",
+      "skills": {
+        "en": [
+          "Text search"
+        ],
+        "pt": [
+          "Busca textual"
+        ]
+      }
+    },
+    {
+      "id": "back-6",
+      "track": "back",
+      "order": 6,
+      "branch": "back-6",
+      "tag": "back-6-v1.0.0",
+      "commit": "ea86a473e992034fccacb37ef58ad49110dddcd5",
+      "commitMessage": "PulseBoard release back-6",
+      "codeDigest": "sha256:28b3d3348cdf6fb837c8aeb1be43a4012626f07c4cd690ce89a5bc0d187df042",
+      "codeFiles": 184,
+      "package": {
+        "path": "tickets/back-6",
+        "files": 60,
+        "digest": "sha256:9b38f2b1ddfa2f0d56e0da3c6cee34a56399ee262d587eab5b496e86d7881fe5"
+      },
+      "type": "fix",
+      "skills": {
+        "en": [
+          "Contract first (OpenAPI)"
+        ],
+        "pt": [
+          "Contrato primeiro (OpenAPI)"
+        ]
+      }
+    }
+  ]
+}
