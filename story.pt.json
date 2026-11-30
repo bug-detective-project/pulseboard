@@ -50,6 +50,10 @@
       "front-2": {
         "subject": "Novo ticket: PB-102",
         "body": "O aviso do fechamento do trimestre aparece um instante depois do overview e empurra todos os painéis para baixo. A Dana tocou no Export sem querer hoje de manhã. O Lighthouse diz CLS de 0,07; a gente quer que nada se mexa, abaixo de 0,01.\n\nFaça o aviso fazer parte da página desde a primeira pintura, sem deixar nada mais lento."
+      },
+      "front-3": {
+        "subject": "Novo ticket: PB-103",
+        "body": "A Ruth espera meio minuto pela tela Sales dos últimos 90 dias, e depois a rolagem engasga: a página guarda as 7.861 vendas e cerca de 79.000 elementos.\n\nFaça a lista mostrar uma página rápido e manter toda venda ao alcance."
       }
     },
     "completion": {

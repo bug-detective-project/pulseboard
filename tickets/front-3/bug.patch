@@ -1,0 +1,69 @@
+diff --git a/web/components/sales/SalesTable.tsx b/web/components/sales/SalesTable.tsx
+index c9933a2..76f3fde 100644
+--- a/web/components/sales/SalesTable.tsx
++++ b/web/components/sales/SalesTable.tsx
+@@ -14,7 +14,6 @@ import { buttonClass } from '../ui/Button';
+ import { DataTable } from '../ui/DataTable';
+ import { ErrorPanel } from '../ui/ErrorPanel';
+ import { Icon } from '../ui/Icon';
+-import { Pager } from '../ui/Pager';
+ import { Segmented } from '../ui/Segmented';
+ import { SortButton } from '../ui/SortButton';
+ import { StatusDot } from '../ui/StatusDot';
+@@ -26,12 +25,8 @@ const PERIODS: { days: SalesFilters['days']; label: string }[] = [
+   { days: 365, label: 'Last 12 months' },
+ ];
+ 
+-const ORDER = {
+-  'date-desc': 'newest first',
+-  'date-asc': 'oldest first',
+-  'total-desc': 'highest first',
+-  'total-asc': 'lowest first',
+-};
++/** The largest page the API gives. */
++const ALL_AT_ONCE = 200;
+ 
+ const PICK = 'inline-flex h-8 items-center rounded-panel border border-border-strong bg-raised px-2 text-muted';
+ const PICK_SELECT = 'h-full border-0 bg-transparent p-0 text-xs font-semibold text-ink';
+@@ -48,7 +43,7 @@ interface Result {
+  */
+ export function SalesTable({ regionId }: { regionId?: number }) {
+   const store = useSalesFilters();
+-  const { setFilter, setPage, setPageSize, sortBy, forRegion } = store;
++  const { setFilter, sortBy, forRegion } = store;
+   // Filters chosen in another region are cleared at once, before the store catches up.
+   const filters = inRegion(store, regionId);
+   const [text, setText] = useState(filters.q);
+@@ -89,7 +84,16 @@ export function SalesTable({ regionId }: { regionId?: number }) {
+ 
+   useEffect(() => {
+     let current = true;
+-    apiGet<SalePage>('/sales', JSON.parse(queryKey)).then(
++    const query = JSON.parse(queryKey);
++    // Every sale of the period at once, so the list scrolls without waiting for another page.
++    (async () => {
++      const first = await apiGet<SalePage>('/sales', { ...query, page: 1, pageSize: ALL_AT_ONCE });
++      const sales = [...first.sales];
++      for (let page = 2; (page - 1) * ALL_AT_ONCE < first.total; page += 1) {
++        sales.push(...(await apiGet<SalePage>('/sales', { ...query, page, pageSize: ALL_AT_ONCE })).sales);
++      }
++      return { ...first, sales };
++    })().then(
+       (page) => {
+         if (current) {
+           setResult({ key, page });
+@@ -211,14 +215,6 @@ export function SalesTable({ regionId }: { regionId?: number }) {
+                 },
+               ]}
+             />
+-            <Pager
+-              page={filters.page}
+-              pageSize={filters.pageSize}
+-              total={shown.total}
+-              note={ORDER[`${filters.sort}-${filters.dir}`]}
+-              onPage={setPage}
+-              onPageSize={(size) => setPageSize(size as SalesFilters['pageSize'])}
+-            />
+           </div>
+         ) : (
+           <div aria-busy="true" className="min-h-[420px]" />

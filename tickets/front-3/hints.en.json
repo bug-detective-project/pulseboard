@@ -1,0 +1,7 @@
+{
+  "hints": [
+    "Open Sales with the Network panel recording: how many requests to `/api/sales` happen before the first row shows, and what does each one ask for? Then count the rows in the document from the Console.",
+    "`SalesTable` asks for every page of 200 of the period, one after the other, and draws them all together. The way to move through the list is gone from under the table, although the component that did it still lives in `components/ui`, and the filters' store still keeps a page and a page size.",
+    "Ask for one page, with the store's `page` and `pageSize` (the API takes 50, 100 or 200), and put `Pager` back under the table with `setPage` and `setPageSize`. A list that renders only the rows in view and fetches as you scroll is also fine, as long as the document never holds more than 200 rows."
+  ]
+}

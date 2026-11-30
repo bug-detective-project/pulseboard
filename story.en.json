@@ -50,6 +50,10 @@
       "front-2": {
         "subject": "New ticket: PB-102",
         "body": "The quarter close notice appears a moment after the overview and pushes every panel down. Dana tapped Export by accident this morning. Lighthouse says a CLS of 0.07; we want nothing to move, under 0.01.\n\nMake the notice part of the page from the first paint, without making anything else slower."
+      },
+      "front-3": {
+        "subject": "New ticket: PB-103",
+        "body": "Ruth waits half a minute for the Sales screen of the last 90 days, and then scrolling stutters: the page holds all 7,861 sales and about 79,000 elements.\n\nMake the list show a page quickly and keep every sale within reach."
       }
     },
     "completion": {

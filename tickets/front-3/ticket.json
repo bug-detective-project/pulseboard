@@ -1,0 +1,13 @@
+{
+  "type": "optimize",
+  "skills": {
+    "en": [
+      "Browser performance",
+      "Local and derived state"
+    ],
+    "pt": [
+      "Desempenho no navegador",
+      "Estado local e derivado"
+    ]
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "hints": [
+    "Abra Sales com o painel Network gravando: quantas requisições a `/api/sales` acontecem antes de a primeira linha aparecer, e o que cada uma pede? Depois conte as linhas do documento pelo Console.",
+    "O `SalesTable` pede todas as páginas de 200 do período, uma depois da outra, e desenha todas juntas. O jeito de andar pela lista sumiu de baixo da tabela, embora o componente que fazia isso continue em `components/ui`, e o store dos filtros continue guardando uma página e um tamanho de página.",
+    "Peça uma página, com o `page` e o `pageSize` do store (a API aceita 50, 100 ou 200), e ponha o `Pager` de volta embaixo da tabela com `setPage` e `setPageSize`. Uma lista que desenha só as linhas à vista e busca conforme você rola também serve, desde que o documento nunca guarde mais de 200 linhas."
+  ]
+}
