@@ -70,6 +70,10 @@
       "front-7": {
         "subject": "Novo ticket: PB-107",
         "body": "O Jonas deixa o navegador em alemão, e a tela Customers segue o navegador: \"10. Dez. 2026\" num app em inglês. A Elena também achou \"1 customers match\" e contagens sem vírgula na mesma tela.\n\nO PulseBoard fala inglês americano em todo navegador. Faça esta tela fazer o mesmo."
+      },
+      "front-8": {
+        "subject": "Novo ticket: PB-108",
+        "body": "Metade da equipe lê o PulseBoard no celular, e ele não cabe mais: os indicadores passam da borda, as páginas escorregam para o lado e a linha embaixo das tabelas é apagada demais para ler na rua.\n\nDeixe-o legível em 375 px de novo, com as cores do próprio tema."
       }
     },
     "completion": {

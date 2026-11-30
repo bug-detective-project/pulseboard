@@ -1,0 +1,54 @@
+diff --git a/web/components/overview/IndicatorBand.tsx b/web/components/overview/IndicatorBand.tsx
+index 7a1d63a..c88107f 100644
+--- a/web/components/overview/IndicatorBand.tsx
++++ b/web/components/overview/IndicatorBand.tsx
+@@ -23,7 +23,8 @@ export function IndicatorBand({
+   const note = previous.sales === 0 ? `no sales in the ${days} days before` : `against the ${days} days before`;
+   const sold = filled.filter((day) => day.sales > 0);
+   return (
+-    <div className="grid grid-cols-4 gap-px overflow-hidden rounded-panel border border-border bg-border max-lg:grid-cols-2 max-xxs:grid-cols-1">
++    // Four columns of the same width, so the numbers line up from one indicator to the next.
++    <div className="grid grid-cols-[repeat(4,280px)] gap-px overflow-hidden rounded-panel border border-border bg-border">
+       <Indicator
+         label="Revenue"
+         value={formatMoney(overview.revenueCents)}
+diff --git a/web/components/ui/DataTable.tsx b/web/components/ui/DataTable.tsx
+index f112086..8d51f19 100644
+--- a/web/components/ui/DataTable.tsx
++++ b/web/components/ui/DataTable.tsx
+@@ -35,7 +35,8 @@ const MAIN = 'max-lg:block max-lg:pb-1.5 max-lg:text-left max-lg:before:content-
+ export function DataTable<T>({ caption, columns, rows, rowKey, footer, empty = 'Nothing to show' }: DataTableProps<T>) {
+   const label = (column: Column<T>) => column.label ?? (typeof column.header === 'string' ? column.header : column.key);
+   return (
+-    <table className="w-full border-collapse max-lg:block">
++    // Wide enough that no column has to wrap its text.
++    <table className="w-full min-w-[880px] border-collapse max-lg:block">
+       <caption className="sr-only">{caption}</caption>
+       <thead className="max-lg:hidden">
+         <tr>
+diff --git a/web/components/ui/Indicator.tsx b/web/components/ui/Indicator.tsx
+index 268b369..080c299 100644
+--- a/web/components/ui/Indicator.tsx
++++ b/web/components/ui/Indicator.tsx
+@@ -26,7 +26,7 @@ export function Indicator({ label, value, delta, note, trend, icon, pop = false,
+       </p>
+       <p className={`text-[26px] leading-[1.2] font-semibold tracking-[-0.02em] tabular-nums max-xs:text-[22px] ${pop ? 'text-brand-text' : ''}`}>{value}</p>
+       {(note !== undefined || (delta !== undefined && delta !== null)) && (
+-        <p className="text-xs text-muted">
++        <p className="text-xs text-[#5b6b7d]">
+           {delta !== undefined && delta !== null && <Change delta={delta} />} {note}
+         </p>
+       )}
+diff --git a/web/components/ui/Pager.tsx b/web/components/ui/Pager.tsx
+index be9847c..46cd0f4 100644
+--- a/web/components/ui/Pager.tsx
++++ b/web/components/ui/Pager.tsx
+@@ -21,7 +21,7 @@ export function Pager({ page, pageSize, total, sizes = [50, 100, 200], note, sum
+   const last = Math.min(page * pageSize, total);
+   const where = total === 0 ? 'Nothing to show' : `Showing ${formatCount(first)} to ${formatCount(last)} of ${formatCount(total)}`;
+   return (
+-    <div className="flex flex-wrap items-center justify-between gap-2.5 border-t border-border px-3.5 py-2 text-[11px] font-medium text-muted tabular-nums">
++    <div className="flex flex-wrap items-center justify-between gap-2.5 border-t border-border px-3.5 py-2 text-[11px] font-medium text-[#56677a] tabular-nums">
+       <span>{summary ?? (note && total > 0 ? `${where} · ${note}` : where)}</span>
+       <span className="flex flex-wrap items-center gap-2">
+         {onPageSize && (

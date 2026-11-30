@@ -1,0 +1,7 @@
+{
+  "hints": [
+    "Em 375 px, ache o que é mais largo que a tela. No Console, `[...document.querySelectorAll('*')].filter((e) => e.getBoundingClientRect().right > innerWidth)` lista os culpados; os mais de fora são onde olhar. Para os textos apagados, inspecione e leia a cor deles.",
+    "Duas larguras foram fixadas na mão: a faixa de indicadores tem sempre quatro colunas de 280px, e o `DataTable` ganhou uma largura mínima de 880px que vale também no layout de celular dele. E dois textos têm cores escritas na mão em `Indicator.tsx` e `Pager.tsx`, em vez dos tokens do tema.",
+    "Devolva à faixa colunas que seguem a tela (quatro, duas abaixo de `lg`, uma na mais estreita: `grid-cols-4 max-lg:grid-cols-2 max-xxs:grid-cols-1`), tire a largura mínima da tabela e use `text-muted`, o token do `globals.css` que o resto do app usa para texto secundário."
+  ]
+}

@@ -41,6 +41,7 @@ export interface Overview {
   to: string;
   revenueCents: number;
   sales: number;
+  averageCents: number;
   byDay: { day: string; revenueCents: number; sales: number }[];
   latest: { number: string; customer: string; soldAt: string; totalCents: number }[];
   notice: { title: string; text: string } | null;

@@ -70,6 +70,10 @@
       "front-7": {
         "subject": "New ticket: PB-107",
         "body": "Jonas keeps his browser in German, and the Customers screen follows it: \"10. Dez. 2026\" in an English app. Elena also found \"1 customers match\" and counts without their comma on the same screen.\n\nPulseBoard speaks American English in every browser. Make this screen do the same."
+      },
+      "front-8": {
+        "subject": "New ticket: PB-108",
+        "body": "Half the team reads PulseBoard on a phone, and it no longer fits: the indicators run off the edge, the pages slide sideways, and the line under the tables is too faint to read outdoors.\n\nMake it readable at 375 px again, with the theme's own colours."
       }
     },
     "completion": {

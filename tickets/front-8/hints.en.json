@@ -1,0 +1,7 @@
+{
+  "hints": [
+    "At 375 px, find what is wider than the screen. In the Console, `[...document.querySelectorAll('*')].filter((e) => e.getBoundingClientRect().right > innerWidth)` lists the culprits; the outermost ones are where to look. For the faint texts, inspect them and read their colour.",
+    "Two widths were fixed by hand: the band of indicators always has four columns of 280px, and `DataTable` got a minimum width of 880px that also holds in its phone layout. And two texts have colours written by hand in `Indicator.tsx` and `Pager.tsx`, instead of the theme's tokens.",
+    "Give the band back columns that follow the screen (four, two below `lg`, one on the narrowest: `grid-cols-4 max-lg:grid-cols-2 max-xxs:grid-cols-1`), drop the table's minimum width, and use `text-muted`, the token of `globals.css` that the rest of the app uses for secondary text."
+  ]
+}
