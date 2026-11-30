@@ -1,0 +1,11 @@
+{
+  "type": "fix",
+  "skills": {
+    "en": [
+      "Server rendering and hydration"
+    ],
+    "pt": [
+      "Renderização no servidor e hidratação"
+    ]
+  }
+}

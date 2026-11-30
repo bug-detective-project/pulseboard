@@ -1,0 +1,74 @@
+diff --git a/web/components/overview/LatestSales.tsx b/web/components/overview/LatestSales.tsx
+index 0d787b6..a273968 100644
+--- a/web/components/overview/LatestSales.tsx
++++ b/web/components/overview/LatestSales.tsx
+@@ -1,16 +1,12 @@
+-'use client';
+-
+ import Link from 'next/link';
+ import type { Overview } from '../../lib/api/types';
++import { formatWhen } from '../../lib/format/dates';
+ import { formatMoney } from '../../lib/format/money';
+ import { plural } from '../../lib/format/plural';
+ import { buttonClass } from '../ui/Button';
+ import { DataTable } from '../ui/DataTable';
+ import { Panel } from '../ui/Panel';
+ 
+-// Times in the reader's own time zone, so nobody has to convert from Portland.
+-const WHEN = new Intl.DateTimeFormat('en-US', { month: 'short', day: 'numeric', year: 'numeric', hour: 'numeric', minute: '2-digit' });
+-
+ /** The five latest paid sales, and the way to all of them. */
+ export function LatestSales({ sales, region }: { sales: Overview['latest']; region?: number }) {
+   return (
+@@ -31,7 +27,7 @@ export function LatestSales({ sales, region }: { sales: Overview['latest']; regi
+           { key: 'customer', header: 'Customer', main: true, cell: (sale) => <b className="font-semibold">{sale.customer}</b> },
+           { key: 'seller', header: 'Seller', cell: (sale) => sale.seller },
+           { key: 'items', header: 'Items', cell: (sale) => plural(sale.items, 'item', 'items') },
+-          { key: 'when', header: 'When', cell: (sale) => WHEN.format(new Date(sale.soldAt)) },
++          { key: 'when', header: 'When', cell: (sale) => formatWhen(sale.soldAt) },
+           { key: 'total', header: 'Total', align: 'right', cell: (sale) => formatMoney(sale.totalCents) },
+         ]}
+       />
+diff --git a/web/components/overview/latestTimeZone.test.tsx b/web/components/overview/latestTimeZone.test.tsx
+new file mode 100644
+index 0000000..54bd885
+--- /dev/null
++++ b/web/components/overview/latestTimeZone.test.tsx
+@@ -0,0 +1,37 @@
++import { render, screen, within } from '@testing-library/react';
++import type { ReactNode } from 'react';
++import { afterAll, describe, expect, it, vi } from 'vitest';
++import { LatestSales } from './LatestSales';
++
++// A reader in Tokyo, set before the modules load: a formatter written at the top of a module takes
++// the time zone of the moment it is made.
++const zone = vi.hoisted(() => {
++  const before = process.env.TZ;
++  process.env.TZ = 'Asia/Tokyo';
++  return before;
++});
++
++vi.mock('next/link', () => ({
++  default: ({ href, children }: { href: string; children: ReactNode }) => <a href={href}>{children}</a>,
++}));
++
++afterAll(() => {
++  process.env.TZ = zone;
++});
++
++const SALES = [
++  { id: 60_000, number: 'SO-160412', customer: 'Cedar Ridge Clinic', seller: 'Tobias Engel', items: 1, soldAt: '2026-12-15T17:57:49.000Z', totalCents: 11_003 },
++];
++
++describe('the latest sales', () => {
++  it('say the time in Portland, the company\'s time zone, also for a reader in Tokyo', () => {
++    expect(new Date('2026-12-15T17:57:49.000Z').getHours()).toBe(2);
++
++    render(<LatestSales sales={SALES} />);
++
++    const row = within(screen.getByRole('table', { name: 'Latest sales' })).getByText('Cedar Ridge Clinic').closest('tr') as HTMLElement;
++    expect(within(row).getByText('Dec 15, 2026, 9:57 AM')).toBeInTheDocument();
++    expect(within(row).getByText('1 item')).toBeInTheDocument();
++    expect(within(row).getByText('$110.03')).toBeInTheDocument();
++  });
++});

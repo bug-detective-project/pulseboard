@@ -1,0 +1,7 @@
+{
+  "hints": [
+    "The same page is written twice: once on the server and once in the browser, when React takes over. If the two texts differ, React complains and keeps the browser's. Which time zone does each of the two use for the When column?",
+    "`LatestSales.tsx` became a client component and formats the time with its own `Intl.DateTimeFormat`, written without a `timeZone`. Without one, a formatter uses the time zone of the machine it runs on: the server's on the server, the reader's in the browser.",
+    "The app already has a formatter for instants, `formatWhen` in `web/lib/format/dates.ts`, with Portland's time zone written in it. Use it, and the component no longer needs to be a client component."
+  ]
+}

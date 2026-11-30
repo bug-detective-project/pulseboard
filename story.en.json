@@ -58,6 +58,10 @@
       "front-4": {
         "subject": "New ticket: PB-104",
         "body": "Elena found that Settings downloads 258 kB of script and draws no chart: the chart library now comes with every page. The budget for a page without a chart is 170 kB.\n\nMeasure what each page downloads, and keep the library where the chart is."
+      },
+      "front-5": {
+        "subject": "New ticket: PB-105",
+        "body": "Dana is in Boston this week, and the times of the latest sales flash and change after the overview loads, then settle three hours ahead of Portland. Elena saw a hydration error in the console.\n\nEvery time in PulseBoard is Portland's. Find out why the server and the browser disagree."
       }
     },
     "completion": {

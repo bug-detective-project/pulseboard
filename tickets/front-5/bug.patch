@@ -1,0 +1,31 @@
+diff --git a/web/components/overview/LatestSales.tsx b/web/components/overview/LatestSales.tsx
+index a273968..0d787b6 100644
+--- a/web/components/overview/LatestSales.tsx
++++ b/web/components/overview/LatestSales.tsx
+@@ -1,12 +1,16 @@
++'use client';
++
+ import Link from 'next/link';
+ import type { Overview } from '../../lib/api/types';
+-import { formatWhen } from '../../lib/format/dates';
+ import { formatMoney } from '../../lib/format/money';
+ import { plural } from '../../lib/format/plural';
+ import { buttonClass } from '../ui/Button';
+ import { DataTable } from '../ui/DataTable';
+ import { Panel } from '../ui/Panel';
+ 
++// Times in the reader's own time zone, so nobody has to convert from Portland.
++const WHEN = new Intl.DateTimeFormat('en-US', { month: 'short', day: 'numeric', year: 'numeric', hour: 'numeric', minute: '2-digit' });
++
+ /** The five latest paid sales, and the way to all of them. */
+ export function LatestSales({ sales, region }: { sales: Overview['latest']; region?: number }) {
+   return (
+@@ -27,7 +31,7 @@ export function LatestSales({ sales, region }: { sales: Overview['latest']; regi
+           { key: 'customer', header: 'Customer', main: true, cell: (sale) => <b className="font-semibold">{sale.customer}</b> },
+           { key: 'seller', header: 'Seller', cell: (sale) => sale.seller },
+           { key: 'items', header: 'Items', cell: (sale) => plural(sale.items, 'item', 'items') },
+-          { key: 'when', header: 'When', cell: (sale) => formatWhen(sale.soldAt) },
++          { key: 'when', header: 'When', cell: (sale) => WHEN.format(new Date(sale.soldAt)) },
+           { key: 'total', header: 'Total', align: 'right', cell: (sale) => formatMoney(sale.totalCents) },
+         ]}
+       />

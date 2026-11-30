@@ -58,6 +58,10 @@
       "front-4": {
         "subject": "Novo ticket: PB-104",
         "body": "A Elena descobriu que Settings baixa 258 kB de script e não desenha nenhum gráfico: a biblioteca de gráficos agora vem com toda página. O orçamento de uma página sem gráfico é de 170 kB.\n\nMeça o que cada página baixa e deixe a biblioteca onde o gráfico está."
+      },
+      "front-5": {
+        "subject": "Novo ticket: PB-105",
+        "body": "A Dana está em Boston esta semana, e os horários das últimas vendas piscam e mudam depois que o overview carrega, e param três horas à frente de Portland. A Elena viu um erro de hidratação no console.\n\nTodo horário do PulseBoard é o de Portland. Descubra por que o servidor e o navegador discordam."
       }
     },
     "completion": {

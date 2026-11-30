@@ -1,0 +1,7 @@
+{
+  "hints": [
+    "A mesma página é escrita duas vezes: uma no servidor e uma no navegador, quando o React assume. Se os dois textos diferem, o React reclama e fica com o do navegador. Que fuso cada um dos dois usa para a coluna When?",
+    "`LatestSales.tsx` virou componente de cliente e formata o horário com um `Intl.DateTimeFormat` próprio, escrito sem `timeZone`. Sem ele, um formatador usa o fuso da máquina em que roda: o do servidor no servidor, o do leitor no navegador.",
+    "O app já tem um formatador de instantes, o `formatWhen` em `web/lib/format/dates.ts`, com o fuso de Portland escrito nele. Use-o, e o componente deixa de precisar ser de cliente."
+  ]
+}
