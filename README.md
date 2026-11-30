@@ -104,7 +104,7 @@ Each ticket branch is `main` + its `bug.patch` + its Jira card (`TICKET.en.md`, 
 
   | Ticket | Measure | Passes when |
   | --- | --- | --- |
-  | front-2 | layout shift of the overview while it loads | under 0.01 on each of three loads |
+  | front-2 | layout shift of the overview while it loads, in a 412 × 823 window, with every request the browser makes to `/api` answering 1 s late (a slow network: what comes after the page always lands after the first paint) | under 0.01 on each of three loads |
   | front-4 | script bytes of `/settings` | at most 170,000 bytes |
   | front-9 | requests to `/api` while the overview loads, and script bytes of `/` | at most 1 request, at most 275,000 bytes |
   | back-1 | queries of `GET /api/sales` for 50 rows and for 200 rows | the same number for both, at most 6 |

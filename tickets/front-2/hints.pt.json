@@ -1,0 +1,7 @@
+{
+  "hints": [
+    "Ligue DevTools → Rendering → Layout Shift Regions, ponha a rede em Slow 4G e recarregue. O que se mexe, e o que aparece logo antes de se mexer?",
+    "O aviso chega depois da página: o `NoticeBar` pede `/api/overview` no navegador e não desenha nada até a resposta, então quando o aviso chega ele empurra tudo o que está abaixo na altura dele.",
+    "O overview que o servidor já leu traz o aviso (`overview.notice`). Entregue o título e o texto ao `NoticeBar` a partir do `OverviewView`, para o aviso vir no HTML do servidor, e tire a busca. Reservar uma altura fixa enquanto carrega é frágil: no celular o texto quebra em duas linhas."
+  ]
+}

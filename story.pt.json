@@ -46,6 +46,10 @@
       "front-1": {
         "subject": "Novo ticket: PB-101",
         "body": "A Dana abre o overview no celular toda manhã, e ele mostra caixas cinza por quase quatro segundos antes de os números chegarem. A Elena mediu um LCP de 3,8 s; o alvo é abaixo de 2,5 s.\n\nMeça primeiro no `npm run preview`, descubra para onde vai o tempo e traga os números para a primeira tela."
+      },
+      "front-2": {
+        "subject": "Novo ticket: PB-102",
+        "body": "O aviso do fechamento do trimestre aparece um instante depois do overview e empurra todos os painéis para baixo. A Dana tocou no Export sem querer hoje de manhã. O Lighthouse diz CLS de 0,07; a gente quer que nada se mexa, abaixo de 0,01.\n\nFaça o aviso fazer parte da página desde a primeira pintura, sem deixar nada mais lento."
       }
     },
     "completion": {

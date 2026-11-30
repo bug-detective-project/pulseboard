@@ -1,0 +1,115 @@
+diff --git a/web/components/overview/NoticeBar.tsx b/web/components/overview/NoticeBar.tsx
+index ca929a0..e800fc1 100644
+--- a/web/components/overview/NoticeBar.tsx
++++ b/web/components/overview/NoticeBar.tsx
+@@ -1,33 +1,14 @@
+ 'use client';
+ 
+-import { useEffect, useState } from 'react';
+-import { apiGet } from '../../lib/api/client';
+-import type { Overview } from '../../lib/api/types';
++import { useState } from 'react';
+ import { Icon } from '../ui/Icon';
+ 
+ /**
+- * The notice at the top of the overview. It asks the API for it, so a notice published today shows
+- * without a new build. Dismissing it hides the text but keeps its room.
++ * The notice at the top of the overview, in the page the server sends. Dismissing it hides the
++ * text but keeps its room, so the panels below do not move.
+  */
+-export function NoticeBar({ days, regionId }: { days: number; regionId?: number }) {
+-  const [notice, setNotice] = useState<Overview['notice']>(null);
++export function NoticeBar({ title, text }: { title: string; text: string }) {
+   const [dismissed, setDismissed] = useState(false);
+-
+-  useEffect(() => {
+-    let current = true;
+-    apiGet<Overview>('/overview', { days, regionId }).then(
+-      (overview) => current && setNotice(overview.notice),
+-      () => undefined,
+-    );
+-    return () => {
+-      current = false;
+-    };
+-  }, [days, regionId]);
+-
+-  if (!notice) {
+-    return null;
+-  }
+-  const { title, text } = notice;
+   return (
+     <div
+       role="status"
+diff --git a/web/components/overview/OverviewView.tsx b/web/components/overview/OverviewView.tsx
+index a0bdcc2..f477d65 100644
+--- a/web/components/overview/OverviewView.tsx
++++ b/web/components/overview/OverviewView.tsx
+@@ -30,7 +30,7 @@ export function OverviewView({ data }: { data: OverviewResult }) {
+   const exportHref = `/api/sales.csv?days=${days}${regionId ? `&regionId=${regionId}` : ''}`;
+   return (
+     <>
+-      <NoticeBar days={days} regionId={regionId} />
++      {overview.notice && <NoticeBar title={overview.notice.title} text={overview.notice.text} />}
+ 
+       <div className="flex flex-wrap items-end justify-between gap-3">
+         <div>
+diff --git a/web/components/overview/noticeRoom.test.tsx b/web/components/overview/noticeRoom.test.tsx
+new file mode 100644
+index 0000000..4f28a59
+--- /dev/null
++++ b/web/components/overview/noticeRoom.test.tsx
+@@ -0,0 +1,54 @@
++import { render, screen, within } from '@testing-library/react';
++import userEvent from '@testing-library/user-event';
++import type { ReactNode } from 'react';
++import { describe, expect, it, vi } from 'vitest';
++import type { CurrentGoal, Overview } from '../../lib/api/types';
++import type { OverviewResult } from '../../lib/overview/load';
++import { OverviewView } from './OverviewView';
++
++vi.mock('next/link', () => ({
++  default: ({ href, children }: { href: string; children: ReactNode }) => <a href={href}>{children}</a>,
++}));
++
++// The chart loads in the browser only; its own test draws it.
++vi.mock('./SalesChartFrame', () => ({ SalesChartFrame: () => <div data-testid="chart" /> }));
++
++const OVERVIEW: Overview = {
++  from: '2026-11-16',
++  to: '2026-12-15',
++  revenueCents: 41_238_025,
++  sales: 2466,
++  averageCents: 16_723,
++  previous: { revenueCents: 38_830_000, sales: 2392, averageCents: 16_790 },
++  byDay: [{ day: '2026-12-15', revenueCents: 980_000, sales: 59 }],
++  topSellers: [],
++  byRegion: [],
++  latest: [],
++  notice: { title: 'Quarter close on Friday.', text: 'Orders booked after Dec 18 count toward the first quarter.' },
++};
++
++const GOAL: CurrentGoal = { month: '2026-12', goalCents: 42_000_000, revenueCents: 20_850_200, dayOfMonth: 15, daysInMonth: 31 };
++
++const data = { overview: OVERVIEW, goal: GOAL, days: 30 } as OverviewResult;
++
++describe('the notice of the overview', () => {
++  it('comes with the page, in the first render: the browser has nothing to fetch for it', () => {
++    const fetch = vi.fn(() => new Promise<Response>(() => {}));
++    vi.stubGlobal('fetch', fetch);
++
++    render(<OverviewView data={data} />);
++
++    expect(screen.getByRole('status')).toHaveTextContent('Quarter close on Friday. Orders booked after Dec 18 count toward the first quarter.');
++    expect(fetch).not.toHaveBeenCalled();
++  });
++
++  it('hides its text when dismissed and keeps its room, so nothing below moves', async () => {
++    render(<OverviewView data={data} />);
++
++    const notice = screen.getByRole('status');
++    await userEvent.click(within(notice).getByRole('button', { name: 'Dismiss the notice' }));
++
++    expect(notice).toBeInTheDocument();
++    expect(notice).toHaveStyle({ visibility: 'hidden' });
++  });
++});

@@ -1,0 +1,7 @@
+{
+  "hints": [
+    "Turn on DevTools → Rendering → Layout Shift Regions, set the network to Slow 4G and reload. What moves, and what appears right before it moves?",
+    "The notice comes after the page: `NoticeBar` asks `/api/overview` in the browser and renders nothing until the answer, so when the notice lands it pushes everything below it down by its own height.",
+    "The overview that the server already read carries the notice (`overview.notice`). Hand its title and text to `NoticeBar` from `OverviewView`, so the notice is in the server's HTML, and drop the fetch. Reserving a fixed height while it loads is fragile: on a phone the text wraps to two lines."
+  ]
+}

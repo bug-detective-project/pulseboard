@@ -46,6 +46,10 @@
       "front-1": {
         "subject": "New ticket: PB-101",
         "body": "Dana opens the overview on her phone every morning, and it shows grey boxes for almost four seconds before the numbers come. Elena measured an LCP of 3.8 s; the target is under 2.5 s.\n\nMeasure it first on `npm run preview`, find where the time goes, and bring the numbers to the first screen."
+      },
+      "front-2": {
+        "subject": "New ticket: PB-102",
+        "body": "The quarter close notice appears a moment after the overview and pushes every panel down. Dana tapped Export by accident this morning. Lighthouse says a CLS of 0.07; we want nothing to move, under 0.01.\n\nMake the notice part of the page from the first paint, without making anything else slower."
       }
     },
     "completion": {

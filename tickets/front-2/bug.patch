@@ -1,0 +1,55 @@
+diff --git a/web/components/overview/NoticeBar.tsx b/web/components/overview/NoticeBar.tsx
+index e800fc1..ca929a0 100644
+--- a/web/components/overview/NoticeBar.tsx
++++ b/web/components/overview/NoticeBar.tsx
+@@ -1,14 +1,33 @@
+ 'use client';
+ 
+-import { useState } from 'react';
++import { useEffect, useState } from 'react';
++import { apiGet } from '../../lib/api/client';
++import type { Overview } from '../../lib/api/types';
+ import { Icon } from '../ui/Icon';
+ 
+ /**
+- * The notice at the top of the overview, in the page the server sends. Dismissing it hides the
+- * text but keeps its room, so the panels below do not move.
++ * The notice at the top of the overview. It asks the API for it, so a notice published today shows
++ * without a new build. Dismissing it hides the text but keeps its room.
+  */
+-export function NoticeBar({ title, text }: { title: string; text: string }) {
++export function NoticeBar({ days, regionId }: { days: number; regionId?: number }) {
++  const [notice, setNotice] = useState<Overview['notice']>(null);
+   const [dismissed, setDismissed] = useState(false);
++
++  useEffect(() => {
++    let current = true;
++    apiGet<Overview>('/overview', { days, regionId }).then(
++      (overview) => current && setNotice(overview.notice),
++      () => undefined,
++    );
++    return () => {
++      current = false;
++    };
++  }, [days, regionId]);
++
++  if (!notice) {
++    return null;
++  }
++  const { title, text } = notice;
+   return (
+     <div
+       role="status"
+diff --git a/web/components/overview/OverviewView.tsx b/web/components/overview/OverviewView.tsx
+index f477d65..a0bdcc2 100644
+--- a/web/components/overview/OverviewView.tsx
++++ b/web/components/overview/OverviewView.tsx
+@@ -30,7 +30,7 @@ export function OverviewView({ data }: { data: OverviewResult }) {
+   const exportHref = `/api/sales.csv?days=${days}${regionId ? `&regionId=${regionId}` : ''}`;
+   return (
+     <>
+-      {overview.notice && <NoticeBar title={overview.notice.title} text={overview.notice.text} />}
++      <NoticeBar days={days} regionId={regionId} />
+ 
+       <div className="flex flex-wrap items-end justify-between gap-3">
+         <div>
