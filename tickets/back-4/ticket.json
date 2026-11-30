@@ -1,0 +1,13 @@
+{
+  "type": "fix",
+  "skills": {
+    "en": [
+      "Databases and queries",
+      "Business rules and layers"
+    ],
+    "pt": [
+      "Banco de dados e consultas",
+      "Regras de negócio e camadas"
+    ]
+  }
+}

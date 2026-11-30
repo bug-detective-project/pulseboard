@@ -1,0 +1,7 @@
+{
+  "hints": [
+    "The difference is exactly the refunds of the month. Find where the report computes its total, and compare its conditions with the ones of the query that brings the rows by seller.",
+    "`ReportsService.salesReport` reads the rows with `s.status = 'paid'`, but the totals come from a separate query that has no condition on the status, so it counts the refunded sales too. The CSV's last line is written from the same totals.",
+    "Compute the totals from what the report already shows: the sum of `revenueCents` and of `sales` over `bySeller`. Then the total cannot disagree with its rows, and the separate query can go."
+  ]
+}

@@ -90,6 +90,10 @@
       "back-3": {
         "subject": "Novo ticket: PB-203",
         "body": "O relatório de todo o período da Ruth leva 7 segundos, e Settings fica lenta junto. A Elena diz que o banco responde em milissegundos: o tempo é gasto depois. O limite é abaixo de 1 segundo.\n\nDescubra qual passo do relatório guarda os segundos, e por que ele cresce tão rápido com o número de vendas."
+      },
+      "back-4": {
+        "subject": "Novo ticket: PB-204",
+        "body": "A Ruth somou as linhas por vendedor de novembro e chegou a $402,635.94. O total do relatório, e a última linha do CSV dele, dizem $410,179.45: exatamente as devoluções do mês a mais. Os donos leem o total.\n\nDescubra de onde vem o total e faça ele concordar com as linhas."
       }
     },
     "completion": {

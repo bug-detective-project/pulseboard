@@ -1,0 +1,23 @@
+diff --git a/api/src/reports/reports.service.ts b/api/src/reports/reports.service.ts
+index 2871904..fa685cc 100644
+--- a/api/src/reports/reports.service.ts
++++ b/api/src/reports/reports.service.ts
+@@ -48,9 +48,16 @@ export class ReportsService {
+       [start, end, region],
+     );
+ 
++    // The totals straight from the table, one query, instead of adding up the rows again.
++    const [totals] = await this.db.query(
++      `select coalesce(sum(s.total_cents), 0) as cents, count(*) as sales
++       from sales s
++       where s.sold_at >= $1 and s.sold_at < $2 and ${IN_REGION}`,
++      [start, end, region],
++    );
+     const bySeller = groupBySeller(rows, sellers);
+-    const revenueCents = bySeller.reduce((sum, row) => sum + row.revenueCents, 0);
+-    const sales = bySeller.reduce((sum, row) => sum + row.sales, 0);
++    const revenueCents: number = totals.cents;
++    const sales: number = totals.sales;
+     return {
+       from: range.from,
+       to: range.to,

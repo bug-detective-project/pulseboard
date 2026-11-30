@@ -1,0 +1,7 @@
+{
+  "hints": [
+    "A diferença é exatamente a das devoluções do mês. Ache onde o relatório calcula o total e compare as condições dele com as da consulta que traz as linhas por vendedor.",
+    "O `ReportsService.salesReport` lê as linhas com `s.status = 'paid'`, mas os totais vêm de uma consulta à parte que não tem condição na situação, então ela conta as vendas devolvidas também. A última linha do CSV é escrita com os mesmos totais.",
+    "Calcule os totais a partir do que o relatório já mostra: a soma de `revenueCents` e de `sales` em `bySeller`. Assim o total não pode discordar das linhas, e a consulta à parte pode sair."
+  ]
+}

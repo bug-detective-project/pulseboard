@@ -90,6 +90,10 @@
       "back-3": {
         "subject": "New ticket: PB-203",
         "body": "Ruth's report of all time takes 7 seconds, and Settings is slow with it. Elena says the database answers in milliseconds: the time is spent after it. The limit is under 1 second.\n\nFind which step of the report holds the seconds, and why it grows so fast with the number of sales."
+      },
+      "back-4": {
+        "subject": "New ticket: PB-204",
+        "body": "Ruth added up November's rows by seller and got $402,635.94. The report's total, and the last line of its CSV, say $410,179.45: exactly the refunds of the month more. The owners read the total.\n\nFind where the total comes from and make it agree with its rows."
       }
     },
     "completion": {
