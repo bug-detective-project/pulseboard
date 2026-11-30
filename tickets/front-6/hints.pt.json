@@ -1,0 +1,7 @@
+{
+  "hints": [
+    "Compare o que a API manda com o que o gráfico desenha: o `/api/overview` tem uma linha para 26 de novembro? Depois siga os dias da página até o gráfico. Que lista cada parte do overview recebe?",
+    "A API manda só os dias que tiveram vendas. O `OverviewView` monta o `filled` com o `fillDays`, todo dia do período com zero onde nada foi vendido, e o entrega aos indicadores e à tabela dos dias. O gráfico recebe outra lista.",
+    "Entregue ao gráfico a mesma lista `filled` (`<SalesChartFrame days={filled} />`). O gráfico marca um dia sem venda sozinho quando esse dia está na lista dele."
+  ]
+}

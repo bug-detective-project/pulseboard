@@ -1,0 +1,13 @@
+diff --git a/web/components/overview/OverviewView.tsx b/web/components/overview/OverviewView.tsx
+index f477d65..679f017 100644
+--- a/web/components/overview/OverviewView.tsx
++++ b/web/components/overview/OverviewView.tsx
+@@ -51,7 +51,7 @@ export function OverviewView({ data }: { data: OverviewResult }) {
+       <IndicatorBand overview={overview} goal={goal} days={days} filled={filled} regionChosen={regionId !== undefined} />
+ 
+       <Panel title="Sales by day" aside={<span className="text-[11px] text-muted">Every day of the period has a bar, also a day with no sale</span>}>
+-        <SalesChartFrame days={filled} />
++        <SalesChartFrame days={overview.byDay} />
+         <p className="flex flex-wrap gap-[18px] px-3.5 pt-2.5 pb-3.5 text-xs text-muted">
+           <span className="flex items-center gap-1.5">
+             <i className="inline-block size-2.5 bg-chart" />

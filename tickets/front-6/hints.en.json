@@ -1,0 +1,7 @@
+{
+  "hints": [
+    "Compare what the API sends with what the chart draws: does `/api/overview` have a row for Nov 26? Then follow the days from the page to the chart. Which list does each part of the overview get?",
+    "The API sends only the days that had sales. `OverviewView` builds `filled` with `fillDays`, every day of the period with zeros where nothing was sold, and hands it to the indicators and to the table of the days. The chart gets another list.",
+    "Hand the chart the same `filled` list (`<SalesChartFrame days={filled} />`). The chart marks a day with no sale on its own once that day is in its list."
+  ]
+}
