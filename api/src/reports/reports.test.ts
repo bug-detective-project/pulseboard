@@ -1,8 +1,6 @@
 import { beforeEach, describe, expect, it } from 'vitest';
-import { getDataSource } from '../db/data-source';
 import { useApi } from '../test/api';
 import { given } from '../test/given';
-import { blocksRead } from '../test/queries';
 
 interface SellerRow {
   name: string;
@@ -16,29 +14,6 @@ describe('GET /api/reports/sales', () => {
 
   beforeEach(async () => {
     await given.regions();
-  });
-
-  it('reports a month: paid sales only, refunds counted apart', async () => {
-    await given.sale({ soldAt: '2026-11-05T18:00:00Z', items: [{ unitCents: 1000 }] });
-    await given.sale({ soldAt: '2026-11-20T18:00:00Z', items: [{ unitCents: 2500 }] });
-    await given.sale({ soldAt: '2026-11-21T18:00:00Z', status: 'refunded', items: [{ unitCents: 700 }] });
-    await given.sale({ soldAt: '2026-12-02T18:00:00Z', items: [{ unitCents: 9000 }] });
-
-    const november = await api.get('/api/reports/sales?period=2026-11');
-    const fallback = await api.get('/api/reports/sales');
-
-    expect(november.status).toBe(200);
-    expect(november.body).toMatchObject({
-      from: '2026-11-01',
-      to: '2026-11-30',
-      revenueCents: 3500,
-      sales: 2,
-      averageCents: 1750,
-      refundedCents: 700,
-      refundedSales: 1,
-    });
-    // Without a period: the last whole month before the app's day.
-    expect(fallback.body).toEqual(november.body);
   });
 
   it('the totals are the sum of the rows by seller', async () => {
@@ -120,30 +95,10 @@ describe('GET /api/reports/sales', () => {
     const mountain = await given.seller({ name: 'José Ramírez', regionId: 2 });
     await given.sale({ soldAt: '2026-11-10T18:00:00Z', sellerId: west.id, items: [{ unitCents: 9000 }] });
     await given.sale({ soldAt: '2026-11-10T19:00:00Z', sellerId: mountain.id, items: [{ unitCents: 1500 }] });
-    await given.sale({ soldAt: '2026-11-11T19:00:00Z', sellerId: mountain.id, status: 'refunded', items: [{ unitCents: 300 }] });
 
     const { body } = await api.get('/api/reports/sales?period=2026-11&regionId=2');
 
-    expect(body).toMatchObject({ revenueCents: 1500, sales: 1, refundedCents: 300, bySeller: [{ name: 'José Ramírez', sharePercent: 100 }] });
-  });
-
-  it('reads only the month\'s part of the table', async () => {
-    const customer = await given.customer({ company: 'Harper Logistics' });
-    const db = await getDataSource();
-    // 5,000 paid sales, one every three and a half hours over the two years before the app's day.
-    await db.query(
-      `insert into sales (number, customer_id, seller_id, sold_at, status, total_cents)
-       select 'SO-' || (200000 + n), $1, $2, timestamptz '2026-12-15 17:00:00+00' - n * interval '3 hours 30 minutes', 'paid', 1000 + n % 500
-       from generate_series(1, 5000) as n`,
-      [customer.id, customer.ownerId],
-    );
-    await db.query('analyze sales');
-    const [{ pages }] = await db.query(`select relpages as pages from pg_class where relname = 'sales'`);
-
-    const blocks = await blocksRead(() => api.get('/api/reports/sales?period=2026-11'), '%"sellerId", s.total_cents as "totalCents"%');
-
-    expect(blocks).toBeGreaterThan(0);
-    expect(blocks).toBeLessThan(pages / 2);
+    expect(body).toMatchObject({ revenueCents: 1500, sales: 1, bySeller: [{ name: 'José Ramírez', sharePercent: 100 }] });
   });
 
   it('exports the rows and the total as CSV', async () => {

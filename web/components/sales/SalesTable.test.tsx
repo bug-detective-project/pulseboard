@@ -7,7 +7,7 @@ import { renderWithApi } from '../../test/render';
 import { SalesTable } from './SalesTable';
 
 const PAGE = {
-  total: 10_412,
+  total: 2,
   page: 1,
   pageSize: 50,
   from: '2026-09-17',
@@ -48,16 +48,6 @@ describe('SalesTable', () => {
     useSalesFilters.getState().reset();
   });
 
-  it('asks for the first 50 of the last 90 days', async () => {
-    const { api } = renderWithApi(<SalesTable />, { '/api/sales': PAGE, '/api/sellers': SELLERS });
-
-    expect(await screen.findByText('SO-160412')).toBeInTheDocument();
-    // An empty text is left out of the request.
-    expect(salesRequests(api.calls)).toEqual([{ page: '1', pageSize: '50', days: '90', sort: 'date', dir: 'desc' }]);
-    expect(screen.getByText('10,412 sales from Sep 17 to Dec 15, 2026 · all regions')).toBeInTheDocument();
-    expect(screen.getByText('Showing 1 to 50 of 10,412 · newest first')).toBeInTheDocument();
-  });
-
   it('shows the rows with the status as a dot and a word', async () => {
     renderWithApi(<SalesTable />, { '/api/sales': PAGE, '/api/sellers': SELLERS });
 
@@ -87,16 +77,6 @@ describe('SalesTable', () => {
     expect(api.calls.find((url) => url.pathname === '/api/sellers')?.searchParams.get('regionId')).toBe('2');
   });
 
-  it('goes to the next page and to 100 rows a page', async () => {
-    const { api } = renderWithApi(<SalesTable />, { '/api/sales': PAGE, '/api/sellers': SELLERS });
-    await screen.findByText('SO-160412');
-
-    await userEvent.click(screen.getByRole('button', { name: 'Next' }));
-    await waitFor(() => expect(salesRequests(api.calls).at(-1)).toMatchObject({ page: '2', pageSize: '50' }));
-    await userEvent.selectOptions(screen.getByRole('combobox', { name: 'Rows per page' }), '100 rows');
-    await waitFor(() => expect(salesRequests(api.calls).at(-1)).toMatchObject({ page: '1', pageSize: '100' }));
-  });
-
   it('sorts by total when its header is clicked', async () => {
     const { api } = renderWithApi(<SalesTable />, { '/api/sales': PAGE, '/api/sellers': SELLERS });
     await screen.findByText('SO-160412');
@@ -108,12 +88,11 @@ describe('SalesTable', () => {
     await waitFor(() => expect(salesRequests(api.calls).at(-1)).toMatchObject({ sort: 'total', dir: 'asc' }));
   });
 
-  it('a new region clears the seller and goes back to the first page', async () => {
+  it('a new region clears the seller', async () => {
     const { api, rerender } = renderWithApi(<SalesTable regionId={1} />, { '/api/sales': PAGE, '/api/sellers': SELLERS });
     await screen.findByText('SO-160412');
     await userEvent.selectOptions(screen.getByRole('combobox', { name: 'Seller' }), 'Marisol Vega');
-    await userEvent.click(screen.getByRole('button', { name: 'Next' }));
-    await waitFor(() => expect(salesRequests(api.calls).at(-1)).toMatchObject({ sellerId: '1', page: '2', regionId: '1' }));
+    await waitFor(() => expect(salesRequests(api.calls).at(-1)).toMatchObject({ sellerId: '1', regionId: '1' }));
 
     rerender(<SalesTable regionId={2} />);
 

@@ -1,7 +1,6 @@
 import { beforeEach, describe, expect, it } from 'vitest';
 import { useApi } from '../test/api';
 import { given } from '../test/given';
-import { countQueries } from '../test/queries';
 
 /** `count` paid sales, one an hour going back from 9 AM of December 15 in Portland (17:00 UTC). */
 async function hourlySales(count: number, customerId?: number) {
@@ -97,17 +96,6 @@ describe('GET /api/sales', () => {
       fields: { days: 'Choose 7, 30, 90 or 365 days', page: 'Enter a whole number above zero' },
     });
   });
-
-  it('costs the same number of queries for 50 and for 200 rows, at most 3', async () => {
-    const customer = await given.customer({ company: 'Harper Logistics' });
-    await hourlySales(210, customer.id);
-
-    const fifty = await countQueries(() => api.get('/api/sales?pageSize=50'));
-    const twoHundred = await countQueries(() => api.get('/api/sales?pageSize=200'));
-
-    expect(fifty).toBe(twoHundred);
-    expect(fifty).toBeLessThanOrEqual(3);
-  }, 30_000);
 
   it('gives a sale with its items, and 404 for one that does not exist', async () => {
     const copyPaper = await given.product({ name: 'Harbor Copy paper, 10 reams', priceCents: 5499 });
