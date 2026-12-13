@@ -9,9 +9,9 @@ import { Panel } from '../ui/Panel';
 export function TopSellers({ sellers, days }: { sellers: Overview['topSellers']; days: number }) {
   const top = sellers[0]?.revenueCents || 1;
   return (
-    <Panel title="Top sellers" aside={<span className="text-[11px] text-muted">{days} days</span>}>
+    <Panel title="Top sellers" aside={<span className="text-xs text-muted">{days} days</span>}>
       {sellers.length === 0 ? (
-        <p className="px-3.5 py-6 text-center text-muted">No sales in this period</p>
+        <p className="px-6 py-8 text-center text-muted">No sales in this period</p>
       ) : (
         <ol className="m-0 list-none p-0">
           {sellers.map((seller) => (

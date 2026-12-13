@@ -77,13 +77,13 @@ export function ReportView({ data }: { data: ReportResult }) {
       </div>
 
       <div className="grid grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)] items-start gap-4 max-wide:grid-cols-1">
-        <Panel title="By seller" aside={<span className="text-[11px] text-muted">The last row is the sum of the sellers, and equals the revenue above</span>}>
+        <Panel title="By seller" aside={<span className="text-xs text-muted">The last row is the sum of the sellers, and equals the revenue above</span>}>
           {/* A new period or region is a new list: its first page. */}
           <SellerTable key={`${report.from}|${report.to}|${regionId ?? ''}`} report={report} />
         </Panel>
         <Panel title="By region">
           {report.byRegion.length === 0 ? (
-            <p className="px-3.5 py-6 text-center text-muted">No sales in this period</p>
+            <p className="px-6 py-8 text-center text-muted">No sales in this period</p>
           ) : (
             <ol className="m-0 list-none p-0">
               {report.byRegion.map((row) => (

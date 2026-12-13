@@ -41,7 +41,7 @@ export function OverviewView({ data }: { data: OverviewResult }) {
         </div>
         <div className="flex flex-wrap items-center gap-2">
           <PeriodTabs days={days} region={regionId} />
-          <a href={exportHref} download className={buttonClass()}>
+          <a href={exportHref} download className={buttonClass({ variant: 'primary' })}>
             <Icon name="download" />
             Export
           </a>
@@ -50,7 +50,7 @@ export function OverviewView({ data }: { data: OverviewResult }) {
 
       <IndicatorBand overview={overview} goal={goal} days={days} filled={filled} regionChosen={regionId !== undefined} />
 
-      <Panel title="Sales by day" aside={<span className="text-[11px] text-muted">Every day of the period has a bar, also a day with no sale</span>}>
+      <Panel title="Sales by day" aside={<span className="text-xs text-muted">Every day of the period has a bar, also a day with no sale</span>}>
         <SalesChartFrame days={filled} />
         <p className="flex flex-wrap gap-6 px-6 pt-3 pb-5 text-xs text-muted max-md:px-4">
           <span className="flex items-center gap-1.5">

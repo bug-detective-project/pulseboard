@@ -47,7 +47,7 @@ export function CustomerTable({ regionId }: { regionId?: number }) {
     <section className="min-w-0 rounded-panel border border-border bg-raised">
       <CustomerSearch text={filters.q} owners={owners} ownerId={filters.ownerId} onSearch={onSearch} onOwner={(ownerId) => setFilter('ownerId', ownerId)} />
       {error ? (
-        <div className="p-3.5">
+        <div className="p-6 max-md:p-4">
           <ErrorPanel message={error} onRetry={retry} />
         </div>
       ) : shown ? (

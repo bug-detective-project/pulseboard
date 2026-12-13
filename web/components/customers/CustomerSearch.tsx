@@ -28,26 +28,26 @@ export function CustomerSearch({ text, owners, ownerId, onSearch, onOwner }: Cus
   }, [typed, text, onSearch]);
 
   return (
-    <header className="flex min-h-10 flex-wrap items-center gap-2 border-b border-border bg-sunken/50 px-3.5 py-[5px]">
+    <header className="flex min-h-14 flex-wrap items-center gap-2 border-b border-border px-6 py-3 max-md:px-4">
       <label className="relative block flex-[1_1_220px]">
         <span className="sr-only">Search customers</span>
-        <Icon name="search" className="absolute top-2 left-[9px] size-4 text-muted" />
+        <Icon name="search" className="absolute top-2.5 left-3 size-4 text-muted" />
         <input
           type="search"
           aria-label="Search customers"
           placeholder="Company, contact or city"
           value={typed}
           onChange={(event) => setTyped(event.target.value)}
-          className="h-8 w-full rounded-panel border border-border-strong bg-surface pr-2.5 pl-8 text-[13px]"
+          className="h-9 w-full rounded-control border border-border bg-surface pr-3 pl-9 text-sm placeholder:text-muted"
         />
       </label>
-      <label className="inline-flex h-8 items-center rounded-panel border border-border-strong bg-raised px-2 text-muted">
+      <label className="inline-flex h-9 items-center rounded-control border border-border bg-raised px-3 text-muted hover:bg-lifted">
         <span className="sr-only">Account owner</span>
         <select
           aria-label="Account owner"
           value={ownerId ?? ''}
           onChange={(event) => onOwner(event.target.value === '' ? undefined : Number(event.target.value))}
-          className="h-full border-0 bg-transparent p-0 text-xs font-semibold text-ink"
+          className="h-full border-0 bg-transparent p-0 text-sm font-medium text-ink"
         >
           <option value="">Every seller</option>
           {owners.map((owner) => (

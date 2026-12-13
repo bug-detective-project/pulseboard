@@ -21,7 +21,7 @@ export function Tabs({ pathname, region }: { pathname: string; region: string })
   return (
     <nav
       aria-label="Sections"
-      className="flex items-center gap-1 self-stretch overflow-x-auto tabs:justify-center [scrollbar-width:none] max-tabs:col-span-full max-tabs:row-start-2 max-tabs:-mx-3.5 max-tabs:mt-2 max-tabs:h-10 max-tabs:border-t max-tabs:border-border max-tabs:px-1.5"
+      className="flex items-center gap-1 self-stretch overflow-x-auto tabs:[&>:first-child]:ms-auto tabs:[&>:last-child]:me-auto [scrollbar-width:none] max-tabs:col-span-full max-tabs:row-start-2 max-tabs:-mx-3.5 max-tabs:mt-2 max-tabs:h-10 max-tabs:border-t max-tabs:border-border max-tabs:px-1.5"
     >
       {SECTIONS.map((section) => (
         <Link

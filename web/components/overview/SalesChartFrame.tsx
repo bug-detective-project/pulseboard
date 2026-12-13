@@ -10,7 +10,7 @@ const SalesChart = dynamic(() => import('./SalesChart'), { ssr: false, loading: 
 /** Keeps the room of the chart while its code loads, so nothing below moves. */
 export function SalesChartFrame({ days }: { days: DayRevenue[] }) {
   return (
-    <div className="px-3.5 pt-4">
+    <div className="px-6 pt-5 max-md:px-4">
       <SalesChart days={days} />
     </div>
   );
