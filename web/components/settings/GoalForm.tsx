@@ -40,7 +40,7 @@ export function GoalForm({ month, goalCents }: { month: string; goalCents: numbe
   }
 
   return (
-    <form onSubmit={save} className="grid gap-3.5 px-3.5 py-4">
+    <form onSubmit={save} className="grid gap-4 px-6 py-5 max-md:px-4">
       <p className="grid gap-1">
         <span className="label">Month</span>
         <span className="font-semibold">{monthLabel(month)}</span>
@@ -62,7 +62,7 @@ export function GoalForm({ month, goalCents }: { month: string; goalCents: numbe
           }}
           aria-invalid={error ? true : undefined}
           aria-describedby={error ? 'goal-hint goal-error' : 'goal-hint'}
-          className="h-9 w-full rounded-panel border border-border-strong bg-surface px-2.5 text-[13px] tabular-nums aria-[invalid=true]:border-danger"
+          className="h-9 w-full rounded-control border border-border bg-surface px-3 text-sm tabular-nums aria-[invalid=true]:border-danger"
         />
         <p id="goal-hint" className="text-xs text-muted">
           The Overview shows how far the month is from it.

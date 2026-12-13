@@ -8,6 +8,7 @@ import { plural } from '../../lib/format/plural';
 import { inRegion, toCustomerQuery, useCustomerFilters, type CustomerFilters } from '../../store/customer-filters';
 import { Avatar } from '../ui/Avatar';
 import { DataTable } from '../ui/DataTable';
+import { FILL_COLUMN, FILL_SCROLL } from '../ui/fill';
 import { ErrorPanel } from '../ui/ErrorPanel';
 import { Pager } from '../ui/Pager';
 import { SortButton } from '../ui/SortButton';
@@ -44,49 +45,51 @@ export function CustomerTable({ regionId }: { regionId?: number }) {
   const sortOf = (column: CustomerFilters['sort']) => (filters.sort === column ? (filters.dir === 'asc' ? 'ascending' : 'descending') : 'none');
 
   return (
-    <section className="min-w-0 rounded-panel border border-border bg-raised">
+    <section className={`min-w-0 rounded-panel border border-border bg-raised ${FILL_COLUMN}`}>
       <CustomerSearch text={filters.q} owners={owners} ownerId={filters.ownerId} onSearch={onSearch} onOwner={(ownerId) => setFilter('ownerId', ownerId)} />
       {error ? (
-        <div className="p-3.5">
+        <div className="p-6 max-md:p-4">
           <ErrorPanel message={error} onRetry={retry} />
         </div>
       ) : shown ? (
-        <div aria-busy={loading} className={loading ? 'opacity-60 transition-opacity' : 'transition-opacity'}>
-          <DataTable
-            caption="Customers"
-            rows={shown.customers}
-            rowKey={(customer) => customer.id}
-            empty="No customer matches"
-            columns={[
-              {
-                key: 'customer',
-                label: 'Customer',
-                main: true,
-                sort: sortOf('name'),
-                header: <SortButton label="Customer" onClick={() => sortBy('name')} />,
-                cell: (customer) => (
-                  <span className="flex min-w-0 items-center gap-2.5">
-                    <Avatar name={customer.company} />
-                    <span className="min-w-0">
-                      <b className="font-semibold">{customer.company}</b>
-                      <span className="block text-xs text-muted">{customer.contact}</span>
+        <div aria-busy={loading} className={`${FILL_COLUMN} lg:flex-1 ${loading ? 'opacity-60 transition-opacity' : 'transition-opacity'}`}>
+          <div className={FILL_SCROLL}>
+            <DataTable
+              caption="Customers"
+              rows={shown.customers}
+              rowKey={(customer) => customer.id}
+              empty="No customer matches"
+              columns={[
+                {
+                  key: 'customer',
+                  label: 'Customer',
+                  main: true,
+                  sort: sortOf('name'),
+                  header: <SortButton label="Customer" onClick={() => sortBy('name')} />,
+                  cell: (customer) => (
+                    <span className="flex min-w-0 items-center gap-2.5">
+                      <Avatar name={customer.company} />
+                      <span className="min-w-0">
+                        <b className="font-semibold">{customer.company}</b>
+                        <span className="block text-xs text-muted">{customer.contact}</span>
+                      </span>
                     </span>
-                  </span>
-                ),
-              },
-              { key: 'city', header: 'City', cell: (customer) => `${customer.city}, ${customer.state}` },
-              { key: 'owner', header: 'Account owner', cell: (customer) => customer.owner.name },
-              { key: 'sales', header: 'Sales', align: 'right', cell: (customer) => customer.sales12m },
-              {
-                key: 'lastPurchase',
-                label: 'Last purchase',
-                sort: sortOf('lastPurchase'),
-                header: <SortButton label="Last purchase" onClick={() => sortBy('lastPurchase')} />,
-                cell: (customer) => (customer.lastPurchase ? formatDay(customer.lastPurchase) : 'Never'),
-              },
-              { key: 'revenue', header: '12 months', align: 'right', cell: (customer) => formatMoney(customer.revenue12mCents) },
-            ]}
-          />
+                  ),
+                },
+                { key: 'city', header: 'City', cell: (customer) => `${customer.city}, ${customer.state}` },
+                { key: 'owner', header: 'Account owner', cell: (customer) => customer.owner.name },
+                { key: 'sales', header: 'Sales', align: 'right', cell: (customer) => customer.sales12m },
+                {
+                  key: 'lastPurchase',
+                  label: 'Last purchase',
+                  sort: sortOf('lastPurchase'),
+                  header: <SortButton label="Last purchase" onClick={() => sortBy('lastPurchase')} />,
+                  cell: (customer) => (customer.lastPurchase ? formatDay(customer.lastPurchase) : 'Never'),
+                },
+                { key: 'revenue', header: '12 months', align: 'right', cell: (customer) => formatMoney(customer.revenue12mCents) },
+              ]}
+            />
+          </div>
           <Pager
             page={filters.page}
             pageSize={shown.pageSize}

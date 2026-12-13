@@ -9,7 +9,7 @@ import { Pager } from '../ui/Pager';
 import { formatMoney } from './money';
 
 const PAGE_SIZE = 8;
-const TOTAL_CELL = 'px-3.5 py-[9px] text-[13.5px] max-lg:flex max-lg:justify-between max-lg:px-0 max-lg:py-0.5 max-lg:before:label max-lg:before:text-[10px] max-lg:before:content-[attr(data-label)]';
+const TOTAL_CELL = 'px-6 py-3.5 text-sm max-lg:flex max-lg:justify-between max-lg:px-0 max-lg:py-0.5 max-lg:before:label max-lg:before:text-xs max-lg:before:content-[attr(data-label)]';
 
 /**
  * The sellers of the report, 8 at a time, the highest revenue first. The row of all sellers stays

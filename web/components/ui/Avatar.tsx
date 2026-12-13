@@ -14,7 +14,7 @@ export function Avatar({ name, title }: { name: string; title?: string }) {
     <span
       aria-hidden="true"
       title={title}
-      className="grid size-7 flex-none place-items-center rounded-panel bg-brand-soft text-[11px] font-semibold text-brand-text"
+      className="grid size-7 flex-none place-items-center rounded-full border border-border-strong bg-sunken text-[11px] font-medium text-soft"
     >
       {initials(name)}
     </span>

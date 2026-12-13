@@ -21,7 +21,7 @@ const EXAMPLE_INSTANT = '2026-12-15T17:42:00.000Z';
 
 function Values({ rows }: { rows: [string, ReactNode][] }) {
   return (
-    <dl className="m-0 grid grid-cols-[auto_1fr] gap-x-[18px] gap-y-2 px-3.5 py-4">
+    <dl className="m-0 grid grid-cols-[auto_1fr] gap-x-6 gap-y-2.5 px-6 py-5 max-md:px-4">
       {rows.map(([name, value]) => (
         <div key={name} className="contents">
           <dt className="label self-center">{name}</dt>
@@ -60,7 +60,7 @@ export function SettingsView({ goal, numbers }: { goal: CurrentGoal; numbers: Da
                 ['First sale', formatDay(numbers.firstSale)],
               ]}
             />
-            <div className="px-3.5 pb-4">
+            <div className="px-6 pb-5 max-md:px-4">
               <a href="/api/docs" className={buttonClass()}>
                 <Icon name="book" />
                 API documentation

@@ -1,4 +1,5 @@
 import { CustomerTable } from '../../components/customers/CustomerTable';
+import { FILL_PAGE } from '../../components/ui/fill';
 import { apiGet } from '../../lib/api/server';
 import type { CustomerPage } from '../../lib/api/types';
 import { formatCount } from '../../lib/format/plural';
@@ -19,12 +20,12 @@ async function headline(regionId?: number): Promise<string> {
 export default async function CustomersPage({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }) {
   const { regionId } = readParams(await searchParams);
   return (
-    <>
+    <div className={FILL_PAGE}>
       <div>
         <h1>Customers</h1>
         <p className="mt-0.5 text-[13px] text-muted">{await headline(regionId)}</p>
       </div>
       <CustomerTable regionId={regionId} />
-    </>
+    </div>
   );
 }

@@ -27,7 +27,7 @@ export function LatestSales({ sales, region }: { sales: Overview['latest']; regi
           { key: 'customer', header: 'Customer', main: true, cell: (sale) => <b className="font-semibold">{sale.customer}</b> },
           { key: 'seller', header: 'Seller', cell: (sale) => sale.seller },
           { key: 'items', header: 'Items', cell: (sale) => plural(sale.items, 'item', 'items') },
-          { key: 'when', header: 'When', cell: (sale) => formatWhen(sale.soldAt) },
+          { key: 'when', header: 'When', cell: (sale) => <span className="font-mono text-[13px]">{formatWhen(sale.soldAt)}</span> },
           { key: 'total', header: 'Total', align: 'right', cell: (sale) => formatMoney(sale.totalCents) },
         ]}
       />

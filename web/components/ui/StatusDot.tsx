@@ -8,7 +8,7 @@ export function StatusDot({ status }: { status: keyof typeof STATUSES }) {
   const { word, color } = STATUSES[status];
   return (
     <span
-      className={`inline-flex items-center gap-1.5 text-[11px] font-semibold tracking-[0.07em] whitespace-nowrap uppercase before:size-[7px] before:rounded-full before:bg-current before:content-[''] ${color}`}
+      className={`inline-flex items-center gap-1.5 text-[13px] font-medium whitespace-nowrap before:size-1.5 before:rounded-full before:bg-current before:content-[''] ${color}`}
     >
       {word}
     </span>

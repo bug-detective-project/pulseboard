@@ -7,13 +7,13 @@ import { monthLabel, monthsBefore } from '../../lib/months';
 export function PeriodPicker({ today, value, region }: { today: string; value: string; region?: number }) {
   const router = useRouter();
   return (
-    <label className="inline-flex h-8 items-center rounded-panel border border-border-strong bg-raised px-2 text-muted">
+    <label className="inline-flex h-9 items-center rounded-control border border-border bg-raised px-3 text-muted hover:bg-lifted">
       <span className="sr-only">Period</span>
       <select
         aria-label="Period"
         value={value}
         onChange={(event) => router.push(`/reports?period=${event.target.value}${region ? `&region=${region}` : ''}`)}
-        className="h-full border-0 bg-transparent p-0 text-xs font-semibold text-ink"
+        className="h-full border-0 bg-transparent p-0 text-sm font-medium text-ink"
       >
         {monthsBefore(today).map((month) => (
           <option key={month} value={month}>

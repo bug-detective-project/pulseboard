@@ -9,17 +9,17 @@ import { RegionPicker } from './RegionPicker';
 import { Tabs } from './Tabs';
 
 const BAR
-  = 'sticky top-0 z-10 grid h-[52px] grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-x-[22px] border-b border-border bg-bar px-5 max-tabs:h-auto max-tabs:grid-cols-[minmax(0,1fr)_auto] max-tabs:gap-x-3 max-tabs:px-3.5 max-tabs:pt-2';
+  = 'sticky top-0 z-10 grid h-14 grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-x-6 border-b border-border bg-bar px-6 max-tabs:h-auto max-tabs:grid-cols-[minmax(0,1fr)_auto] max-tabs:gap-x-3 max-tabs:px-3.5 max-tabs:pt-2';
 
 function Brand() {
   return (
-    <Link href="/" prefetch={false} className="flex items-center gap-[9px] font-semibold tracking-[-0.01em] whitespace-nowrap no-underline">
-      <span className="grid size-[26px] place-items-center rounded-panel bg-chart text-pop-ink">
+    <Link href="/" prefetch={false} className="flex items-center gap-2.5 text-sm font-semibold tracking-[-0.2px] whitespace-nowrap no-underline">
+      <span className="grid size-[22px] place-items-center rounded-[6px] bg-brand text-pop-ink">
         <Icon name="pulse" />
       </span>
       <span>
         PulseBoard
-        <small className="ml-1.5 text-[11px] font-medium tracking-[0.02em] text-muted max-xs:hidden">Harbor &amp; Pine</small>
+        <small className="ml-2 text-xs font-normal tracking-normal text-muted max-xs:hidden">Harbor &amp; Pine</small>
       </span>
     </Link>
   );
@@ -28,7 +28,7 @@ function Brand() {
 function Today({ day }: { day?: string }) {
   return day
     ? (
-        <span className="text-xs font-medium whitespace-nowrap text-muted uppercase tabular-nums max-tabs:hidden">
+        <span className="font-mono text-[13px] whitespace-nowrap text-muted max-tabs:hidden">
           {formatWeekday(day)} · {formatDay(day)}
         </span>
       )
