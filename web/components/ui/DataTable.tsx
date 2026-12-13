@@ -25,11 +25,11 @@ interface DataTableProps<T> {
 }
 
 const CELL
-  = 'border-b border-border px-3.5 py-[9px] align-middle text-[13.5px] [tbody_tr:last-child_&]:border-b-0 max-lg:flex max-lg:items-center max-lg:justify-between max-lg:gap-3 max-lg:border-0 max-lg:px-0 max-lg:py-0.5 max-lg:text-right max-lg:before:label max-lg:before:text-left max-lg:before:text-[10px] max-lg:before:content-[attr(data-label)]';
+  = 'border-b border-border px-6 py-3.5 align-middle text-sm [tbody_tr:last-child_&]:border-b-0 max-lg:flex max-lg:items-center max-lg:justify-between max-lg:gap-3 max-lg:border-0 max-lg:px-0 max-lg:py-0.5 max-lg:text-right max-lg:before:label max-lg:before:text-left max-lg:before:text-xs max-lg:before:content-[attr(data-label)]';
 const MAIN = 'max-lg:block max-lg:pb-1.5 max-lg:text-left max-lg:before:content-none';
 
 /**
- * A dense table. Below 1024px every row becomes a block in which each cell names its column, so
+ * A table with room to read. Below 1024px every row becomes a block in which each cell names its column, so
  * nothing scrolls sideways.
  */
 export function DataTable<T>({ caption, columns, rows, rowKey, footer, empty = 'Nothing to show' }: DataTableProps<T>) {
@@ -44,7 +44,7 @@ export function DataTable<T>({ caption, columns, rows, rowKey, footer, empty = '
               key={column.key}
               scope="col"
               aria-sort={column.sort}
-              className={`label border-b border-border px-3.5 py-2 whitespace-nowrap ${column.align === 'right' ? 'text-right' : 'text-left'}`}
+              className={`label border-b border-border px-6 py-3 whitespace-nowrap ${column.align === 'right' ? 'text-right' : 'text-left'}`}
             >
               {column.header}
             </th>
@@ -54,7 +54,7 @@ export function DataTable<T>({ caption, columns, rows, rowKey, footer, empty = '
       <tbody className="max-lg:block">
         {rows.length === 0 ? (
           <tr className="max-lg:block">
-            <td colSpan={columns.length} className="px-3.5 py-6 text-center text-muted max-lg:block">
+            <td colSpan={columns.length} className="px-6 py-8 text-center text-muted max-lg:block">
               {empty}
             </td>
           </tr>
@@ -62,7 +62,7 @@ export function DataTable<T>({ caption, columns, rows, rowKey, footer, empty = '
           rows.map((row) => (
             <tr
               key={rowKey(row)}
-              className="hover:bg-chart/6 hover:shadow-[inset_2px_0_0_var(--color-chart)] max-lg:block max-lg:border-b max-lg:border-border max-lg:px-3.5 max-lg:py-2.5 max-lg:last:border-b-0"
+              className="hover:bg-lifted max-lg:block max-lg:border-b max-lg:border-border max-lg:px-4 max-lg:py-3 max-lg:last:border-b-0"
             >
               {columns.map((column) => (
                 <td
@@ -78,7 +78,7 @@ export function DataTable<T>({ caption, columns, rows, rowKey, footer, empty = '
         )}
       </tbody>
       {footer && (
-        <tfoot className="bg-sunken/50 font-semibold max-lg:block max-lg:border-t max-lg:border-border-strong [&_td]:border-t [&_td]:border-border-strong">
+        <tfoot className="bg-lifted font-semibold max-lg:block max-lg:border-t max-lg:border-border-strong [&_td]:border-t [&_td]:border-border-strong">
           {footer}
         </tfoot>
       )}

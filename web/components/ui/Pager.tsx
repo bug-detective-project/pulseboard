@@ -21,17 +21,17 @@ export function Pager({ page, pageSize, total, sizes = [50, 100, 200], note, sum
   const last = Math.min(page * pageSize, total);
   const where = total === 0 ? 'Nothing to show' : `Showing ${formatCount(first)} to ${formatCount(last)} of ${formatCount(total)}`;
   return (
-    <div className="flex flex-wrap items-center justify-between gap-2.5 border-t border-border px-3.5 py-2 text-[11px] font-medium text-muted tabular-nums">
+    <div className="flex flex-wrap items-center justify-between gap-2.5 border-t border-border px-6 py-3 text-xs text-muted tabular-nums max-md:px-4">
       <span>{summary ?? (note && total > 0 ? `${where} · ${note}` : where)}</span>
       <span className="flex flex-wrap items-center gap-2">
         {onPageSize && (
-          <label className="inline-flex h-7 items-center rounded-panel border border-border-strong bg-raised px-2">
+          <label className="inline-flex h-7 items-center rounded-control border border-border bg-raised px-2">
             <span className="sr-only">Rows per page</span>
             <select
               aria-label="Rows per page"
               value={pageSize}
               onChange={(event) => onPageSize(Number(event.target.value))}
-              className="h-full border-0 bg-transparent text-xs font-semibold text-ink"
+              className="h-full border-0 bg-transparent text-[13px] font-medium text-ink"
             >
               {sizes.map((size) => (
                 <option key={size} value={size}>

@@ -13,7 +13,7 @@ type ChartDay = DayRevenue & { kind: Kind };
 
 /** The top of the scale when the period has no sale: $1,000, so the scale still reads. */
 const EMPTY_TOP = 100_000;
-const AXIS_TICK = { fill: 'var(--color-muted)', fontSize: 11 };
+const AXIS_TICK = { fill: 'var(--color-muted)', fontSize: 12 };
 
 /** "$24k", "$1.5k", "$500", "$0": the scale of the chart. */
 export function shortMoney(cents: number): string {
@@ -33,14 +33,14 @@ interface BarShape {
   payload?: ChartDay;
 }
 
-/** A bar of a day; today's is striped, and a day with no sale is a dashed line on the floor. */
+/** A bar of a day; today's is bright, and a day with no sale is a dashed line on the floor. */
 function DayBar({ x = 0, y = 0, width = 0, height = 0, payload }: BarShape) {
   if (!payload) {
     return <g />;
   }
   if (payload.kind === 'zero') {
     const floor = y + height;
-    return <line data-day={payload.day} data-kind="zero" x1={x} x2={x + width} y1={floor} y2={floor} stroke="var(--color-warn)" strokeWidth={2} strokeDasharray="3 2" />;
+    return <line data-day={payload.day} data-kind="zero" x1={x} x2={x + width} y1={floor} y2={floor} stroke="var(--color-muted)" strokeWidth={2} strokeDasharray="3 2" />;
   }
   return (
     <rect
@@ -50,8 +50,8 @@ function DayBar({ x = 0, y = 0, width = 0, height = 0, payload }: BarShape) {
       y={y}
       width={width}
       height={height}
-      fill={payload.kind === 'today' ? 'url(#pulse-today)' : 'var(--color-chart)'}
-      stroke={payload.kind === 'today' ? 'var(--color-chart)' : 'none'}
+      rx={2}
+      fill={payload.kind === 'today' ? 'var(--color-chart-2)' : 'var(--color-chart)'}
     />
   );
 }
@@ -62,7 +62,7 @@ function DayTip({ active, payload }: { active?: boolean; payload?: { payload: Ch
     return null;
   }
   return (
-    <div className="rounded-panel border border-border-strong bg-raised px-2.5 py-1.5 text-xs">
+    <div className="rounded-control border border-border-strong bg-lifted px-3 py-2 text-xs">
       <p className="font-semibold">{formatDay(day.day)}</p>
       <p className="text-muted tabular-nums">
         {formatMoney(day.revenueCents)} · {plural(day.sales, 'sale', 'sales')}
@@ -81,11 +81,6 @@ export default function SalesChart({ days, width }: { days: DayRevenue[]; width?
   const data: ChartDay[] = days.map((day) => ({ ...day, kind: day.day === today ? 'today' : day.sales === 0 ? 'zero' : 'day' }));
   const chart = (
     <BarChart data={data} width={width} height={width ? CHART_HEIGHT : undefined} margin={{ top: 8, right: 4, bottom: 0, left: 0 }} accessibilityLayer={false}>
-      <defs>
-        <pattern id="pulse-today" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
-          <rect width="4" height="7" fill="var(--color-chart-2)" />
-        </pattern>
-      </defs>
       <CartesianGrid vertical={false} stroke="var(--color-border)" />
       <XAxis dataKey="day" tickFormatter={formatShortDay} interval="preserveStartEnd" minTickGap={28} tick={AXIS_TICK} tickLine={false} axisLine={{ stroke: 'var(--color-border-strong)' }} />
       <YAxis
@@ -97,7 +92,7 @@ export default function SalesChart({ days, width }: { days: DayRevenue[]; width?
         // Recharts rounds the scale on its own; a period with no sale needs a top to have a scale at all.
         domain={days.some((day) => day.revenueCents > 0) ? undefined : [0, EMPTY_TOP]}
       />
-      <Tooltip cursor={{ fill: 'var(--color-chart)', fillOpacity: 0.08 }} content={<DayTip />} />
+      <Tooltip cursor={{ fill: 'var(--color-soft)', fillOpacity: 0.06 }} content={<DayTip />} />
       <Bar dataKey="revenueCents" minPointSize={2} isAnimationActive={false} shape={(props: unknown) => <DayBar {...(props as BarShape)} />} />
     </BarChart>
   );

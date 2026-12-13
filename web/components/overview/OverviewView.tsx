@@ -35,7 +35,7 @@ export function OverviewView({ data }: { data: OverviewResult }) {
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
           <h1>Overview</h1>
-          <p className="mt-0.5 text-[13px] text-muted">
+          <p className="mt-1 text-sm text-muted">
             Sales from {formatWeekdayLong(overview.from)}, {formatShortDay(overview.from)} to {formatWeekdayLong(overview.to)}, {formatDay(overview.to)} · {regionLabel(regionId)}
           </p>
         </div>
@@ -52,17 +52,17 @@ export function OverviewView({ data }: { data: OverviewResult }) {
 
       <Panel title="Sales by day" aside={<span className="text-[11px] text-muted">Every day of the period has a bar, also a day with no sale</span>}>
         <SalesChartFrame days={filled} />
-        <p className="flex flex-wrap gap-[18px] px-3.5 pt-2.5 pb-3.5 text-xs text-muted">
+        <p className="flex flex-wrap gap-6 px-6 pt-3 pb-5 text-xs text-muted max-md:px-4">
           <span className="flex items-center gap-1.5">
-            <i className="inline-block size-2.5 bg-chart" />
+            <i className="inline-block size-2.5 rounded-[2px] bg-chart" />
             Revenue of the day
           </span>
           <span className="flex items-center gap-1.5">
-            <i className="inline-block size-2.5 bg-[repeating-linear-gradient(135deg,var(--color-chart-2)_0_3px,transparent_3px_5px)] outline outline-chart-2" />
+            <i className="inline-block size-2.5 rounded-[2px] bg-chart-2" />
             Today, so far
           </span>
           <span className="flex items-center gap-1.5">
-            <i className="inline-block h-1.5 w-2.5 border-b-2 border-dashed border-warn" />
+            <i className="inline-block h-1.5 w-2.5 border-b-2 border-dashed border-muted" />
             A day with no sale
           </span>
         </p>

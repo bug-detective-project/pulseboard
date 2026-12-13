@@ -13,13 +13,15 @@ export function NoticeBar({ title, text }: { title: string; text: string }) {
     <div
       role="status"
       style={dismissed ? { visibility: 'hidden' } : undefined}
-      className="flex min-h-10 items-center gap-2.5 rounded-r-panel border-l-[3px] border-warn bg-warn-soft py-1.5 pr-2 pl-3 text-[13px] text-warn"
+      className="flex min-h-14 items-center gap-3 rounded-panel border border-border bg-raised panel-edge py-2 pr-2 pl-4 text-sm text-muted"
     >
-      <Icon name="alert" />
-      <span>
-        <b>{title}</b> {text}
+      <span className="grid size-8 flex-none place-items-center rounded-control border border-border-strong bg-sunken text-warn">
+        <Icon name="alert" />
       </span>
-      <button type="button" aria-label="Dismiss the notice" onClick={() => setDismissed(true)} className="ml-auto grid h-8 cursor-pointer place-items-center px-1.5">
+      <span>
+        <b className="font-medium text-ink">{title}</b> {text}
+      </span>
+      <button type="button" aria-label="Dismiss the notice" onClick={() => setDismissed(true)} className="ml-auto grid size-8 flex-none cursor-pointer place-items-center rounded-control text-muted hover:bg-lifted hover:text-ink">
         <Icon name="x" />
       </button>
     </div>
