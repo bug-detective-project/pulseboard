@@ -1,5 +1,5 @@
 diff --git a/web/components/customers/CustomerTable.tsx b/web/components/customers/CustomerTable.tsx
-index 7dacf60..547a5c0 100644
+index e952cd8..583fc80 100644
 --- a/web/components/customers/CustomerTable.tsx
 +++ b/web/components/customers/CustomerTable.tsx
 @@ -3,7 +3,9 @@
@@ -12,7 +12,7 @@ index 7dacf60..547a5c0 100644
  import { inRegion, toCustomerQuery, useCustomerFilters, type CustomerFilters } from '../../store/customer-filters';
  import { Avatar } from '../ui/Avatar';
  import { DataTable } from '../ui/DataTable';
-@@ -12,11 +14,6 @@ import { Pager } from '../ui/Pager';
+@@ -13,11 +15,6 @@ import { Pager } from '../ui/Pager';
  import { SortButton } from '../ui/SortButton';
  import { CustomerSearch } from './CustomerSearch';
  
@@ -24,7 +24,7 @@ index 7dacf60..547a5c0 100644
  const ORDER = {
    'name-asc': 'by name',
    'name-desc': 'by name, Z to A',
-@@ -89,7 +86,7 @@ export function CustomerTable({ regionId }: { regionId?: number }) {
+@@ -92,7 +89,7 @@ export function CustomerTable({ regionId }: { regionId?: number }) {
              pageSize={shown.pageSize}
              total={shown.total}
              note={ORDER[`${filters.sort}-${filters.dir}`]}

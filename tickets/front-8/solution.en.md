@@ -1,6 +1,6 @@
 # Solution: Widths that follow the screen, colours from the tokens
 
-**Root cause.** Three changes made for the desktop broke the phone. `IndicatorBand` lays out its indicators in four columns of 280px at every width, 1,120px in all, so on a phone three of them are cut off by the band's `overflow-hidden`. `DataTable` got `min-w-[880px]`, which also holds when the table turns into blocks on narrow screens, so every page with a table becomes 895px wide. And `Indicator` and `Pager` write their secondary text with colours picked by hand, `#5b6b7d` and `#56677a`, which reach only 3.27:1 and 3.07:1 on the panels.
+**Root cause.** Three changes made for the desktop broke the phone. `IndicatorBand` lays out its indicators in four columns of 280px at every width, 1,120px in all, so on a phone three of them are cut off by the band's `overflow-hidden`. `DataTable` got `min-w-[880px]`, which also holds when the table turns into blocks on narrow screens, so every page with a table becomes 895px wide. And `Indicator` and `Pager` write their secondary text with colours picked by hand, `#5b6b7d` and `#56677a`, which reach only 3.49:1 and 3.28:1 on the panels.
 
 ## Step by step
 

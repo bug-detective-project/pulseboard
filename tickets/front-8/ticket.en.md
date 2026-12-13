@@ -18,7 +18,7 @@
 
 Half of the team reads PulseBoard on a phone. Since the last version it does not fit: on the overview I see **Revenue** and half of **Sales**, and the other indicators are cut off at the right edge. Every page with a table slides sideways under my thumb. On Sales and Customers the line under the table, the one that says where I am in the list, is so faint that I cannot read it outdoors.
 
-Elena ran Lighthouse's accessibility audit: the grey text under the numbers of the indicators has a contrast of **3.27:1**, and the line under the tables **3.07:1**. WCAG AA asks for 4.5:1.
+Elena ran Lighthouse's accessibility audit: the grey text under the numbers of the indicators has a contrast of **3.49:1**, and the line under the tables **3.28:1**. WCAG AA asks for 4.5:1.
 
 ## Steps to reproduce
 
@@ -34,7 +34,7 @@ Elena ran Lighthouse's accessibility audit: the grey text under the numbers of t
 ## Actual result
 
 - The pages are 895 px wide; three of the four indicators are beyond the right edge.
-- The note under the indicators (3.27:1) and the line under the tables (3.07:1) are too faint.
+- The note under the indicators (3.49:1) and the line under the tables (3.28:1) are too faint.
 
 ## Acceptance criteria
 

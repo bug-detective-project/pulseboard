@@ -1,16 +1,16 @@
 diff --git a/web/components/sales/SalesTable.tsx b/web/components/sales/SalesTable.tsx
-index c9933a2..76f3fde 100644
+index bd6feba..2d56c9c 100644
 --- a/web/components/sales/SalesTable.tsx
 +++ b/web/components/sales/SalesTable.tsx
-@@ -14,7 +14,6 @@ import { buttonClass } from '../ui/Button';
- import { DataTable } from '../ui/DataTable';
+@@ -15,7 +15,6 @@ import { DataTable } from '../ui/DataTable';
  import { ErrorPanel } from '../ui/ErrorPanel';
+ import { FILL_COLUMN, FILL_PAGE, FILL_SCROLL } from '../ui/fill';
  import { Icon } from '../ui/Icon';
 -import { Pager } from '../ui/Pager';
  import { Segmented } from '../ui/Segmented';
  import { SortButton } from '../ui/SortButton';
  import { StatusDot } from '../ui/StatusDot';
-@@ -26,12 +25,8 @@ const PERIODS: { days: SalesFilters['days']; label: string }[] = [
+@@ -27,12 +26,8 @@ const PERIODS: { days: SalesFilters['days']; label: string }[] = [
    { days: 365, label: 'Last 12 months' },
  ];
  
@@ -23,9 +23,9 @@ index c9933a2..76f3fde 100644
 +/** The largest page the API gives. */
 +const ALL_AT_ONCE = 200;
  
- const PICK = 'inline-flex h-8 items-center rounded-panel border border-border-strong bg-raised px-2 text-muted';
- const PICK_SELECT = 'h-full border-0 bg-transparent p-0 text-xs font-semibold text-ink';
-@@ -48,7 +43,7 @@ interface Result {
+ const PICK = 'inline-flex h-9 items-center rounded-control border border-border bg-raised px-3 text-muted hover:bg-lifted';
+ const PICK_SELECT = 'h-full border-0 bg-transparent p-0 text-sm font-medium text-ink';
+@@ -49,7 +44,7 @@ interface Result {
   */
  export function SalesTable({ regionId }: { regionId?: number }) {
    const store = useSalesFilters();
@@ -34,7 +34,7 @@ index c9933a2..76f3fde 100644
    // Filters chosen in another region are cleared at once, before the store catches up.
    const filters = inRegion(store, regionId);
    const [text, setText] = useState(filters.q);
-@@ -89,7 +84,16 @@ export function SalesTable({ regionId }: { regionId?: number }) {
+@@ -90,7 +85,16 @@ export function SalesTable({ regionId }: { regionId?: number }) {
  
    useEffect(() => {
      let current = true;
@@ -52,10 +52,10 @@ index c9933a2..76f3fde 100644
        (page) => {
          if (current) {
            setResult({ key, page });
-@@ -211,14 +215,6 @@ export function SalesTable({ regionId }: { regionId?: number }) {
-                 },
-               ]}
-             />
+@@ -214,14 +218,6 @@ export function SalesTable({ regionId }: { regionId?: number }) {
+                 ]}
+               />
+             </div>
 -            <Pager
 -              page={filters.page}
 -              pageSize={filters.pageSize}

@@ -1,6 +1,6 @@
 # Solução: Larguras que seguem a tela, cores dos tokens
 
-**Causa.** Três mudanças feitas para o desktop quebraram o celular. O `IndicatorBand` dispõe os indicadores em quatro colunas de 280px em qualquer largura, 1.120px ao todo, então no celular três deles são cortados pelo `overflow-hidden` da faixa. O `DataTable` ganhou `min-w-[880px]`, que vale também quando a tabela vira blocos nas telas estreitas, então toda página com tabela passa a ter 895px de largura. E o `Indicator` e o `Pager` escrevem o texto secundário com cores escolhidas na mão, `#5b6b7d` e `#56677a`, que só chegam a 3,27:1 e 3,07:1 sobre os painéis.
+**Causa.** Três mudanças feitas para o desktop quebraram o celular. O `IndicatorBand` dispõe os indicadores em quatro colunas de 280px em qualquer largura, 1.120px ao todo, então no celular três deles são cortados pelo `overflow-hidden` da faixa. O `DataTable` ganhou `min-w-[880px]`, que vale também quando a tabela vira blocos nas telas estreitas, então toda página com tabela passa a ter 895px de largura. E o `Indicator` e o `Pager` escrevem o texto secundário com cores escolhidas na mão, `#5b6b7d` e `#56677a`, que só chegam a 3,49:1 e 3,28:1 sobre os painéis.
 
 ## Passo a passo
 
