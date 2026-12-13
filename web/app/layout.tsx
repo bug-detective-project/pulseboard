@@ -1,4 +1,3 @@
-import { GeistSans } from 'geist/font/sans';
 import type { Metadata } from 'next';
 import { type ReactNode, Suspense } from 'react';
 import { TopBar, TopBarPlaceholder } from '../components/shell/TopBar';
@@ -22,12 +21,12 @@ async function appDay(): Promise<string | undefined> {
 export default async function RootLayout({ children }: { children: ReactNode }) {
   const today = await appDay();
   return (
-    <html lang="en" className={GeistSans.variable}>
+    <html lang="en">
       <body className="font-sans antialiased">
         <Suspense fallback={<TopBarPlaceholder today={today} />}>
           <TopBar today={today} />
         </Suspense>
-        <main className="mx-auto grid w-full max-w-[1400px] content-start gap-4 p-5 max-md:gap-3.5 max-md:p-3.5">{children}</main>
+        <main className="mx-auto grid w-full max-w-[1400px] content-start gap-6 p-6 max-md:gap-3.5 max-md:p-3.5">{children}</main>
       </body>
     </html>
   );

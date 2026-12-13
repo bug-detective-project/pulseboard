@@ -1,37 +1,45 @@
 @import 'tailwindcss';
+@import '@fontsource-variable/inter';
+@import '@fontsource-variable/jetbrains-mono';
 
 /*
- * PulseBoard: a console for numbers. One dark theme, tabs on top, flat panels drawn with hairlines,
- * figures with tabular numerals, small uppercase labels. The colors are the tokens of the approved
- * mocks ("Meia-noite e ciano"); every screen uses them through Tailwind's classes (bg-raised,
- * text-muted, border-border...), never a color written by hand.
+ * PulseBoard: a console for numbers, following DESIGN.md at the root of the repository. A near-black
+ * page, charcoal panels on a ladder of surfaces drawn with hairlines, grey ink, Inter with tabular
+ * numerals and one lavender kept for the brand mark, the primary action and focus. Every screen uses
+ * these tokens through Tailwind's classes (bg-raised, text-muted, border-border...), never a color
+ * written by hand.
  */
 @theme {
-  --color-surface: #0b1016;
-  --color-raised: #111820;
-  --color-sunken: #18212c;
-  --color-ink: #e8eff6;
-  --color-muted: #8fa2b6;
-  --color-border: #1f2a37;
-  --color-border-strong: #34455a;
-  --color-brand: #0b6f96;
-  --color-brand-soft: #0f2c3a;
-  --color-brand-text: #67d7f5;
-  --color-chart: #38bdf8;
-  --color-chart-2: #1f5f7a;
-  --color-bar: #080c11;
-  --color-pop-ink: #06202b;
-  --color-ok: #5fd39a;
-  --color-warn: #f0c065;
-  --color-warn-soft: #2b2311;
-  --color-danger: #ff8f86;
-  --color-info: #8fbdf5;
+  --color-surface: #010102;
+  --color-raised: #0f1011;
+  --color-lifted: #141516;
+  --color-sunken: #18191a;
+  --color-ink: #f7f8f8;
+  --color-soft: #d0d6e0;
+  --color-muted: #8a8f98;
+  --color-border: #23252a;
+  --color-border-strong: #34343a;
+  --color-brand: #5e6ad2;
+  --color-brand-soft: #141516;
+  --color-brand-text: #828fff;
+  --color-chart: #3e3e44;
+  --color-chart-2: #f7f8f8;
+  --color-bar: #010102;
+  --color-pop-ink: #ffffff;
+  --color-ok: #27a644;
+  --color-warn: #f2c94c;
+  --color-warn-soft: #241f0e;
+  --color-danger: #eb5757;
+  --color-info: #828fff;
 
-  --radius-panel: 4px;
+  --radius-panel: 12px;
+  --radius-control: 8px;
 
-  /* Geist for text and figures; figures line up with tabular numerals. */
+  /* Inter for text and figures; figures line up with tabular numerals. JetBrains Mono for machine
+     values: times, dates in tables, ranks. Both are bundled: nothing is loaded from the web. */
   --font-sans:
-    var(--font-geist-sans), Inter, 'Segoe UI', system-ui, -apple-system, Roboto, 'Helvetica Neue', Arial, sans-serif;
+    'Inter Variable', Inter, 'Segoe UI', system-ui, -apple-system, Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --font-mono: 'JetBrains Mono Variable', ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
 
   /* The widths where the layout changes: side columns stack below 1200px, the band of indicators
      takes two rows and tables become blocks below 1024px, the tabs take a row of their own below
@@ -59,36 +67,42 @@
     color: var(--color-ink);
     font-size: 14px;
     line-height: 1.5;
+    letter-spacing: -0.05px;
+    font-variant-numeric: tabular-nums;
   }
 
   h1 {
-    font-size: 20px;
+    font-size: 28px;
     font-weight: 600;
-    line-height: 1.25;
-    letter-spacing: -0.01em;
+    line-height: 1.2;
+    letter-spacing: -0.6px;
   }
 
   :focus-visible {
-    outline: 2px solid var(--color-chart);
+    outline: 2px solid var(--color-brand-text);
     outline-offset: 2px;
   }
 }
 
-/* The small uppercase label that names a panel, a column or an indicator. */
+/* The label that names a panel, a column or an indicator: sentence case, a little tracking. */
 @utility label {
-  font-size: 11px;
-  line-height: 1.4;
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.09em;
+  font-size: 13px;
+  line-height: 1.3;
+  font-weight: 500;
+  letter-spacing: 0.4px;
   color: var(--color-muted);
+}
+
+/* The faint white top edge of a panel: depth without a shadow. */
+@utility panel-edge {
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.04);
 }
 
 /* The goal fills in steps, like a gauge. */
 @utility meter-steps {
-  background: repeating-linear-gradient(90deg, var(--color-border-strong) 0 6px, transparent 6px 9px);
+  background: repeating-linear-gradient(90deg, var(--color-sunken) 0 6px, transparent 6px 9px);
 }
 
 @utility meter-fill {
-  background: repeating-linear-gradient(90deg, var(--color-chart) 0 6px, transparent 6px 9px);
+  background: repeating-linear-gradient(90deg, var(--color-soft) 0 6px, transparent 6px 9px);
 }
