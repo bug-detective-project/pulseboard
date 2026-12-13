@@ -12,7 +12,7 @@ export function buttonClass({ variant = 'default', size = 'md' }: Look = {}): st
     = 'inline-flex cursor-pointer items-center justify-center gap-2 rounded-control border text-sm font-medium whitespace-nowrap no-underline disabled:cursor-default disabled:opacity-45';
   const look
     = variant === 'primary'
-      ? 'border-brand bg-brand text-pop-ink hover:brightness-110'
+      ? 'border-brand bg-brand text-pop-ink hover:border-brand-hover hover:bg-brand-hover'
       : 'border-border bg-raised text-ink hover:bg-lifted disabled:hover:bg-raised';
   return `${base} ${look} ${size === 'sm' ? 'h-7 px-2.5 text-[13px]' : 'h-9 px-3.5'}`;
 }

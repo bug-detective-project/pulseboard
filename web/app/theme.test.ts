@@ -45,6 +45,7 @@ describe('the theme', () => {
       surfaces.filter((surface) => contrast(t[`color-${text}`], t[`color-${surface}`]) < 4.5).map((surface) => `${text} on ${surface}`));
     expect(faint).toEqual([]);
     expect(contrast(t['color-pop-ink'], t['color-brand'])).toBeGreaterThanOrEqual(4.5);
+    expect(contrast(t['color-pop-ink'], t['color-brand-hover'])).toBeGreaterThanOrEqual(4.5);
   });
 
   it('loads no font from the web', () => {

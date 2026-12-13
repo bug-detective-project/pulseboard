@@ -19,12 +19,12 @@ interface IndicatorProps {
 /** One indicator of the band: its label, its number, its change and a small line of the period. */
 export function Indicator({ label, value, delta, note, trend, icon, pop = false, children }: IndicatorProps) {
   return (
-    <section className="grid min-w-0 content-start gap-1.5 bg-raised px-6 pt-5 pb-4 max-md:px-4">
+    <section className="@container grid min-w-0 content-start gap-1.5 bg-raised px-6 pt-5 pb-4 max-md:px-4">
       <p className={`label flex items-center gap-1.5 ${pop ? 'text-soft' : ''}`}>
         {icon && <Icon name={icon} className="size-3.5" />}
         {label}
       </p>
-      <p className="text-[40px] leading-[1.15] font-semibold tracking-[-1px] tabular-nums max-md:text-[32px] max-xs:text-[28px]">{value}</p>
+      <p className="text-[clamp(20px,14cqi,40px)] leading-[1.15] font-semibold tracking-[-0.025em] tabular-nums">{value}</p>
       {(note !== undefined || (delta !== undefined && delta !== null)) && (
         <p className="text-xs text-muted">
           {delta !== undefined && delta !== null && <Change delta={delta} />} {note}

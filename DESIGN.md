@@ -14,6 +14,7 @@ colors:
   border: '#23252a'
   border-strong: '#34343a'
   brand: '#5e6ad2'
+  brand-hover: '#4f5ac0'
   brand-text: '#828fff'
   pop-ink: '#ffffff'
   chart: '#3e3e44'
@@ -87,7 +88,7 @@ Data is never lavender.
 - **Ink:** `ink` for titles, figures and table values; `soft` for secondary figures and the gauge;
   `muted` for labels, notes and axis text. Every text colour reaches 4.5:1 on every surface.
 - **Accent:** `brand` fills the primary button and the brand mark, with `pop-ink` text;
-  `brand-text` is the lavender for links and focus.
+  `brand-text` is the lavender for links and focus. On hover the button darkens to `brand-hover`, never lighter: white on a lighter lavender drops under 4.5:1.
 - **Charts:** bars in `chart`; today's bar in `chart-2`; days without a sale as dashed outlines.
 - **States:** `ok` for a rise; `danger` for a fall and for errors; `warn` on `warn-soft` for
   warnings. They are used for states only, never for decoration.
