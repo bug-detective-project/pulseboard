@@ -33,7 +33,7 @@ describe('the theme', () => {
     expect(t['color-surface']).toBe('#010102');
     expect(t['color-raised']).toBe('#0f1011');
     expect(t['color-brand']).toBe('#5e6ad2');
-    expect(t['color-chart']).toBe('#3e3e44');
+    expect(t['color-chart']).toBe('#3e63a5');
     expect(t['radius-panel']).toBe('12px');
   });
 
