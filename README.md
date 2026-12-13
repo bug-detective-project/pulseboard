@@ -103,7 +103,7 @@ The rules (periods, totals, grouping, formats) are small functions with tests ne
 
 ### Screens
 
-One dark theme. The screens are supported from 375px of width up: below 1200px the side panels go under the main one, below 1024px the indicators take two rows and the tables become blocks in which every value names its column, and below 900px the sections take a row of their own under the top bar.
+One dark theme, described in [DESIGN.md](DESIGN.md): near-black panels drawn with hairlines, Inter for text and figures, JetBrains Mono for times, and one lavender kept for the brand mark, the main action and focus. Both fonts come with the app; nothing is loaded from the web. The screens are supported from 375px of width up: below 1200px the side panels go under the main one, below 1024px the indicators take two rows and the tables become blocks in which every value names its column, and below 900px the sections take a row of their own under the top bar.
 
 ## License
 
