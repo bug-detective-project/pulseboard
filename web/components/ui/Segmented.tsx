@@ -8,13 +8,13 @@ interface Option<T extends string> {
 }
 
 const ITEM
-  = 'flex cursor-pointer items-center border-r border-border px-3 text-[11px] font-semibold tracking-[0.08em] whitespace-nowrap text-muted uppercase no-underline last:border-r-0';
-const CHOSEN = 'bg-sunken text-ink shadow-[inset_0_-2px_0_var(--color-chart)]';
+  = 'flex cursor-pointer items-center rounded-full px-3.5 text-sm font-medium whitespace-nowrap text-muted no-underline hover:text-ink';
+const CHOSEN = 'bg-lifted text-ink shadow-[inset_0_0_0_1px_var(--color-border-strong)]';
 
-/** A choice among a few: the chosen one is underlined with the accent. */
+/** A choice among a few, as a pill toggle: the chosen one is lifted. */
 export function Segmented<T extends string>({ label, options, value, onChange }: { label: string; options: Option<T>[]; value: T; onChange?: (value: T) => void }) {
   return (
-    <div role="group" aria-label={label} className="inline-flex h-8 overflow-hidden rounded-panel border border-border-strong bg-raised">
+    <div role="group" aria-label={label} className="inline-flex h-9 gap-0.5 rounded-full border border-border bg-surface p-1">
       {options.map((option) =>
         option.href
           ? (
