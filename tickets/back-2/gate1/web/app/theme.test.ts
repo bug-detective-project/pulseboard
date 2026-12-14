@@ -51,7 +51,17 @@ describe('the theme', () => {
   it('loads no font from the web', () => {
     expect(css).not.toContain('fonts.googleapis');
     expect(layout).not.toContain('next/font/google');
-    expect(css).toContain('@import \'@fontsource-variable/inter\'');
-    expect(css).toContain('@import \'@fontsource-variable/jetbrains-mono\'');
+    expect(layout).toContain('@fontsource-variable/inter/files/inter-latin-wght-normal.woff2');
+    expect(layout).toContain('@fontsource-variable/jetbrains-mono/files/jetbrains-mono-latin-wght-normal.woff2');
+  });
+
+  // A font that swaps in after the first paint re-wraps the text: on a phone the overview's notice
+  // grows a line and pushes every panel down. Both fonts are preloaded, and a font that is not ready
+  // for the first paint is skipped for that page instead of swapped in.
+  it('never swaps a font in after the page is painted', () => {
+    expect(css).not.toMatch(/@import '@fontsource/);
+    expect(layout).toContain('next/font/local');
+    expect(layout.match(/display: 'optional'/g)).toHaveLength(2);
+    expect(layout).not.toMatch(/display: '(swap|fallback|block|auto)'/);
   });
 });
