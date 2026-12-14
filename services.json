@@ -1,0 +1,14 @@
+{
+  "db": {
+    "image": "postgres:17",
+    "memory": "512m",
+    "args": ["-c", "shared_preload_libraries=pg_stat_statements"],
+    "env": {
+      "POSTGRES_PASSWORD": "pulseboard",
+      "POSTGRES_DB": "pulseboard"
+    },
+    "variables": {
+      "DATABASE_URL": "postgres://postgres:pulseboard@{{host}}:{{port}}/pulseboard"
+    }
+  }
+}
