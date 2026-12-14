@@ -28,8 +28,8 @@
       }
     }
   },
-  "version": "1.0.0",
-  "createdAt": "2026-11-30T10:41:47.754Z",
+  "version": "1.1.0",
+  "createdAt": "2026-12-14T02:58:03.911Z",
   "tickets": {
     "total": 15,
     "front": 9,
@@ -41,15 +41,15 @@
       "track": "front",
       "order": 1,
       "branch": "front-1",
-      "tag": "front-1-v1.0.0",
-      "commit": "d1d4be4d4a91f498de0e622cc7ebbc2302992251",
+      "tag": "front-1-v1.1.0",
+      "commit": "7d8dc96e3606f6b60fd06afc21bd6c30b445cc46",
       "commitMessage": "PulseBoard release front-1",
-      "codeDigest": "sha256:d5a2d3f8c9675aa827efaadbe5e95e578e2a6d143a9f3d8cf75fede7c69a897c",
-      "codeFiles": 185,
+      "codeDigest": "sha256:d44e3d989e3d112abd92e77c662dc85c886d9409947f8ba4f720ca584fec6507",
+      "codeFiles": 188,
       "package": {
         "path": "tickets/front-1",
-        "files": 60,
-        "digest": "sha256:a72db014b2fce421fd2780b2f25dbbc599586e55226b590b157aa2b554963c2e"
+        "files": 61,
+        "digest": "sha256:8c77b9339a89e8a5a574de6729ee299500d21a82a5906ea52f5b1d89c313c81d"
       },
       "type": "optimize",
       "skills": {
@@ -70,15 +70,15 @@
       "track": "front",
       "order": 2,
       "branch": "front-2",
-      "tag": "front-2-v1.0.0",
-      "commit": "b67ffefcdee20767c3c517b20ae96c89a170f392",
+      "tag": "front-2-v1.1.0",
+      "commit": "5aa6d95346dddc71900c2eded58197c5e6738683",
       "commitMessage": "PulseBoard release front-2",
-      "codeDigest": "sha256:d476f8bcfd3fdd0c92e7b374c2f17c439efe4db59b437291e7ac68270d57e7b4",
-      "codeFiles": 184,
+      "codeDigest": "sha256:31cfb2967d6cdc4eb30bed84f8e3a4f2af9d7a660d9b8798af071805731d1f88",
+      "codeFiles": 187,
       "package": {
         "path": "tickets/front-2",
-        "files": 60,
-        "digest": "sha256:98485158877f3a10e0f15d86053743db06ba2484ea7543464dfb2c0eb1b0562b"
+        "files": 61,
+        "digest": "sha256:5a8f64e871311f506e7358efc9d334fbe448f27a6d6bb732567286437c140b12"
       },
       "type": "optimize",
       "skills": {
@@ -97,15 +97,15 @@
       "track": "front",
       "order": 3,
       "branch": "front-3",
-      "tag": "front-3-v1.0.0",
-      "commit": "1b072007515a2494f87a4cdfe14b21b3222b70c1",
+      "tag": "front-3-v1.1.0",
+      "commit": "a7b3fa274ac82818820e331fe42aea91c38c2e03",
       "commitMessage": "PulseBoard release front-3",
-      "codeDigest": "sha256:e87f71ecee15eebc40de2fd7d4ff8322850b2b621771b8c714e80fba9612eaa8",
-      "codeFiles": 184,
+      "codeDigest": "sha256:733118b0c8ce173994b4a6ca3e852731979e29aa5a22d77ca72b0857ecccdb3f",
+      "codeFiles": 187,
       "package": {
         "path": "tickets/front-3",
-        "files": 60,
-        "digest": "sha256:58143f7ce832a6fb082a7e40a8c68b06538db195952af1c75a96f1b1ff604868"
+        "files": 61,
+        "digest": "sha256:69e7e8cfb4914f5b2fa8bd2b35f68f2bdd53335a32306946c36678deff8749c5"
       },
       "type": "optimize",
       "skills": {
@@ -124,15 +124,15 @@
       "track": "front",
       "order": 4,
       "branch": "front-4",
-      "tag": "front-4-v1.0.0",
-      "commit": "a9e1b955664663ad25694436d5e15cb79b9cf677",
+      "tag": "front-4-v1.1.0",
+      "commit": "7df54021b0932db6ebd3eff7698dd01236783a6d",
       "commitMessage": "PulseBoard release front-4",
-      "codeDigest": "sha256:36c5a6dc2dcea0e6fe66b41fbcd1e9d27a403b1b681fd7b211e3bc4f915e31e6",
-      "codeFiles": 185,
+      "codeDigest": "sha256:0617d30740f5ffb171d52dd528b48c44a9f22abccc4c6e3eabcfd0e5fe538a3b",
+      "codeFiles": 188,
       "package": {
         "path": "tickets/front-4",
-        "files": 60,
-        "digest": "sha256:8646a403cdad4df290ba9180be642fc438019892afa70b22643612fa9acbae7f"
+        "files": 61,
+        "digest": "sha256:73014ed723750cf11a9f4899965c7df5d293756edde2115d7d006e50191fa98e"
       },
       "type": "optimize",
       "skills": {
@@ -151,15 +151,15 @@
       "track": "front",
       "order": 5,
       "branch": "front-5",
-      "tag": "front-5-v1.0.0",
-      "commit": "5e07a1f6f5ff3ed8b4a17effb9a742a7f61a1314",
+      "tag": "front-5-v1.1.0",
+      "commit": "b975cd490a5f588252c8adc23876053b32aab9b5",
       "commitMessage": "PulseBoard release front-5",
-      "codeDigest": "sha256:1118111051b1ac2e1cccc98e912ce52294c11965f877627936607e4e6bdcff2a",
-      "codeFiles": 184,
+      "codeDigest": "sha256:e3e0b91219d58ef8e69e8cfd1dfb1da1226f67a5317d5d86370f151050857854",
+      "codeFiles": 187,
       "package": {
         "path": "tickets/front-5",
-        "files": 60,
-        "digest": "sha256:4f6f72aacd0f918361c6016af77e68188baf520e71d550438aaf8927524999f8"
+        "files": 61,
+        "digest": "sha256:3a8e76174fe462f3d0de2b7f47ff47a35abb31a49052a51a9b5c8c1392cdc874"
       },
       "type": "fix",
       "skills": {
@@ -176,15 +176,15 @@
       "track": "front",
       "order": 6,
       "branch": "front-6",
-      "tag": "front-6-v1.0.0",
-      "commit": "5ff4a8e83cf91fbcaac6013609b4def8122b51f6",
+      "tag": "front-6-v1.1.0",
+      "commit": "bca55afa15cbc5fdff9dfc41dc5fe672297f804e",
       "commitMessage": "PulseBoard release front-6",
-      "codeDigest": "sha256:768986c75878b6c4b8cf3ccb4c49d37920b9b38d38b5444b36bf11e679af6e6f",
-      "codeFiles": 184,
+      "codeDigest": "sha256:5e6f6040064359e7fb5da02a42a1ae5df2f2b4512e1f383aa17a28c0a92047d6",
+      "codeFiles": 187,
       "package": {
         "path": "tickets/front-6",
-        "files": 60,
-        "digest": "sha256:b84621533affcef66d3c784f12e849dd0f19ad222676250e4bcba060d2b6eb5b"
+        "files": 61,
+        "digest": "sha256:2d83a498baf1e8f6868ed2750c80b3f812ca2d958c2432750e5ca55d1f56d948"
       },
       "type": "fix",
       "skills": {
@@ -201,15 +201,15 @@
       "track": "front",
       "order": 7,
       "branch": "front-7",
-      "tag": "front-7-v1.0.0",
-      "commit": "3504a3dc91f3cbd981fd72a21e0f0608be240d71",
+      "tag": "front-7-v1.1.0",
+      "commit": "edea7083848e8f00bd5474e8c580ef79379ab80b",
       "commitMessage": "PulseBoard release front-7",
-      "codeDigest": "sha256:3d0dbf86d7ac5ee0505dc8ce6b6511f3f91031815fcfee6b2d7672178ebf8c50",
-      "codeFiles": 184,
+      "codeDigest": "sha256:6bb2ec2c4f50e2f90674546323def20b4814d6a02203fd2bf30452fb050671ed",
+      "codeFiles": 187,
       "package": {
         "path": "tickets/front-7",
-        "files": 60,
-        "digest": "sha256:50d2c8d5792d797e0b1e076b3760c3fcb98b467601f337eb80fca7fdac900226"
+        "files": 61,
+        "digest": "sha256:2724d1ca89ffdf1c5c768766ff261cb929e2fa7db62b3525c70bcdc30aeee7df"
       },
       "type": "fix",
       "skills": {
@@ -226,15 +226,15 @@
       "track": "front",
       "order": 8,
       "branch": "front-8",
-      "tag": "front-8-v1.0.0",
-      "commit": "8a70d555bc47782b748242512e585362928f4c60",
+      "tag": "front-8-v1.1.0",
+      "commit": "20f5e82b6072bdde2272399fd64f083c199012ce",
       "commitMessage": "PulseBoard release front-8",
-      "codeDigest": "sha256:71c4b9a304ca968c8c81b48cffa8434938c6bb6928909bfee3cf308cfc1d9ca7",
-      "codeFiles": 184,
+      "codeDigest": "sha256:b9290d9fbc6e54f527d358773bee4e45ca40a56c11f7608cd512d239d0f51699",
+      "codeFiles": 187,
       "package": {
         "path": "tickets/front-8",
-        "files": 60,
-        "digest": "sha256:c00386564826d97e1b220a25ccb09de1e7cf62b57152e7c896e848077cea4bc9"
+        "files": 61,
+        "digest": "sha256:ed5374d9c360f7caf121f6588be9efe155ee00cf435005eedceb448c05ddfdbd"
       },
       "type": "fix",
       "skills": {
@@ -253,15 +253,15 @@
       "track": "front",
       "order": 9,
       "branch": "front-9",
-      "tag": "front-9-v1.0.0",
-      "commit": "4f4d9824f7d3ad33085fd2fdaa290df272cfef32",
+      "tag": "front-9-v1.1.0",
+      "commit": "c66a23ef68582e4901295c9ecfaa72331c7b1572",
       "commitMessage": "PulseBoard release front-9",
-      "codeDigest": "sha256:dc4132732f4a3cc3806c6081c7ce0ef8af601c2ef53c3ae494e96dbc862a7e9c",
-      "codeFiles": 183,
+      "codeDigest": "sha256:d47d57d4bc3d123fcf31938cef054a38bcb16938d764a58ba699e2cd3d22e51b",
+      "codeFiles": 186,
       "package": {
         "path": "tickets/front-9",
-        "files": 60,
-        "digest": "sha256:3b5eef18994b37fb12acf108c1d64f8549d061edb81634e688a3ce6f3a44b9f6"
+        "files": 61,
+        "digest": "sha256:d57d8395f39612bda491d34f3eb9d417ab8fdcc0973d06f8e9044ca701ab272a"
       },
       "type": "build",
       "skills": {
@@ -280,15 +280,15 @@
       "track": "back",
       "order": 1,
       "branch": "back-1",
-      "tag": "back-1-v1.0.0",
-      "commit": "0f5c02503218c8bf234eb599404da604f61ad158",
+      "tag": "back-1-v1.1.0",
+      "commit": "45627ced9569ab00497aa6acada4e7a9b2755bc4",
       "commitMessage": "PulseBoard release back-1",
-      "codeDigest": "sha256:71fba45ab87de345f682bcea051e3bf6abccb04f03c5e91770b9320d65f74b3f",
-      "codeFiles": 184,
+      "codeDigest": "sha256:9536cc2cd3e6cc8bef9536110f2ab49e1209dc002045db353c7cdb96cb76f979",
+      "codeFiles": 187,
       "package": {
         "path": "tickets/back-1",
-        "files": 60,
-        "digest": "sha256:117e366d0be45854c82a42a5f1b8861508dbd7162276bd3cefbe90f5b98f8ee5"
+        "files": 61,
+        "digest": "sha256:287671f8e1cd764373cf95d254d25b7edd258af1a231c86574366824938c149f"
       },
       "type": "optimize",
       "skills": {
@@ -307,15 +307,15 @@
       "track": "back",
       "order": 2,
       "branch": "back-2",
-      "tag": "back-2-v1.0.0",
-      "commit": "fadac595ab023e1d3683132aad725e67890eb358",
+      "tag": "back-2-v1.1.0",
+      "commit": "40814cb16af785054c06408301c4df9983184f28",
       "commitMessage": "PulseBoard release back-2",
-      "codeDigest": "sha256:215b239e656a1345d14644231f88b84143ed68c728d9382ff563e261332640b2",
-      "codeFiles": 184,
+      "codeDigest": "sha256:26a9b7288adae377af7eee4487d248265482202bf76f43cd2937ad221170d718",
+      "codeFiles": 187,
       "package": {
         "path": "tickets/back-2",
-        "files": 60,
-        "digest": "sha256:f88cc373c9bab77324a2952a4e689cf24678f952963471c2b84621af1c81fb45"
+        "files": 61,
+        "digest": "sha256:fa271042b25d3f086e467e5ecdcfd3a283086d7dd6a642afa44ab21f39641e53"
       },
       "type": "optimize",
       "skills": {
@@ -334,15 +334,15 @@
       "track": "back",
       "order": 3,
       "branch": "back-3",
-      "tag": "back-3-v1.0.0",
-      "commit": "f3d099b1001f6146f00461ec74ff123109991597",
+      "tag": "back-3-v1.1.0",
+      "commit": "d3df9bd5d56e3b3a4b7158f833dc8e66f9583862",
       "commitMessage": "PulseBoard release back-3",
-      "codeDigest": "sha256:520f1d374f9f765ed847ed48c34c2cdd438b366b4e7b2a1986afae5dda87ffa0",
-      "codeFiles": 184,
+      "codeDigest": "sha256:e0f36d45b4f39cea09f723b4db14796f4c6d2378939b1e1d9a047d211a13ab04",
+      "codeFiles": 187,
       "package": {
         "path": "tickets/back-3",
-        "files": 60,
-        "digest": "sha256:1d3c554eeae7bb5b40ae265d25c66dec77a7ad9ef597c95bb6002d71e9b33ad3"
+        "files": 61,
+        "digest": "sha256:add65fbe7ca6f22382e90daa50ea553a9503046aaa425d2e27e0db1319ce92c1"
       },
       "type": "optimize",
       "skills": {
@@ -359,15 +359,15 @@
       "track": "back",
       "order": 4,
       "branch": "back-4",
-      "tag": "back-4-v1.0.0",
-      "commit": "50591456ffbb3db3f16d3fd8a1c1808a0af93cfc",
+      "tag": "back-4-v1.1.0",
+      "commit": "16418c0c9c6472c31b804348e83eaf2604eab108",
       "commitMessage": "PulseBoard release back-4",
-      "codeDigest": "sha256:01dc07891cc966d5ae2a4ce3a3f479936fdfe62127f5cf27fbd2dba723fbcfc5",
-      "codeFiles": 184,
+      "codeDigest": "sha256:54f99ea5283b98567dcd2653c4c0eadb1b2b6458c963f1a2abf5ceef70b11836",
+      "codeFiles": 187,
       "package": {
         "path": "tickets/back-4",
-        "files": 60,
-        "digest": "sha256:7328a404d67c193ac674c93848eac89459b542565c8bc16a1ea3b77a43d6f338"
+        "files": 61,
+        "digest": "sha256:e92f6563d9c64727dccd1b056cb0cd71546bb94f8ed70183a5011202f7ec5cf9"
       },
       "type": "fix",
       "skills": {
@@ -386,15 +386,15 @@
       "track": "back",
       "order": 5,
       "branch": "back-5",
-      "tag": "back-5-v1.0.0",
-      "commit": "ee0e32077694338a89c8e12b8bd6bf2758acc9e5",
+      "tag": "back-5-v1.1.0",
+      "commit": "fb705baf51739a6e325374d27fad677674351ec4",
       "commitMessage": "PulseBoard release back-5",
-      "codeDigest": "sha256:4acfc9a3d0a9962e4778d4fb1f93ab18a07ff65f02c78d3e6b634f565df0d7f3",
-      "codeFiles": 184,
+      "codeDigest": "sha256:d5f5a080619dedada3821634a6ae59752f7a5139bed2451000838de79ecf92e0",
+      "codeFiles": 187,
       "package": {
         "path": "tickets/back-5",
-        "files": 60,
-        "digest": "sha256:d653bc75d51a0b4e8eb1ca9e4b204c1c635697b8f6490431e0f459e43aaa594b"
+        "files": 61,
+        "digest": "sha256:02d38ac11d3cb51966c640190a1e175b96b77e9f828f6915f3473061526761ff"
       },
       "type": "fix",
       "skills": {
@@ -411,15 +411,15 @@
       "track": "back",
       "order": 6,
       "branch": "back-6",
-      "tag": "back-6-v1.0.0",
-      "commit": "ea86a473e992034fccacb37ef58ad49110dddcd5",
+      "tag": "back-6-v1.1.0",
+      "commit": "de33465ef24427f8e68471ef13e72bcc577997ab",
       "commitMessage": "PulseBoard release back-6",
-      "codeDigest": "sha256:28b3d3348cdf6fb837c8aeb1be43a4012626f07c4cd690ce89a5bc0d187df042",
-      "codeFiles": 184,
+      "codeDigest": "sha256:0170aba9a1d26394f362bb92606bad4306a63d13b691fca1fa6baa9538f49c87",
+      "codeFiles": 187,
       "package": {
         "path": "tickets/back-6",
-        "files": 60,
-        "digest": "sha256:9b38f2b1ddfa2f0d56e0da3c6cee34a56399ee262d587eab5b496e86d7881fe5"
+        "files": 61,
+        "digest": "sha256:1179214f00a7b3d4b412f0552407657717450a82f36819aa90cac8baba8872d9"
       },
       "type": "fix",
       "skills": {

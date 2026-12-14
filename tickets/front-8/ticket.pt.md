@@ -18,7 +18,7 @@
 
 Metade da equipe lê o PulseBoard no celular. Desde a última versão ele não cabe: no overview eu vejo **Revenue** e metade de **Sales**, e os outros indicadores são cortados na borda direita. Toda página com tabela escorrega para o lado debaixo do meu dedo. Em Sales e Customers a linha embaixo da tabela, a que diz onde estou na lista, é tão apagada que não consigo ler na rua.
 
-A Elena rodou a auditoria de acessibilidade do Lighthouse: o texto cinza embaixo dos números dos indicadores tem contraste de **3,27:1**, e a linha embaixo das tabelas **3,07:1**. O WCAG AA pede 4,5:1.
+A Elena rodou a auditoria de acessibilidade do Lighthouse: o texto cinza embaixo dos números dos indicadores tem contraste de **3,49:1**, e a linha embaixo das tabelas **3,28:1**. O WCAG AA pede 4,5:1.
 
 ## Passos para reproduzir
 
@@ -34,7 +34,7 @@ A Elena rodou a auditoria de acessibilidade do Lighthouse: o texto cinza embaixo
 ## Resultado obtido
 
 - As páginas têm 895 px de largura; três dos quatro indicadores ficam além da borda direita.
-- A nota embaixo dos indicadores (3,27:1) e a linha embaixo das tabelas (3,07:1) são apagadas demais.
+- A nota embaixo dos indicadores (3,49:1) e a linha embaixo das tabelas (3,28:1) são apagadas demais.
 
 ## Critérios de aceite
 

@@ -24,7 +24,7 @@
    ```
 
 4. **The card,** `web/components/overview/GoalCard.tsx`, a server component built on `Indicator`: the label `${formatMonthName(goal.month)} goal` (or `company goal` with a region), the percent as the value, `$X of $Y` (plus ` · all regions`) as the note, then the gauge (`role="img"` with its description and a fill of `min(percent, 100)%`) and the pace line. With `goalCents === 0` it shows `Not set` and the link to Settings.
-5. **Into the band.** `OverviewView` hands `goal` and `regionChosen={regionId !== undefined}` to `IndicatorBand`, which renders `<GoalCard>` after Average sale and goes back to four columns: `grid-cols-4 max-lg:grid-cols-2 max-xxs:grid-cols-1`.
+5. **Into the band.** `OverviewView` hands `goal` and `regionChosen={regionId !== undefined}` to `IndicatorBand`, which renders `<GoalCard>` after Average sale and lays out four columns: `grid-cols-4 max-lg:grid-cols-2 max-xxs:grid-cols-1`.
 6. **Measure again.** Still 259.7 kB and no request: the card is HTML.
 
 The reference also adds a regression test, `web/components/overview/goalCard.test.tsx`: 50% on pace with 48% of the month gone, 40% behind, 0% without sales or without a goal, the card's texts and gauge, the company label with a region, and Not set.

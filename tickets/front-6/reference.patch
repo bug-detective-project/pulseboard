@@ -1,16 +1,16 @@
 diff --git a/web/components/overview/OverviewView.tsx b/web/components/overview/OverviewView.tsx
-index 679f017..f477d65 100644
+index bd169df..dcaeb98 100644
 --- a/web/components/overview/OverviewView.tsx
 +++ b/web/components/overview/OverviewView.tsx
 @@ -51,7 +51,7 @@ export function OverviewView({ data }: { data: OverviewResult }) {
        <IndicatorBand overview={overview} goal={goal} days={days} filled={filled} regionChosen={regionId !== undefined} />
  
-       <Panel title="Sales by day" aside={<span className="text-[11px] text-muted">Every day of the period has a bar, also a day with no sale</span>}>
+       <Panel title="Sales by day" aside={<span className="text-xs text-muted">Every day of the period has a bar, also a day with no sale</span>}>
 -        <SalesChartFrame days={overview.byDay} />
 +        <SalesChartFrame days={filled} />
-         <p className="flex flex-wrap gap-[18px] px-3.5 pt-2.5 pb-3.5 text-xs text-muted">
+         <p className="flex flex-wrap gap-6 px-6 pt-3 pb-5 text-xs text-muted max-md:px-4">
            <span className="flex items-center gap-1.5">
-             <i className="inline-block size-2.5 bg-chart" />
+             <i className="inline-block size-2.5 rounded-[2px] bg-chart" />
 diff --git a/web/components/overview/chartEveryDay.test.tsx b/web/components/overview/chartEveryDay.test.tsx
 new file mode 100644
 index 0000000..915e20a

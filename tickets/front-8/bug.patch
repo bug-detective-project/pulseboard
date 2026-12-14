@@ -13,7 +13,7 @@ index 7a1d63a..c88107f 100644
          label="Revenue"
          value={formatMoney(overview.revenueCents)}
 diff --git a/web/components/ui/DataTable.tsx b/web/components/ui/DataTable.tsx
-index f112086..8d51f19 100644
+index 80e5ee4..c842138 100644
 --- a/web/components/ui/DataTable.tsx
 +++ b/web/components/ui/DataTable.tsx
 @@ -35,7 +35,8 @@ const MAIN = 'max-lg:block max-lg:pb-1.5 max-lg:text-left max-lg:before:content-
@@ -27,12 +27,12 @@ index f112086..8d51f19 100644
        <thead className="max-lg:hidden">
          <tr>
 diff --git a/web/components/ui/Indicator.tsx b/web/components/ui/Indicator.tsx
-index 268b369..080c299 100644
+index a21f155..ec109ac 100644
 --- a/web/components/ui/Indicator.tsx
 +++ b/web/components/ui/Indicator.tsx
 @@ -26,7 +26,7 @@ export function Indicator({ label, value, delta, note, trend, icon, pop = false,
        </p>
-       <p className={`text-[26px] leading-[1.2] font-semibold tracking-[-0.02em] tabular-nums max-xs:text-[22px] ${pop ? 'text-brand-text' : ''}`}>{value}</p>
+       <p className="text-[clamp(20px,14cqi,40px)] leading-[1.15] font-semibold tracking-[-0.025em] tabular-nums">{value}</p>
        {(note !== undefined || (delta !== undefined && delta !== null)) && (
 -        <p className="text-xs text-muted">
 +        <p className="text-xs text-[#5b6b7d]">
@@ -40,15 +40,15 @@ index 268b369..080c299 100644
          </p>
        )}
 diff --git a/web/components/ui/Pager.tsx b/web/components/ui/Pager.tsx
-index be9847c..46cd0f4 100644
+index 50bd039..036e295 100644
 --- a/web/components/ui/Pager.tsx
 +++ b/web/components/ui/Pager.tsx
 @@ -21,7 +21,7 @@ export function Pager({ page, pageSize, total, sizes = [50, 100, 200], note, sum
    const last = Math.min(page * pageSize, total);
    const where = total === 0 ? 'Nothing to show' : `Showing ${formatCount(first)} to ${formatCount(last)} of ${formatCount(total)}`;
    return (
--    <div className="flex flex-wrap items-center justify-between gap-2.5 border-t border-border px-3.5 py-2 text-[11px] font-medium text-muted tabular-nums">
-+    <div className="flex flex-wrap items-center justify-between gap-2.5 border-t border-border px-3.5 py-2 text-[11px] font-medium text-[#56677a] tabular-nums">
+-    <div className="flex flex-wrap items-center justify-between gap-2.5 border-t border-border px-6 py-3 text-xs text-muted tabular-nums max-md:px-4">
++    <div className="flex flex-wrap items-center justify-between gap-2.5 border-t border-border px-6 py-3 text-xs text-[#56677a] tabular-nums max-md:px-4">
        <span>{summary ?? (note && total > 0 ? `${where} · ${note}` : where)}</span>
        <span className="flex flex-wrap items-center gap-2">
          {onPageSize && (

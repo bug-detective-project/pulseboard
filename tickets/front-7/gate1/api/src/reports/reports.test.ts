@@ -123,6 +123,17 @@ describe('GET /api/reports/sales', () => {
     );
   });
 
+  it('without a period, reports the last whole month before the app\'s day', async () => {
+    await given.sale({ soldAt: '2026-11-05T18:00:00Z', items: [{ unitCents: 1000 }] });
+    await given.sale({ soldAt: '2026-12-02T18:00:00Z', items: [{ unitCents: 9000 }] });
+
+    const fallback = await api.get('/api/reports/sales');
+    const november = await api.get('/api/reports/sales?period=2026-11');
+
+    expect(fallback.body).toMatchObject({ from: '2026-11-01', to: '2026-11-30', revenueCents: 1000, sales: 1 });
+    expect(fallback.body).toEqual(november.body);
+  });
+
   it('refuses a period it does not know', async () => {
     for (const period of ['2026-13', 'last', '2026-1']) {
       const answer = await api.get(`/api/reports/sales?period=${period}`);

@@ -90,7 +90,7 @@ index 7a1d63a..66603ef 100644
    );
  }
 diff --git a/web/components/overview/OverviewView.tsx b/web/components/overview/OverviewView.tsx
-index f477d65..333ca71 100644
+index dcaeb98..e187444 100644
 --- a/web/components/overview/OverviewView.tsx
 +++ b/web/components/overview/OverviewView.tsx
 @@ -25,7 +25,7 @@ export function OverviewView({ data }: { data: OverviewResult }) {
@@ -109,7 +109,7 @@ index f477d65..333ca71 100644
 -      <IndicatorBand overview={overview} goal={goal} days={days} filled={filled} regionChosen={regionId !== undefined} />
 +      <IndicatorBand overview={overview} days={days} filled={filled} />
  
-       <Panel title="Sales by day" aside={<span className="text-[11px] text-muted">Every day of the period has a bar, also a day with no sale</span>}>
+       <Panel title="Sales by day" aside={<span className="text-xs text-muted">Every day of the period has a bar, also a day with no sale</span>}>
          <SalesChartFrame days={filled} />
 diff --git a/web/lib/overview/goal.ts b/web/lib/overview/goal.ts
 index 9d229e9..00730c9 100644

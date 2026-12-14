@@ -1,6 +1,6 @@
 # Solution: Widths that follow the screen, colours from the tokens
 
-**Root cause.** Three changes made for the desktop broke the phone. `IndicatorBand` lays out its indicators in four columns of 280px at every width, 1,120px in all, so on a phone three of them are cut off by the band's `overflow-hidden`. `DataTable` got `min-w-[880px]`, which also holds when the table turns into blocks on narrow screens, so every page with a table becomes 895px wide. And `Indicator` and `Pager` write their secondary text with colours picked by hand, `#5b6b7d` and `#56677a`, which reach only 3.27:1 and 3.07:1 on the panels.
+**Root cause.** Three changes made for the desktop broke the phone. `IndicatorBand` lays out its indicators in four columns of 280px at every width, 1,120px in all, so on a phone three of them are cut off by the band's `overflow-hidden`. `DataTable` got `min-w-[880px]`, which also holds when the table turns into blocks on narrow screens, so every page with a table becomes 895px wide. And `Indicator` and `Pager` write their secondary text with colours picked by hand, `#5b6b7d` and `#56677a`, which reach only 3.49:1 and 3.28:1 on the panels.
 
 ## Step by step
 
@@ -16,6 +16,6 @@
 5. **Use the token for secondary text.** In `Indicator.tsx` and `Pager.tsx`, `text-muted` instead of `text-[#5b6b7d]` and `text-[#56677a]`. The token's colour is defined once in `globals.css` and was chosen to pass on every panel of the theme.
 6. **Check again** at 375 px: nothing slides, the indicators stack, and the audit is clean.
 
-The reference also adds a regression test, `web/components/ui/tokensOnly.test.ts`: no component or page of the site writes a colour by hand (`#…` or `rgb(…)`); colours live in the tokens.
+The reference also adds a regression test, `web/components/ui/tokensOnly.test.ts`: no component or page of the site writes a colour by hand (`#…` or `rgb(…)`) in its code, comments aside; colours live in the tokens.
 
 Then run `npm test`, check the phone width once more, and move the card to **In QA**.

@@ -632,8 +632,6 @@ function gate2Env(context: Context): Record<string, string> {
   return {
     QA_TEST_DIR: context.gate2Dir,
     QA_OUTPUT_DIR: join(context.work, 'playwright'),
-    // What the API wrote to its output during Gate 2, for the tickets about the server's log.
-    QA_SERVER_LOG: join(context.logs, 'server.log'),
     // The copy of the player's code, for the one check that reads it (a refactoring has no behavior to show).
     QA_APP_DIR: context.app,
   };

@@ -11,6 +11,14 @@ describe('what the QA says when Gate 2 fails', () => {
     expect(messages.pt.results.gate2Failed('build')).toContain('o ticket ainda não foi entregue');
   });
 
+  it('for an optimize ticket, points at the failing check, a measure or a result, without claiming it is only a measure', () => {
+    for (const lang of ['en', 'pt'] as const) {
+      expect(messages[lang].results.gate2Failed('optimize')).not.toMatch(/no bug to find|Não há defeito/);
+    }
+    expect(messages.en.results.gate2Failed('optimize')).toContain('a measure on the wrong side of its target, or a result that is no longer right');
+    expect(messages.pt.results.gate2Failed('optimize')).toContain('uma medida do lado errado do alvo, ou um resultado que deixou de estar certo');
+  });
+
   it('says a type it does not know as a bug still unresolved', () => {
     expect(messages.en.results.gate2Failed(undefined)).toBe(messages.en.results.gate2Failed('fix'));
   });
