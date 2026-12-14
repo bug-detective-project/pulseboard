@@ -1,8 +1,27 @@
 import type { Metadata } from 'next';
+import localFont from 'next/font/local';
 import { type ReactNode, Suspense } from 'react';
 import { TopBar, TopBarPlaceholder } from '../components/shell/TopBar';
 import { apiGet } from '../lib/api/server';
 import './globals.css';
+
+/*
+ * The two fonts, bundled with the site and preloaded. `optional`: a font that is not ready for the
+ * first paint is skipped for that page, never swapped in later, because a font arriving late
+ * re-wraps the text and moves the layout (on a phone, the overview's notice grows a line).
+ */
+const inter = localFont({
+  src: '../../node_modules/@fontsource-variable/inter/files/inter-latin-wght-normal.woff2',
+  weight: '100 900',
+  display: 'optional',
+  variable: '--font-inter',
+});
+const jetbrainsMono = localFont({
+  src: '../../node_modules/@fontsource-variable/jetbrains-mono/files/jetbrains-mono-latin-wght-normal.woff2',
+  weight: '100 800',
+  display: 'optional',
+  variable: '--font-jetbrains-mono',
+});
 
 export const metadata: Metadata = {
   title: 'PulseBoard',
@@ -21,7 +40,7 @@ async function appDay(): Promise<string | undefined> {
 export default async function RootLayout({ children }: { children: ReactNode }) {
   const today = await appDay();
   return (
-    <html lang="en">
+    <html lang="en" className={`${inter.variable} ${jetbrainsMono.variable}`}>
       <body className="font-sans antialiased">
         <Suspense fallback={<TopBarPlaceholder today={today} />}>
           <TopBar today={today} />
